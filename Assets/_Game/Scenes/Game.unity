@@ -79086,6 +79086,7 @@ MonoBehaviour:
   isGreenLight: 0
   isRedLight: 0
   isGameOver: 0
+  CharacterCamera: {fileID: 4164332878405896566}
   NhtCharacterController: {fileID: 5845145002679725776}
   SquidGameDoor: {fileID: 1956836652}
   point: {fileID: 114962276}

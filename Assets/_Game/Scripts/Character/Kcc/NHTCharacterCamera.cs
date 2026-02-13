@@ -81,10 +81,16 @@ namespace NHT
             PlanarDirection = FollowTransform.forward;
             _currentFollowPosition = FollowTransform.position;
         }
-
+        
+        public void SetCameraStartGame()
+        {
+            UpdateWithInput(Time.deltaTime, 0, new Vector3(0, -50f, 0));
+        }
+        
         public void UpdateWithInput(float deltaTime, float zoomInput, Vector3 rotationInput)
         {
             if(isUsingCinemachine) return;
+
             if (FollowTransform)
             {
                 if (InvertX)
@@ -109,7 +115,6 @@ namespace NHT
 
                 // Apply rotation
                 Transform.rotation = targetRotation;
-
                 // Process distance input
                 if (_distanceIsObstructed && Mathf.Abs(zoomInput) > 0f)
                 {

@@ -20,6 +20,10 @@ public class RedLightGameManager : MonoBehaviour
     public bool isGreenLight = false;
     public bool isRedLight = false;
     public bool isGameOver = false;
+    
+    [Header("Camera")]
+    public NHTCharacterCamera CharacterCamera;
+    
     [Header("Events")]
     public System.Action OnGameStart;
     public System.Action OnPreparationStart;
@@ -80,6 +84,9 @@ public class RedLightGameManager : MonoBehaviour
         UIManager.Ins.GetUI<UIGamePlay>().SetRedGreenFalse();
         UIManager.Ins.GetUI<UIGamePlay>().timeText.gameObject.SetActive(true);
         NhtCharacterController.SetCharacterPosition(point.transform.position, true);
+        
+        // fix bug 1
+        CharacterCamera.SetCameraStartGame();
     }
     private void Update()
     {

@@ -65,6 +65,7 @@ namespace NHT
             // float mouseLookAxisRight = Input.GetAxisRaw(MouseXInput);
             float mouseLookAxisUp = GetProcessedLookInput().y;
             float mouseLookAxisRight = GetProcessedLookInput().x;
+            
             Vector3 lookInputVector = new Vector3(mouseLookAxisRight, mouseLookAxisUp, 0f);
 
             // Input for zooming the camera (disabled in WebGL because it can cause problems)

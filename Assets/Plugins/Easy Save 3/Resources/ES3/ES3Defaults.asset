@@ -43,6 +43,8 @@ MonoBehaviour:
     - MoreMountains.NiceVibrations
     - MoreMountains.NiceVibrations.Demos
     - MoreMountains.NiceVibrations.Haptics
+    - SingularityGroup.HotReload.Runtime
+    - SingularityGroup.HotReload.Runtime.Public
     - StompyRobot.SRDebugger
     - StompyRobot.SRF
     - UniTask
