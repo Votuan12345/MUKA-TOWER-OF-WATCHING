@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "536629621233",
+    "project_id": "w38---lucky-slap-tower",
+    "storage_bucket": "w38---lucky-slap-tower.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:536629621233:android:23d5ecdb441d1b1102d450",
+        "android_client_info": {
+          "package_name": "com.lucky.slap.tower.troll.iq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAB4pO5M-FtTHvQL-8YK1ImMFBQKbX5djQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

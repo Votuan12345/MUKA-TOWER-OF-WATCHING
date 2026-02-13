@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1888551886, guid: 8b6805111e0e5449db491bf28f2479f3, type: 3}
+  m_Name: GadsmeEditorPreferences
+  m_EditorClassIdentifier: 
+  ApiKey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiZ2FtZSIsImF1ZCI6ImFwaS5nYWRzbWUuY29tIiwiaXNzIjoiYXBpLmdhZHNtZS5jb20iLCJzdWIiOiJjbWdyZXl1a3IwMTR5dHgwaTIzczRheDl6In0.Da9h2op46XQE-HgkL5KLr41nKhU1IwcJDJYOCLTdIGM
+  Game:
+    id: cmgreyukr014ytx0i23s4ax9z
+    name: W38 - Lucky Slap Tower - WeUp
+    account:
+      id: cm6rqnymq00hwy90iqpri9sm7
+      name: CSC Mobi
+    placements:
+    - id: cmhbsiwtp01rqur0iq6dv5kve
+      name: Medium Rectangle 300:250
+      adFormat:
+        id: ckbqmk7h6000201jr92i1ctos
+        name: 300x250 - Medium Rectangle
+      refreshInterval: 30
+    - id: cmhbsixgr01rtur0it4ebs55o
+      name: Medium Rectangle 300:250 (Channel 1)
+      adFormat:
+        id: ckbqmk7h6000201jr92i1ctos
+        name: 300x250 - Medium Rectangle
+      refreshInterval: 0
+    - id: cmhbswk1g01rxur0ivx6dmnsg
+      name: Video 4:3
+      adFormat:
+        id: ckbqmhu0a000001jr82qeei3p
+        name: 4:3 - Video
+      refreshInterval: 30
+    - id: cmhbswk2q01rzur0i419emazs
+      name: Video 4:3 (Channel 1)
+      adFormat:
+        id: ckbqmhu0a000001jr82qeei3p
+        name: 4:3 - Video
+      refreshInterval: 0
+  AdChannels:
+  - number: 1
+    id: cmhbsixgr01rtur0it4ebs55o
+    adFormatId: ckbqmk7h6000201jr92i1ctos
+  - number: 1
+    id: cmhbswk2q01rzur0i419emazs
+    adFormatId: ckbqmhu0a000001jr82qeei3p
+  CheckApiKey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiZ2FtZSIsImF1ZCI6ImFwaS5nYWRzbWUuY29tIiwiaXNzIjoiYXBpLmdhZHNtZS5jb20iLCJzdWIiOiJjbWdyZXl1a3IwMTR5dHgwaTIzczRheDl6In0.Da9h2op46XQE-HgkL5KLr41nKhU1IwcJDJYOCLTdIGM
+  SelectedAdFormatTab: 0
+  SnapTool: 1

@@ -1,0 +1,384 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c81aee39430d6f2469553571f7354ad7, type: 3}
+  m_Name: AudioDatabase
+  m_EditorClassIdentifier: 
+  audioClips:
+  - id: Background
+    clip: {fileID: 8300000, guid: 38cd380442030d444befacfd5dbb94e0, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 1
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 0
+    variations: []
+  - id: Button
+    clip: {fileID: 8300000, guid: 8f25a06d8e29c2645a5c78e650a7c237, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: BuyItem
+    clip: {fileID: 8300000, guid: d6ef1112741cb614d8cb33ddd11eda38, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: ButtonPress
+    clip: {fileID: 8300000, guid: 517913075fd264e4eb118f5ca54d7e7d, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: ButtonPlace
+    clip: {fileID: 8300000, guid: 0abd9375e4bb5004cbab7e709389f010, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: StartReward
+    clip: {fileID: 8300000, guid: 30b7b8d16ef08654a93b7f85ac636cb1, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: EndReward
+    clip: {fileID: 8300000, guid: 9ca6b97c1eb6e1947b8a6de7e0e47112, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: Hit
+    clip: {fileID: 8300000, guid: ab2a6ea9ff94d674098a60db1e86c37a, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: Attack
+    clip: {fileID: 8300000, guid: 0d26003c3a566cf4e9c45b6727da3ece, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: GetHit
+    clip: {fileID: 8300000, guid: 17fec83bc5bf9ef478ec765c5863e19e, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: SwordAttack
+    clip: {fileID: 8300000, guid: 48943a953347af34e9c18ae006339a9d, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: SwapBody
+    clip: {fileID: 8300000, guid: e001155906d215542b38cbf5056d7b49, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: Vanish
+    clip: {fileID: 8300000, guid: 8bfd776214d095a4ea972e175927d0a8, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: Wall
+    clip: {fileID: 8300000, guid: 8833f94fbda6f2b469f30fae3cac5204, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: SlapHit
+    clip: {fileID: 8300000, guid: 0272631d75f964a4b9bc5d7060a134b4, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: BatHit
+    clip: {fileID: 8300000, guid: 0378be0c474f8dc4ba8e2b8150a3c3e7, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: Pain
+    clip: {fileID: 8300000, guid: bd01cb2c62598534cbd8015194670da8, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations:
+    - {fileID: 8300000, guid: bd01cb2c62598534cbd8015194670da8, type: 3}
+    - {fileID: 8300000, guid: 7364cdae98fec7047abecdc6cb6dd471, type: 3}
+    - {fileID: 8300000, guid: c6800f1a924a2f646ae4e3e0aee009dd, type: 3}
+    - {fileID: 8300000, guid: f0dc0849c7e4a6448a035658c0764bc7, type: 3}
+    - {fileID: 8300000, guid: aa1e4ac2535feb147af01dffaecf4f7e, type: 3}
+    - {fileID: 8300000, guid: 48df4de39823e3642993072efe90bab7, type: 3}
+  - id: CheckPoint
+    clip: {fileID: 8300000, guid: 457accde21b71e84b8ae0b40df02f49c, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: PlayerPain
+    clip: {fileID: 8300000, guid: e4fd50aadcd7b1249a7f0d1e67042181, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: Victory
+    clip: {fileID: 8300000, guid: a226ac87dff92ce4797db27ad1dc6f1f, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: Firework
+    clip: {fileID: 8300000, guid: 7958227632cea9f469ac2a791f01a9a8, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: ButtonActive
+    clip: {fileID: 8300000, guid: fbe382a58020a0045b414e1b72290cb9, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: ChangeLight
+    clip: {fileID: 8300000, guid: ad85418135fb8634b9024b1266b5dce5, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: RedLight
+    clip: {fileID: 8300000, guid: c7aedffd10526274492eba6beda46a5d, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: GreenLight
+    clip: {fileID: 8300000, guid: d0dbb9890f7e3754a80e3b5eed60cc60, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: Shooting
+    clip: {fileID: 8300000, guid: 4d12c1865805ebd4a80c573d13af00e3, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: CountDown
+    clip: {fileID: 8300000, guid: f1e55cdeb340011439b65781b06dc505, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: StartGame
+    clip: {fileID: 8300000, guid: 49c8ed4d3e09878488a0da2376b51bbf, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: EndGame
+    clip: {fileID: 8300000, guid: 6ed0d639416779c438fcb1065aef3937, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: SquidGameBG
+    clip: {fileID: 8300000, guid: a767671639e54b54ba0ae09f373685f5, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 1
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 0
+    variations: []
+  - id: SquidGameBG2
+    clip: {fileID: 8300000, guid: 9dc339e331e0d3445bde63d8759838ce, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 1
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 0
+    variations: []
+  - id: Pop
+    clip: {fileID: 8300000, guid: c15bda47dc9386e4a94be847ac3ffed5, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []
+  - id: Shooting3D
+    clip: {fileID: 8300000, guid: 4d12c1865805ebd4a80c573d13af00e3, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 1
+    maxDistance: 5
+    priority: 128
+    audioType: 1
+    variations: []

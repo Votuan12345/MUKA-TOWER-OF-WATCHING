@@ -1,0 +1,409 @@
+fileFormatVersion: 2
+guid: e86224b96787f264abe588bbfabcd674
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baby_doll
+    second: {fileID: 2100000, guid: 53799dda6c99c6f45a08b894bb4f2bdc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Aqua
+    second: {fileID: 2100000, guid: f3fa03491f6548740960624528fd8f28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Aqua_Trans
+    second: {fileID: 2100000, guid: e0df67a0f85efa841993cf8239d898db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Black
+    second: {fileID: 2100000, guid: c784bad2acdac84438d16b813832d490, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Black_Trans
+    second: {fileID: 2100000, guid: 31cbe5dd716109c4aa8eae965d4acaec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Blue
+    second: {fileID: 2100000, guid: 562fa465de5bcde45b47959d9f97705b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Blue_Trans
+    second: {fileID: 2100000, guid: e41282cd71c92124092e6a5671ba7c7c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Brown
+    second: {fileID: 2100000, guid: 8cf879fdd3f71f849af743a45c0c93a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Gray
+    second: {fileID: 2100000, guid: fa33d656739661b46aedbd92f1c66028, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Green
+    second: {fileID: 2100000, guid: 565e7f1f3cab042448348a784117da34, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_GreenLight
+    second: {fileID: 2100000, guid: 6b917ea55bfc10043a0d7bb1718d2935, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Green_Trans
+    second: {fileID: 2100000, guid: d3ab70469ae3eb64b80bc43f1f54d5b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_LightPink
+    second: {fileID: 2100000, guid: 0e6215968d1399d439c7742aa3fd7d99, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_LightPink_Trans
+    second: {fileID: 2100000, guid: 66debcf26dbecc54ab4b3dc04e4c682d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Orange
+    second: {fileID: 2100000, guid: 2ba4c77cecfde754b9618f42812d5f85, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Orange_Trans
+    second: {fileID: 2100000, guid: d9992d5d2cb848c419171dca65f0c434, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pallet
+    second: {fileID: 2100000, guid: 3face9c3f416f90419d74879a32516a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pallet_Emision
+    second: {fileID: 2100000, guid: 332ee503af717c840b13d8705787980e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pallet_Transparent
+    second: {fileID: 2100000, guid: 03165d3ab479e2648851ac048cf48f9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pink
+    second: {fileID: 2100000, guid: fe3d45d83ab3e5c4084410226ec06af9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pink_Trans
+    second: {fileID: 2100000, guid: b419dc8b8cb241e4d98012b3067ed275, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Purple
+    second: {fileID: 2100000, guid: bc45952b82e57b1408b3deeb2bc3352a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Purple_Trans
+    second: {fileID: 2100000, guid: a9a1821e9e201d940adbd56beded4323, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Red
+    second: {fileID: 2100000, guid: 491ea85be3826eb469fe4c13c24b5b30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_RedDark
+    second: {fileID: 2100000, guid: 14df244bb67154f4dbac1227eba9d0ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Red_Trans
+    second: {fileID: 2100000, guid: 028f239c2b9a36c4bb9c4dc211a5a9f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Tree
+    second: {fileID: 2100000, guid: a4042c4ee5c39ae4984d2bf433a8f86f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Wall
+    second: {fileID: 2100000, guid: e9fbd8b579512bc458f3db7be3905d6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_White
+    second: {fileID: 2100000, guid: 82608e61c6fe6924bac9b31c42f5807b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_White_Trans
+    second: {fileID: 2100000, guid: bd5d00bff978bca4094209e23f270982, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Yellow
+    second: {fileID: 2100000, guid: d96b04a21a7d028418ccbe827f67e3f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Yellow_Trans
+    second: {fileID: 2100000, guid: 6d3a80c69a3079c42b8b120c1226a708, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: baby_doll_man1
+    second: {fileID: 2100000, guid: 230002ee0f8e20045ab5cff1c6f192da, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: deco1
+    second: {fileID: 2100000, guid: 965a284632f89de408581f114ea5fbac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tru_2
+    second: {fileID: 2100000, guid: 304f30fb829376b40aeffc9007809aad, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Baby_doll_Base_color
+    second: {fileID: 2800000, guid: 3ce31f852b8bb5e4baa6991aa0dd925b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Aqua
+    second: {fileID: 2800000, guid: a6a7a08c5cbee3b47a4d0000411fbb13, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Black
+    second: {fileID: 2800000, guid: 8eef032899608124bb13cf7caff3f845, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Blue
+    second: {fileID: 2800000, guid: 8e0f5fc40b6bb7a4e93cfa222263685f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_BlueLight
+    second: {fileID: 2800000, guid: 4ea7a0cd2431c5041a1aa3dd07007aa6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Brown
+    second: {fileID: 2800000, guid: ff52d5196bc5a3048b2ee0efbfe0b64d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Gray
+    second: {fileID: 2800000, guid: 66057c6e9cc963a40832026e8ca3ae46, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Green
+    second: {fileID: 2800000, guid: c46f1d540ee310a4382d5c7cb8f79bb8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_GreenLight
+    second: {fileID: 2800000, guid: f84c2bd841adfbf42abe38727724a623, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_LightPink
+    second: {fileID: 2800000, guid: 9304189a4f1e3d34e9a4d2f4a55b09e2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Normal
+    second: {fileID: 2800000, guid: 1f3b9020f56e9944aab1564bfcbb2edb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Orange
+    second: {fileID: 2800000, guid: cc4df13ae0731654e89f9ad6ee0261b5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Pink
+    second: {fileID: 2800000, guid: 20d40f4d064fdf0418029ff642281afe, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Purple
+    second: {fileID: 2800000, guid: f13899060c46e6d48be1c07d26419d64, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Red
+    second: {fileID: 2800000, guid: 10fe95574ae6b33458f6e3a3c5aca0d9, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_RedDark
+    second: {fileID: 2800000, guid: 024192b0aaccfbd47920d24c9045971d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Tree
+    second: {fileID: 2800000, guid: 6c878b80c39b1674c94b52b4ded58424, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Wall
+    second: {fileID: 2800000, guid: b23bc810be6bd2d4690878ce9774f474, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_White
+    second: {fileID: 2800000, guid: 2881fb3e60304b249825ca262a7b83ac, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T_Yellow
+    second: {fileID: 2800000, guid: 15f065d723153274a867e88fab08b7e8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Texture_Pallet
+    second: {fileID: 2800000, guid: 35e48ccca74e1c6429e30d7e5e9502b6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: baby_doll_man1_Base_color
+    second: {fileID: 2800000, guid: 577af069929df6445a4e8878868d007e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: deco1_Base_color
+    second: {fileID: 2800000, guid: f53275b416f4d5747a19de1a0a7aef71, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: tru_1_Base_color
+    second: {fileID: 2800000, guid: 7d93168fc7613024f945b79cd14af557, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: tru_1_Normal
+    second: {fileID: 2800000, guid: 4d34b34a91dff6245a487da3b7080164, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,49 @@
+﻿using System;
+using NHT;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+public class RedGreenLightReaction: MonoBehaviour
+{
+    [SerializeField] AIEntity aIEntity;
+    private void OnValidate()
+    {
+        if(aIEntity == null)
+            aIEntity = GetComponent<AIEntity>();
+      
+    }
+
+    private void OnEnable()
+    {
+       
+        ParkourGameManager.Ins.ChangeRedLight += CheckRedLight;
+        ParkourGameManager.Ins.ChangeGreenLight += CheckGreenLight;
+    }
+
+    private void OnDisable()
+    {
+        ParkourGameManager.Ins.ChangeRedLight -= CheckRedLight;
+        ParkourGameManager.Ins.ChangeGreenLight -= CheckGreenLight;
+    }
+
+    void CheckRedLight()
+    {
+        if(aIEntity.IsKnocked || aIEntity.IsRecoveringFromKnockBack) return;
+        float randomValue = Random.Range(0f, 1f);
+
+        if (randomValue < 0.3f)
+        {
+            AudioManager.Ins.PlaySFX("Shooting3D");
+            aIEntity.TakeDamage(Vector3.forward, 20f);
+        }
+        else
+        {
+            aIEntity.SetPauseCharacter(true);
+        }
+    }
+
+    void CheckGreenLight()
+    {
+        aIEntity.SetPauseCharacter(false);
+    }
+}

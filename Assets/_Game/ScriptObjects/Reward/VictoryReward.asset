@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d257b67dbdc44fb6b65b33b258999504, type: 3}
+  m_Name: VictoryReward
+  m_EditorClassIdentifier: 
+  rewardName: 1VictoryReward
+  icon: {fileID: 21300000, guid: a8927ab1dadd4a246b607578d24eadc7, type: 3}
+  victory: 1

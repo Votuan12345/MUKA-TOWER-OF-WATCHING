@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99fe53bd04feadf498a2f0fd050de5ce, type: 3}
+  m_Name: DailyGiftConfig
+  m_EditorClassIdentifier: 
+  cycleResetHours: 24
+  rewards:
+  - rewardName: 1 Teleport
+    rewardIcon: {fileID: 21300000, guid: 1b2491559d68e1f46ae37782efcfa1ca, type: 3}
+    requiredOnlineMinutes: 6
+    reward: {fileID: 11400000, guid: 96e20edc33fb5914bbe23b4466718a5b, type: 2}
+  - rewardName: 1 Normal Gear
+    rewardIcon: {fileID: 21300000, guid: 253c7d1965dae824980f5a5e9653bf77, type: 3}
+    requiredOnlineMinutes: 12
+    reward: {fileID: 11400000, guid: be8a5834fcce11e4f8704abe91f28526, type: 2}
+  - rewardName: 1 Teleport
+    rewardIcon: {fileID: 21300000, guid: 1b2491559d68e1f46ae37782efcfa1ca, type: 3}
+    requiredOnlineMinutes: 18
+    reward: {fileID: 11400000, guid: 96e20edc33fb5914bbe23b4466718a5b, type: 2}
+  - rewardName: 1 Frosty Gear
+    rewardIcon: {fileID: 21300000, guid: fd769995f7fd8644e854126996f7322c, type: 3}
+    requiredOnlineMinutes: 24
+    reward: {fileID: 11400000, guid: 918d5e3afe6267045bcce67fe66066e7, type: 2}
+  - rewardName: 1 Win
+    rewardIcon: {fileID: 21300000, guid: a8927ab1dadd4a246b607578d24eadc7, type: 3}
+    requiredOnlineMinutes: 30
+    reward: {fileID: 11400000, guid: 37ce016b2467a7547b77d2631fda4472, type: 2}
+  - rewardName: 1 Teleport
+    rewardIcon: {fileID: 21300000, guid: 1b2491559d68e1f46ae37782efcfa1ca, type: 3}
+    requiredOnlineMinutes: 36
+    reward: {fileID: 11400000, guid: 96e20edc33fb5914bbe23b4466718a5b, type: 2}
+  - rewardName: 1 Rainbow Gear
+    rewardIcon: {fileID: 21300000, guid: 8a250dab668554e47a6dcb1bea841039, type: 3}
+    requiredOnlineMinutes: 42
+    reward: {fileID: 11400000, guid: ad5251d626cdf644f9d8b7e1ca41fdfa, type: 2}
+  - rewardName: 1 Teleport
+    rewardIcon: {fileID: 21300000, guid: 1b2491559d68e1f46ae37782efcfa1ca, type: 3}
+    requiredOnlineMinutes: 48
+    reward: {fileID: 11400000, guid: 96e20edc33fb5914bbe23b4466718a5b, type: 2}
+  - rewardName: 1 Win
+    rewardIcon: {fileID: 21300000, guid: a8927ab1dadd4a246b607578d24eadc7, type: 3}
+    requiredOnlineMinutes: 54
+    reward: {fileID: 11400000, guid: 37ce016b2467a7547b77d2631fda4472, type: 2}
+  - rewardName: 1 Troll Gear
+    rewardIcon: {fileID: 21300000, guid: 404f4e060869310418a58281ad59323b, type: 3}
+    requiredOnlineMinutes: 60
+    reward: {fileID: 11400000, guid: c4ad576afa457504895d5225f2652892, type: 2}

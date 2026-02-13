@@ -1,0 +1,74 @@
+using UnityEngine;
+
+namespace BehaviorDesigner.Runtime.Tasks
+{
+    [TaskCategory("Custom/Combat")]
+    [TaskDescription("Faces and attacks the target")]
+    public class AttackTarget : Action
+    {
+        [SharedRequired]
+        [SerializeField] private AIEntity aiEntity;
+        
+        [SerializeField] private SharedFloat rotationSpeed = 10f;
+        [SerializeField] private SharedInt itemSlotID = 0;
+        [SerializeField] private AIItemManager itemManager;
+
+        public override void OnAwake()
+        {
+          
+        }
+
+        public override void OnStart()
+        {
+        }
+
+        public override TaskStatus OnUpdate()
+        {
+            if (aiEntity.target == null)
+                return TaskStatus.Failure;
+
+            FaceTarget();
+
+            if (IsLookingAtTarget())
+            {
+                UseItem();
+                return TaskStatus.Success;
+            }
+
+            return TaskStatus.Running;
+        }
+
+        private void FaceTarget()
+        {
+            Vector3 direction = aiEntity.target.position - transform.position;
+            direction.y = 0;
+
+            if (direction.sqrMagnitude > 0.01f)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(direction);
+                transform.rotation = Quaternion.Slerp(
+                    transform.rotation, 
+                    targetRotation, 
+                    Time.deltaTime * rotationSpeed.Value
+                );
+            }
+        }
+
+        private bool IsLookingAtTarget()
+        {
+            Vector3 directionToTarget = (aiEntity.target.position - transform.position).normalized;
+            float angle = Vector3.Angle(transform.forward, directionToTarget);
+            return angle < 15f;
+        }
+
+        private void UseItem()
+        {
+            itemManager.ActiveItem();
+        }
+
+        public override void OnEnd()
+        {
+           
+        }
+    }
+}

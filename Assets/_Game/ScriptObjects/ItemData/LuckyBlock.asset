@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a159564a24845289cee1e6d508e1b7e, type: 3}
+  m_Name: LuckyBlock
+  m_EditorClassIdentifier: 
+  itemId: LuckyBlock
+  itemName: LuckyBlock
+  icon: {fileID: 21300000, guid: fd769995f7fd8644e854126996f7322c, type: 3}
+  type: 2
+  soundId: 
+  timeCoolDown: 300
+  luckyBlocks:
+  - name: LuckyBlock_Yellow
+    icon: {fileID: 21300000, guid: 253c7d1965dae824980f5a5e9653bf77, type: 3}
+    info: 
+    unlockedByDefault: 1
+    unlockRebirthLevel: 0
+    rewards:
+    - {fileID: 11400000, guid: 2a6a34ee2cbe06b4c8775c0c3704e8d8, type: 2}
+    - {fileID: 11400000, guid: 4f51bcd16dd1b724ba3c73a4f76d5789, type: 2}
+    - {fileID: 11400000, guid: 4c417fd8d4292744bbc5db57285e8b3f, type: 2}
+  - name: LuckyBlock_Blue
+    icon: {fileID: 21300000, guid: fd769995f7fd8644e854126996f7322c, type: 3}
+    info: 
+    unlockedByDefault: 0
+    unlockRebirthLevel: 1
+    rewards:
+    - {fileID: 11400000, guid: 3ec734002fbe5d644a5542a46ef765be, type: 2}
+    - {fileID: 11400000, guid: 328f26ada6115ba4ea6d79047eede4d8, type: 2}
+    - {fileID: 11400000, guid: dd2d084a041afa946b4ca75487ccfbdc, type: 2}
+    - {fileID: 11400000, guid: 2a6a34ee2cbe06b4c8775c0c3704e8d8, type: 2}
+    - {fileID: 11400000, guid: 749b7df5e52858945aeeaf28bd4550b8, type: 2}
+  - name: LuckyBlock_RainBow
+    icon: {fileID: 21300000, guid: 8a250dab668554e47a6dcb1bea841039, type: 3}
+    info: 
+    unlockedByDefault: 0
+    unlockRebirthLevel: 2
+    rewards:
+    - {fileID: 11400000, guid: 582de1978e8cd6143a5f4fb2c636fa86, type: 2}
+    - {fileID: 11400000, guid: dd2d084a041afa946b4ca75487ccfbdc, type: 2}
+    - {fileID: 11400000, guid: d17c3223ba59aa94d95ed19399eb7257, type: 2}
+    - {fileID: 11400000, guid: 4c417fd8d4292744bbc5db57285e8b3f, type: 2}
+    - {fileID: 11400000, guid: 3ec734002fbe5d644a5542a46ef765be, type: 2}
+  - name: LuckyBlock_Troll
+    icon: {fileID: 21300000, guid: 404f4e060869310418a58281ad59323b, type: 3}
+    info: 
+    unlockedByDefault: 0
+    unlockRebirthLevel: 4
+    rewards:
+    - {fileID: 11400000, guid: 328f26ada6115ba4ea6d79047eede4d8, type: 2}
+    - {fileID: 11400000, guid: 68469eb494c6b6840953ad974c1323d0, type: 2}
+    - {fileID: 11400000, guid: dd2d084a041afa946b4ca75487ccfbdc, type: 2}
+    - {fileID: 11400000, guid: 4c417fd8d4292744bbc5db57285e8b3f, type: 2}
+    - {fileID: 11400000, guid: d17c3223ba59aa94d95ed19399eb7257, type: 2}
+    - {fileID: 11400000, guid: 582de1978e8cd6143a5f4fb2c636fa86, type: 2}
+  - name: LuckyBlock_Green
+    icon: {fileID: 21300000, guid: b6616ce6ab755cc4d9a225a2e2fbfc1f, type: 3}
+    info: 
+    unlockedByDefault: 0
+    unlockRebirthLevel: 29
+    rewards:
+    - {fileID: 11400000, guid: 749b7df5e52858945aeeaf28bd4550b8, type: 2}
+    - {fileID: 11400000, guid: 328f26ada6115ba4ea6d79047eede4d8, type: 2}
+    - {fileID: 0}
+  extendSound: 
