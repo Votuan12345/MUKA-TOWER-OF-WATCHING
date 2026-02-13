@@ -10919,7 +10919,7 @@ GameObject:
   m_Layer: 0
   m_Name: SpawnPlayer
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -10932,7 +10932,7 @@ Transform:
   m_GameObject: {fileID: 114962275}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -142.46, y: 0, z: -25.2}
+  m_LocalPosition: {x: -141.16, y: 0, z: -25.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14303,6 +14303,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 151918043}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &155815926
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 155815927}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &155815927
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 155815926}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.34135488, y: -0.61040676, z: 0.32814366, w: -0.63498205}
+  m_LocalPosition: {x: -143.51051, y: 5.011605, z: -25.292803}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &156271734
 GameObject:
   m_ObjectHideFlags: 0
@@ -38063,7 +38094,7 @@ GameObject:
   - component: {fileID: 470174184}
   - component: {fileID: 470174185}
   m_Layer: 0
-  m_Name: Virtual Camera
+  m_Name: Virtual Camera l
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -156040,7 +156071,7 @@ MonoBehaviour:
   - {fileID: 1698199631}
   - {fileID: 72071412}
   delayTimes:
-  - 3
+  - 1
   - 3
   - 2.2
   - 3
@@ -177053,3 +177084,4 @@ SceneRoots:
   - {fileID: 592171121}
   - {fileID: 739463339}
   - {fileID: 1498334998}
+  - {fileID: 155815927}
