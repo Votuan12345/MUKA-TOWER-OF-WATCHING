@@ -84,7 +84,7 @@ namespace NHT
         
         public void SetCameraStartGame()
         {
-            UpdateWithInput(Time.deltaTime, 0, new Vector3(0, -50f, 0));
+            UpdateWithInput(Time.deltaTime, 0, new Vector3(0, -45f, 0));
         }
         
         public void UpdateWithInput(float deltaTime, float zoomInput, Vector3 rotationInput)
