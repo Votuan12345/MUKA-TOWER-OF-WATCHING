@@ -100,6 +100,7 @@ public class DollMovement : MonoBehaviour
             LookAtPlayer();
     }
 
+    
     private void UpdatePlayerTracking()
     {
         if (isMoving) return;

@@ -21,6 +21,14 @@ MonoBehaviour:
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1913677784-0
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-898010172-0
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-2108287623-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-2094674501-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1669353775-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-489170879-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-359706887-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-236845826-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-2067040572-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1045042624-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1278492145-0
         values:
         - colorIndex: 2
           iconNameOrGuid: 
@@ -34,6 +42,38 @@ MonoBehaviour:
           iconNameOrGuid: 
           isIconRecursive: 0
           isColorRecursive: 1
+        - colorIndex: 0
+          iconNameOrGuid: AvatarMask On Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: AvatarMask On Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: AvatarMask On Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: AvatarMask On Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: AvatarMask On Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: AvatarMask On Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: AvatarMask On Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: AvatarMask On Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
   bookmarks: []
   bookmarkedScenePaths:
   - Assets/_Game/Scenes/LoadingScene.unity
