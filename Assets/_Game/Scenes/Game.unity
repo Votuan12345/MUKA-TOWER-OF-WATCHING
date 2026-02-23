@@ -2889,7 +2889,7 @@ MonoBehaviour:
   updateInterval: 0.05
   cullingDistance: 100
   maxUpdatePerFrame: 15
-  mainCamera: {fileID: 0}
+  mainCamera: {fileID: 4050794526526398563}
 --- !u!4 &51775154
 Transform:
   m_ObjectHideFlags: 0
@@ -78926,7 +78926,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 625b2455b4d6e8e4282adb76ef2dd275, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  purchaseData: {fileID: 0}
+  purchaseData: {fileID: 11400000, guid: 53ffa35f6d58b8b41a3bd060e322f643, type: 2}
 --- !u!4 &1571006857
 Transform:
   m_ObjectHideFlags: 0

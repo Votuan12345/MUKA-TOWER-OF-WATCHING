@@ -25,7 +25,7 @@ public class DollMovement : MonoBehaviour
         InitializePosition();
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         if (!IsValid()) return;
 
