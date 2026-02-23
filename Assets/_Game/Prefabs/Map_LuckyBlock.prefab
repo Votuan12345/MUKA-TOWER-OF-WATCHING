@@ -41891,6 +41891,10 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -9177315015268916116, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Kinh2
+      objectReference: {fileID: 0}
+    - target: {fileID: -9177315015268916116, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -42191,6 +42195,10 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -7986204858453182965, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Kinh7
+      objectReference: {fileID: 0}
+    - target: {fileID: -7986204858453182965, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -42449,6 +42457,10 @@ PrefabInstance:
     - target: {fileID: -6743012613854139680, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -6729622164571981370, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Kinh5
       objectReference: {fileID: 0}
     - target: {fileID: -6729622164571981370, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -42829,6 +42841,10 @@ PrefabInstance:
     - target: {fileID: -5171767202947955558, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -5152035635741996844, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Kinh4
       objectReference: {fileID: 0}
     - target: {fileID: -5152035635741996844, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -44227,6 +44243,10 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1865651867989483640, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Kinh6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1865651867989483640, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -44437,6 +44457,10 @@ PrefabInstance:
     - target: {fileID: 2995079268016653277, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_LocalScale.z
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001501249093159096, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Kinh1
       objectReference: {fileID: 0}
     - target: {fileID: 3001501249093159096, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -44919,12 +44943,20 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5251898993602921241, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Kinh3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5251898993602921241, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5309309502675379320, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5309766997137295113, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Kinh9
       objectReference: {fileID: 0}
     - target: {fileID: 5309766997137295113, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -45633,6 +45665,10 @@ PrefabInstance:
     - target: {fileID: 8527272622299028695, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8566006772589755591, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: kinh8
       objectReference: {fileID: 0}
     - target: {fileID: 8566006772589755591, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -48779,7 +48815,7 @@ MonoBehaviour:
   fadeManager: {fileID: 1351271618871865465}
   collider: {fileID: 6125442005523178352}
   baseCollider: {fileID: 4453429716048856886}
-  isAutoVanishing: 1
+  isAutoVanishing: 0
 --- !u!114 &1351271618871865465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51814,7 +51850,7 @@ MonoBehaviour:
   fadeManager: {fileID: 7611819170166117185}
   collider: {fileID: 2068624490044373414}
   baseCollider: {fileID: 7145961481526130191}
-  isAutoVanishing: 1
+  isAutoVanishing: 0
 --- !u!114 &7611819170166117185
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53179,7 +53215,7 @@ MonoBehaviour:
   fadeManager: {fileID: 997305695888261529}
   collider: {fileID: 6391731803838451873}
   baseCollider: {fileID: 1603297837611963713}
-  isAutoVanishing: 1
+  isAutoVanishing: 0
 --- !u!114 &997305695888261529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53648,7 +53684,7 @@ MonoBehaviour:
   fadeManager: {fileID: 1740024527528370485}
   collider: {fileID: 2118018717835949043}
   baseCollider: {fileID: 4669425731864982539}
-  isAutoVanishing: 1
+  isAutoVanishing: 0
 --- !u!114 &1740024527528370485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55765,7 +55801,7 @@ MonoBehaviour:
   fadeManager: {fileID: 7895853595131199638}
   collider: {fileID: 4638976855341471853}
   baseCollider: {fileID: 8088560729923962793}
-  isAutoVanishing: 1
+  isAutoVanishing: 0
 --- !u!114 &7895853595131199638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57799,7 +57835,7 @@ MonoBehaviour:
   fadeManager: {fileID: 3764043475850175088}
   collider: {fileID: 5628966775392356739}
   baseCollider: {fileID: 8029861271200760151}
-  isAutoVanishing: 1
+  isAutoVanishing: 0
 --- !u!114 &3764043475850175088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60067,7 +60103,7 @@ MonoBehaviour:
   fadeManager: {fileID: 2355401130746106019}
   collider: {fileID: 6610262859249357418}
   baseCollider: {fileID: 5790662389297292737}
-  isAutoVanishing: 1
+  isAutoVanishing: 0
 --- !u!114 &2355401130746106019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60168,7 +60204,7 @@ MonoBehaviour:
   fadeManager: {fileID: 1176746251009428116}
   collider: {fileID: 8587740174732100160}
   baseCollider: {fileID: 7406949301029169847}
-  isAutoVanishing: 1
+  isAutoVanishing: 0
 --- !u!114 &1176746251009428116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67015,7 +67051,7 @@ MonoBehaviour:
   fadeManager: {fileID: 4841917911005864159}
   collider: {fileID: 6244243149524129072}
   baseCollider: {fileID: 7978552304450199176}
-  isAutoVanishing: 1
+  isAutoVanishing: 0
 --- !u!114 &4841917911005864159
 MonoBehaviour:
   m_ObjectHideFlags: 0
