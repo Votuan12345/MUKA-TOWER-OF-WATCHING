@@ -245,7 +245,7 @@ public class RedLightGameManager : MonoBehaviour
         {
             OnGameWin?.Invoke();
             
-            SquidGameDoor.OpenDoor();
+            //SquidGameDoor.OpenDoor();
             GameManager.Ins.OnStartParkourGame();
             DataManager.Ins.SetPlayerSquidGame(true);
         }

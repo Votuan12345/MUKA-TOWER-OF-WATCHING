@@ -7,14 +7,14 @@ using UnityEngine;
 
 public class CheckPointManager : Singleton<CheckPointManager>
 {
-    [Title("CheckPoint Settings")]
-    [SerializeField, ChildGameObjectsOnly] 
+    [Title("CheckPoint Settings")] [SerializeField, ChildGameObjectsOnly]
     private List<CheckPoint> _checkPoints = new List<CheckPoint>();
+
     [SerializeField] private NHTCharacterController _characterController;
     [SerializeField, ReadOnly] private int _currentCheckPointIndex = -1;
     public int CurrentIndex => _currentCheckPointIndex;
     public int TotalCheckPoints => _checkPoints.Count;
-    
+
     [SerializeField] private GameObject vfxCheckPointPrefab;
 
     public void LoadSaveCheckPoint()
@@ -25,9 +25,10 @@ public class CheckPointManager : Singleton<CheckPointManager>
             GameManager.Ins.SetCharacterDefaultPosition();
             return;
         }
+
         SetCharacterCurrentCheckPoint();
-        
     }
+
     private void InitializeCheckPoints()
     {
         foreach (var checkPoint in _checkPoints)
@@ -35,21 +36,23 @@ public class CheckPointManager : Singleton<CheckPointManager>
             checkPoint.InitCheckPoint(this);
         }
     }
+
     [Button("Snap All To Ground", ButtonSizes.Medium)]
     private void SnapAllCheckPointsToGround()
     {
         foreach (var cp in _checkPoints)
         {
             if (cp == null) continue;
-                
+
             if (Physics.Raycast(cp.transform.position, Vector3.down, out RaycastHit hit, 100f))
             {
                 cp.transform.position = hit.point + new Vector3(0, 0.01f, 0);
             }
         }
-            
+
         Debug.Log($"Snapped {_checkPoints.Count} checkpoints to ground");
     }
+
     [Button("Get Child CheckPoints", ButtonSizes.Medium)]
     private void GetChildCheckPoints()
     {
@@ -63,7 +66,7 @@ public class CheckPointManager : Singleton<CheckPointManager>
         _characterController.SetCharacterPosition(_checkPoints[_currentCheckPointIndex].transform.position, true);
         NavMeshLinkCostRandomizer.Ins.RandomizeCosts();
     }
-    
+
     public void SetCurrentCheckPoint(CheckPoint checkPoint)
     {
         if (_checkPoints.Contains(checkPoint))
@@ -73,9 +76,8 @@ public class CheckPointManager : Singleton<CheckPointManager>
             DOVirtual.DelayedCall(2, () =>
             {
                 vfxCheckPointPrefab.SetActive(false);
-                if(CustomManagerAds.Ins.IsInterCooldownOver())
+                if (CustomManagerAds.Ins.IsInterCooldownOver())
                     UIManager.Ins.OpenUI<UICheckPoint>();
-
             });
         }
     }
@@ -90,6 +92,7 @@ public class CheckPointManager : Singleton<CheckPointManager>
             vfxCheckPointPrefab.transform.position = checkPoint.transform.position;
         }
     }
+
     [Button("Reset To Checkpoint Below Character", ButtonSizes.Medium)]
     public void ResetToCheckpointBelowCharacter()
     {
@@ -98,6 +101,7 @@ public class CheckPointManager : Singleton<CheckPointManager>
             Debug.LogWarning("CharacterController is null");
             return;
         }
+
         float characterY = _characterController.transform.position.y;
         int targetIndex = -1;
         for (int i = 0; i <= _currentCheckPointIndex; i++)
@@ -107,6 +111,7 @@ public class CheckPointManager : Singleton<CheckPointManager>
                 targetIndex = i;
             }
         }
+
         if (targetIndex == -1)
         {
             _currentCheckPointIndex = -1;
@@ -114,16 +119,19 @@ public class CheckPointManager : Singleton<CheckPointManager>
             {
                 _checkPoints[i].Reset();
             }
+
             Debug.LogWarning("No checkpoint found below character");
             return;
         }
+
         for (int i = targetIndex + 1; i <= _currentCheckPointIndex; i++)
         {
             _checkPoints[i].Reset();
         }
+
         _currentCheckPointIndex = targetIndex;
         // SetCharacterCurrentCheckPoint();
-    
+
         Debug.Log($"Reset to checkpoint {targetIndex} at Y={_checkPoints[targetIndex].transform.position.y}");
     }
 
@@ -133,5 +141,19 @@ public class CheckPointManager : Singleton<CheckPointManager>
         _currentCheckPointIndex = index;
         SetCharacterCurrentCheckPoint();
     }
-    
+
+    [Button("Find CheckPoint")]
+    private void FindCheckPoint()
+    {
+        _checkPoints.Clear();
+
+        CheckPoint[] cps = GetComponentsInChildren<CheckPoint>();
+        _checkPoints.AddRange(cps);
+    }
+
+    [Button("Clear CheckPoints")]
+    private void ClearCheckPoints()
+    {
+        _checkPoints.Clear();
+    }
 }
