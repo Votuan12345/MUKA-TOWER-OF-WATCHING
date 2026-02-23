@@ -1,10 +1,11 @@
-using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class RopeAutoRotating : MonoBehaviour
 {
-    [SerializeField] private float normalSpeed = 180f; 
-    [SerializeField] private float fastSpeed = 720f;
+    [SerializeField] private float normalSpeed = 45f; 
+    [SerializeField] private float fastSpeed = 90f;
     
     private float currentSpeed;
 
@@ -34,5 +35,16 @@ public class RopeAutoRotating : MonoBehaviour
             }
         }
     }
-
+    
+    [Button("Check Speed")]
+    void CheckSpeed()
+    {
+        Debug.Log($"Current Speed: {currentSpeed}");
+    }
+    
+    [Button("Reset Speed")]
+    void ResetSpeed(float speed)
+    {
+        currentSpeed = speed;
+    }
 }

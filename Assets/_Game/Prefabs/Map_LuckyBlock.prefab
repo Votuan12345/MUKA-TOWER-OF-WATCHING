@@ -29929,6 +29929,59 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 9.999999, y: 0.9984632, z: 1.0000027}
   m_Center: {x: -1.7800074, y: 0.47999942, z: -10.000018}
+--- !u!1 &6824582160820882718
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3020550076009934113}
+  - component: {fileID: 1321348452448385667}
+  m_Layer: 0
+  m_Name: Collider Ground
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3020550076009934113
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6824582160820882718}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: -0.9422584, z: 59.6}
+  m_LocalScale: {x: 65, y: 2, z: 140}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7022236748776279903}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1321348452448385667
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6824582160820882718}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6837735618164306116
 GameObject:
   m_ObjectHideFlags: 0
@@ -44030,6 +44083,10 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1178736514425480961, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Ground Out Map
+      objectReference: {fileID: 0}
+    - target: {fileID: 1178736514425480961, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -45692,6 +45749,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3697772197294672481, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8761015425361653124}
+    - targetCorrespondingSourceObject: {fileID: -2023045821130209021, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      insertIndex: 18
+      addedObject: {fileID: 3020550076009934113}
     - targetCorrespondingSourceObject: {fileID: -8101960131446378096, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       insertIndex: 233
       addedObject: {fileID: 982694192346668848}
@@ -52061,8 +52121,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37930681193f4764c9f675d3ca857f36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  normalSpeed: 180
-  fastSpeed: 720
+  normalSpeed: 45
+  fastSpeed: 90
 --- !u!114 &6062230477001271172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63804,6 +63864,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.9999995, y: 0.99999976, z: 7.999998}
   m_Center: {x: -0.00000035762784, y: 0.000000029802333, z: -2.4999998}
+--- !u!4 &7022236748776279903 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2023045821130209021, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+  m_PrefabInstance: {fileID: 188955012938008156}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7030875857594638779 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2085732042342963225, guid: e86224b96787f264abe588bbfabcd674, type: 3}
