@@ -104,6 +104,13 @@ namespace NHT
 
                 // Process rotation input
                 Quaternion rotationFromInput = Quaternion.Euler(FollowTransform.up * (rotationInput.x * RotationSpeed));
+                
+                // Fix Bug: The camera cannot be rotated.
+                if (PlanarDirection == Vector3.zero && FollowTransform != null)
+                {
+                    PlanarDirection = FollowTransform.forward;
+                }
+                
                 PlanarDirection = rotationFromInput * PlanarDirection;
                 PlanarDirection = Vector3.Cross(FollowTransform.up, Vector3.Cross(PlanarDirection, FollowTransform.up));
                 Quaternion planarRot = Quaternion.LookRotation(PlanarDirection, FollowTransform.up);

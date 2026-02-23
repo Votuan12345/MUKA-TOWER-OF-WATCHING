@@ -183,7 +183,7 @@ public class RedLightGameManager : MonoBehaviour
         isGreenLight = true;
         isRedLight = false;
         OnGreenLight?.Invoke();
-        Debug.Log("GREEN LIGHT - Di chuyển được!");
+        //Debug.Log("GREEN LIGHT - Di chuyển được!");
     }
     
     private void SetRedLight()
@@ -193,7 +193,7 @@ public class RedLightGameManager : MonoBehaviour
         isGreenLight = false;
         isRedLight = true;
         OnRedLight?.Invoke();
-        Debug.Log("RED LIGHT - Dừng lại!");
+        //Debug.Log("RED LIGHT - Dừng lại!");
     }
     
     public void PlayerMovedDuringRedLight()

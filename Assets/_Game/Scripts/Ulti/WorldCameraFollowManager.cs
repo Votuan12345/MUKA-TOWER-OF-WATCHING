@@ -72,7 +72,7 @@ public class FollowConfig
         }
 
 #if UNITY_EDITOR
-        Debug.Log($"[FollowManager] {(visible ? "Show" : "Hide")} {transform?.name}");
+        //Debug.Log($"[FollowManager] {(visible ? "Show" : "Hide")} {transform?.name}");
 #endif
     }
 }
