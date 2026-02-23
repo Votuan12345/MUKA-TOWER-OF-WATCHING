@@ -5,7 +5,7 @@ using BehaviorDesigner.Runtime.Tasks;
 using NHT;
 
 
-[TaskDescription("Di chuyển ngẫu nhiên trên NavMesh")]
+[TaskDescription("Selects a random reachable position on the NavMesh within the given radius and moves the agent toward it.")]
 public class RandomNavMeshMove : Action
 {
     public SharedFloat radius = 10f;
