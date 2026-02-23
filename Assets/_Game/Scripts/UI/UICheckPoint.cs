@@ -24,7 +24,7 @@ public class UICheckPoint : UICanvas
     public override void Open()
     {
         base.Open();
-        Time.timeScale = 0;
+        //Time.timeScale = 0;
         transform.SetAsLastSibling();
         
         PopupAnimationUtility.ShowWithMultipleEffects(
@@ -37,7 +37,7 @@ public class UICheckPoint : UICanvas
         );
         
         AudioManager.Ins.Play("CheckPoint");
-        
+
         currentTime = timeShowAds;
         
         counterTween?.Kill();
