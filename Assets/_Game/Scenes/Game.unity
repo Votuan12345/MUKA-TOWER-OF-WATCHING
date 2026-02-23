@@ -1651,7 +1651,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_3
+      value: CheckPointPlayer_4
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -2775,7 +2775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_8
+      value: CheckPointPlayer_9
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -14693,7 +14693,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_5
+      value: CheckPointPlayer_6
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -15077,7 +15077,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_7
+      value: CheckPointPlayer_8
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -37872,6 +37872,137 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -1330066326970181761, guid: b0e850e7c8c95bb4c87c53fa4709e548, type: 3}
   m_PrefabInstance: {fileID: 752276334}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &756635738
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1616896535}
+    m_Modifications:
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -55.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.035
+      objectReference: {fileID: 0}
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -25.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_Name
+      value: CheckPointPlayer_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3147744078485597119, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116292740866897626, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: checkPointManager
+      value: 
+      objectReference: {fileID: 1616896536}
+    - target: {fileID: 6986069776525946512, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6986069776525946512, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6986069776525946512, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.3
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 125820726685379159, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 756635741}
+  m_SourcePrefab: {fileID: 100100000, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+--- !u!4 &756635739 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 733683020325123029, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+  m_PrefabInstance: {fileID: 756635738}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &756635740 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+  m_PrefabInstance: {fileID: 756635738}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &756635741
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756635740}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 2, z: 3.050107}
+  m_Center: {x: -3.5603505e-16, y: 0.85, z: -0.5250536}
+--- !u!114 &756635742 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4116292740866897626, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
+  m_PrefabInstance: {fileID: 756635738}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756635740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cc69a6ba56fa9449a96a1f26bc9087d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &756749908
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43300,7 +43431,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_12
+      value: CheckPointPlayer_13
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -47510,7 +47641,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_6
+      value: CheckPointPlayer_7
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -61046,7 +61177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_9
+      value: CheckPointPlayer_10
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -62455,7 +62586,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_17
+      value: CheckPointPlayer_18
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -65232,7 +65363,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_4
+      value: CheckPointPlayer_5
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -67578,7 +67709,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_10
+      value: CheckPointPlayer_11
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -70012,7 +70143,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_13
+      value: CheckPointPlayer_14
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -82166,6 +82297,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 494461670}
+  - {fileID: 756635739}
   - {fileID: 522717719}
   - {fileID: 26838535}
   - {fileID: 1271678529}
@@ -82198,6 +82330,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _checkPoints:
   - {fileID: 494461672}
+  - {fileID: 756635742}
   - {fileID: 522717721}
   - {fileID: 26838533}
   - {fileID: 1271678527}
@@ -84789,7 +84922,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_11
+      value: CheckPointPlayer_12
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -90199,7 +90332,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_16
+      value: CheckPointPlayer_17
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -92689,7 +92822,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_14
+      value: CheckPointPlayer_15
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -94540,7 +94673,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_15
+      value: CheckPointPlayer_16
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
@@ -108555,7 +108688,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_Name
-      value: CheckPointPlayer_2
+      value: CheckPointPlayer_3
       objectReference: {fileID: 0}
     - target: {fileID: 1241178918974375052, guid: 2be29d30a8e11c440bc4e0dd5a9af17b, type: 3}
       propertyPath: m_IsActive
