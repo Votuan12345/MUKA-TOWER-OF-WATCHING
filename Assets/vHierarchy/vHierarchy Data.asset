@@ -29,6 +29,7 @@ MonoBehaviour:
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-2067040572-0
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1045042624-0
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1278492145-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1035304841716316941-5329575875431807903
         values:
         - colorIndex: 2
           iconNameOrGuid: 
@@ -38,7 +39,7 @@ MonoBehaviour:
           iconNameOrGuid: 
           isIconRecursive: 0
           isColorRecursive: 1
-        - colorIndex: 7
+        - colorIndex: 9
           iconNameOrGuid: 
           isIconRecursive: 0
           isColorRecursive: 1
@@ -74,6 +75,10 @@ MonoBehaviour:
           iconNameOrGuid: AvatarMask On Icon
           isIconRecursive: 1
           isColorRecursive: 0
+        - colorIndex: 7
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
   bookmarks: []
   bookmarkedScenePaths:
   - Assets/_Game/Scenes/LoadingScene.unity

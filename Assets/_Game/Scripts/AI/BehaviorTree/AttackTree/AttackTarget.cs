@@ -28,13 +28,19 @@ namespace BehaviorDesigner.Runtime.Tasks
                 return TaskStatus.Failure;
 
             FaceTarget();
-
+            
             if (IsLookingAtTarget())
             {
                 UseItem();
                 return TaskStatus.Success;
             }
 
+            // Fix Bug: If target moves out of range while attacking, stop attacking and return failure
+            if ((aiEntity.target.position - transform.position).sqrMagnitude > (2.5f * 2.5f))
+            {
+                return TaskStatus.Failure;
+            }
+            
             return TaskStatus.Running;
         }
 

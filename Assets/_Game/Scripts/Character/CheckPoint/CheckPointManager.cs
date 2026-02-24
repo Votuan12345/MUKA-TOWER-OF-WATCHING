@@ -14,7 +14,8 @@ public class CheckPointManager : Singleton<CheckPointManager>
     [SerializeField, ReadOnly] private int _currentCheckPointIndex = -1;
     public int CurrentIndex => _currentCheckPointIndex;
     public int TotalCheckPoints => _checkPoints.Count;
-
+    public List<CheckPoint> CheckPoints => _checkPoints;
+    
     [SerializeField] private GameObject vfxCheckPointPrefab;
 
     public void LoadSaveCheckPoint()

@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 using System.Collections.Generic;
@@ -36,6 +37,11 @@ namespace NHT
             SetAllRigidbodiesKinematic(true);
         }
 
+        private void OnEnable()
+        {
+            smokePrefab.gameObject.SetActive(false);
+        }
+
         private void CacheRigidbodies()
         {
             Rigidbody[] allRigidbodies = GetComponentsInChildren<Rigidbody>(true);
@@ -61,13 +67,15 @@ namespace NHT
             animator.SetBool(IsGroundedParam, isGrounded);
             if (isGrounded)
             {
-                if(smokePrefab== null||smokePrefab.isPlaying) return;
-                smokePrefab.Play();
+                if(smokePrefab== null) return;
+                //
+                smokePrefab.gameObject.SetActive(true);
             }
             else
             {
-                if(smokePrefab== null||smokePrefab.isStopped) return;
-                smokePrefab.Stop();
+                if(smokePrefab== null) return;
+                //
+                smokePrefab.gameObject.SetActive(false);
             }
         }
 

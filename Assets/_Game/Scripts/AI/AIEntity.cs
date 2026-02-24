@@ -2,6 +2,7 @@ using System.Collections;
 using BehaviorDesigner.Runtime;
 using Gilzoide.UpdateManager;
 using NHT;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
@@ -20,8 +21,10 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
     public bool IsKnockedBack => isKnockedBack;
     public bool IsRecoveringFromKnockBack => isRecoveringFromKnockback;
     public bool IsKnocked => isKnockedBack;
-
-    [HideInInspector] public Transform target;
+    
+    // Fix Bug
+    public int CurrentIndexTarget { get; set; } = 0;
+    [ReadOnly] public Transform target;
 
     private bool isKnockedBack;
     private bool isRecoveringFromKnockback;
@@ -72,13 +75,17 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
     private void OnLinkEnd(OffMeshLinkMoveMethod method)
     {
         if (method != OffMeshLinkMoveMethod.Ladder && !IsGrounded())
+        {
+            Debug.Log("Falling from off-mesh link without landing! Applying damage.");
             TakeDamage(Vector3.down, 10f);
+        }
     }
 
     // ─── Public API ──────────────────────────────────────────────────────────
 
     public void TakeDamage(Vector3 attackerPosition = default, float forceAmount = 0f)
     {
+        //Debug.Log("AI Take Damage!");
         knockbackOrigin = attackerPosition;
         knockbackForce = forceAmount;
         isKnockedBack = true;
@@ -90,6 +97,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
 
         if (pause && currentLinkMethod != OffMeshLinkMoveMethod.Ladder && !IsGrounded())
         {
+            Debug.Log("AI SetPauseCharacter called without landing! Applying damage.");
             TakeDamage(Vector3.down, 10f);
             return;
         }
@@ -100,6 +108,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
 
     public void SetRecover()
     {
+        //Debug.Log("SetRecover");
         animationManager.ResetAllVelocities();
         animationManager.SetAllRigidbodiesKinematic(true);
         animationManager.PlayFalling(false);
@@ -111,7 +120,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
 
     public void SetCharacterPosition(Vector3 position, bool instant)
     {
-        if(isKnockedBack || isRecoveringFromKnockback) return;
+        if (isKnockedBack || isRecoveringFromKnockback) return;
         if (instant) agent.Warp(position);
         else agent.SetDestination(position);
     }
@@ -123,6 +132,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
         isKnockedBack = false;
         isRecoveringFromKnockback = true;
 
+        //Debug.Log("AI Knocked Back!");
         SetAgentActive(false);
         animationManager.SetAllRigidbodiesKinematic(false);
         animationManager.PlayFalling(true);
@@ -134,10 +144,29 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
             StartCoroutine(RecoverCoroutine());
     }
 
+    // private IEnumerator RecoverCoroutine()
+    // {
+    //     yield return KnockbackDelay;
+    //     yield return new WaitUntil(() => animationManager.IsRagdollStopped());
+    //     Debug.Log("AI Recovered!");
+    //     SetRecover();
+    // }
+    
+    // fix bug: error occurs when ragdoll is still moving after knockback delay, causing AI to recover while still in motion
     private IEnumerator RecoverCoroutine()
     {
         yield return KnockbackDelay;
-        yield return new WaitUntil(() => animationManager.IsRagdollStopped());
+
+        float maxWaitTime = 3f;
+        float timer = 0f;
+
+        while (!animationManager.IsRagdollStopped() && timer < maxWaitTime)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        
+        Debug.Log("AI Recover Coroutine finished!");
         SetRecover();
     }
 
@@ -147,5 +176,30 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
         agentLinkMover.enabled = active;
     }
 
-    private bool IsGrounded() => Physics.Raycast(transform.position, Vector3.down, 1f);
+    //private bool IsGrounded() => Physics.Raycast(transform.position, Vector3.down, 1f);
+    
+    //Fix Bug
+    private bool IsGrounded()
+    {
+        return Physics.SphereCast(
+            transform.position + Vector3.up * 0.4f,
+            0.2f,
+            Vector3.down,
+            out RaycastHit hit,
+            0.6f,
+            layerMask: 1 << 0,
+            QueryTriggerInteraction.Ignore
+        );
+    }
+
+#if UNITY_EDITOR
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position + Vector3.up * 0.4f, 0.2f);
+        Gizmos.color = Color.blue;
+        Vector3 pos = transform.position + Vector3.up * 0.4f + Vector3.down * 0.2f;
+        Gizmos.DrawLine(pos, pos + Vector3.down * 0.6f);
+    }
+#endif
 }

@@ -10,12 +10,10 @@ public class RedGreenLightReaction: MonoBehaviour
     {
         if(aIEntity == null)
             aIEntity = GetComponent<AIEntity>();
-      
     }
 
     private void OnEnable()
     {
-       
         ParkourGameManager.Ins.ChangeRedLight += CheckRedLight;
         ParkourGameManager.Ins.ChangeGreenLight += CheckGreenLight;
     }
@@ -35,10 +33,12 @@ public class RedGreenLightReaction: MonoBehaviour
         {
             AudioManager.Ins.PlaySFX("Shooting3D");
             aIEntity.TakeDamage(Vector3.forward, 20f);
+            //Debug.Log("Hit by red light! AI took damage.");
         }
         else
         {
             aIEntity.SetPauseCharacter(true);
+            //Debug.Log("Stop by red light!");
         }
     }
 

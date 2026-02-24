@@ -23,14 +23,15 @@ namespace BehaviorDesigner.Runtime.Tasks
             {
                 if (col.transform == transform) continue;
 
-                var identity = col.GetComponentInParent<ICharacterIdentity>();
-                Debug.Log(identity.GetTransform().name);
+                //var identity = col.GetComponentInParent<ICharacterIdentity>();
+                var identity = col.GetComponent<ICharacterIdentity>();
+                //Debug.Log(identity.GetTransform().name);
                 if (identity == null) continue;
-                Debug.Log("Oke now finding");
+                //Debug.Log("Oke now finding");
                 if (identity.IsKnocked) continue;
 
                 float distance = Vector3.Distance(transform.position, col.transform.position);
-                Debug.Log("Oke now finding not null");
+                //Debug.Log("Oke now finding not null");
                 if (distance < closestDistance)
                 {
                     closestDistance = distance;

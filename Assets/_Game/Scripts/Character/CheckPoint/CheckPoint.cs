@@ -21,8 +21,13 @@ public class CheckPoint : MonoBehaviour
         _isReached = true;
         if (checkPointManager != null)
         {
-            checkPointManager.PlayVFXCheckPoint(this);
-            checkPointManager.SetCurrentCheckPoint(this);
+            // fix bug: check point
+            if (checkPointManager.CurrentIndex < checkPointManager.CheckPoints.IndexOf(this))
+            {
+                checkPointManager.PlayVFXCheckPoint(this);
+                checkPointManager.SetCurrentCheckPoint(this);
+            }
+
         }
         SetVFXCheckPoint();
     }

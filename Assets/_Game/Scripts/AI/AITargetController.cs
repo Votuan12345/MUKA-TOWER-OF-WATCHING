@@ -46,10 +46,15 @@ public class AITargetController : MonoBehaviour
     //         botCharacterIdentity.SetCharacterPosition(targetPosition, true);
     //     }
     // }
+    
+    // call in AI
+    // fix bug: add parameter AIEntity to get current index target
     public void SetBotInRandomTarget(GameObject bot)
     {
         var botCharacterIdentity = bot.GetComponent<ICharacterIdentity>();
-        if (botCharacterIdentity == null) return;
+        AIEntity aiEntity = bot.GetComponent<AIEntity>();
+        
+        if (botCharacterIdentity == null || aiEntity == null) return;
 
         int randomCase;
 
@@ -61,7 +66,9 @@ public class AITargetController : MonoBehaviour
         {
             randomCase = Random.Range(0, 3);
         }
-
+        
+        Debug.Log(randomCase);
+        
         switch (randomCase)
         {
             case 0:
@@ -71,15 +78,16 @@ public class AITargetController : MonoBehaviour
                     botCharacterIdentity.SetCharacterPosition(weightedTarget.transform.position, true);
                 }
                 break;
-
+            
+            // random position near player
             case 1:
                 Vector3 nearPlayerOffset = GetRandomOffset(3f);
                 Vector3 nearPlayerPos = player.position + nearPlayerOffset;
                 botCharacterIdentity.SetCharacterPosition(nearPlayerPos, true);
                 break;
-
+            
             case 2:
-                Target randomTarget = GetRandomTarget();
+                Target randomTarget = GetRandomTarget(aiEntity);
                 if (randomTarget != null)
                 {
                     botCharacterIdentity.SetCharacterPosition(randomTarget.transform.position, true);
@@ -87,10 +95,13 @@ public class AITargetController : MonoBehaviour
                 break;
         }
     }
-    private Target GetRandomTarget()
+    private Target GetRandomTarget(AIEntity aiEntity)
     {
         if (targets == null || targets.Count == 0) return null;
-        int randomIndex = Random.Range(0, targets.Count);
+        //int randomIndex = Random.Range(0, targets.Count);
+        
+        // fix bug:
+        int randomIndex = Random.Range(0, aiEntity.CurrentIndexTarget);
         return targets[randomIndex];
     }
 

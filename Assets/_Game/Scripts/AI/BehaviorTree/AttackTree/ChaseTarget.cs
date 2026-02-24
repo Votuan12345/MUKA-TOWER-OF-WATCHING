@@ -32,7 +32,14 @@ namespace BehaviorDesigner.Runtime.Tasks
             anim.UpdateAnimation(m_Agent.velocity, true);
             if (aiEntity.target == null)
                 return TaskStatus.Failure;
-
+            
+            // Fix Bug:
+            if(!aiEntity.target.TryGetComponent(out ICharacterIdentity identity))
+                return TaskStatus.Failure;
+            
+            if(identity.IsKnocked) return TaskStatus.Failure;
+            //
+            
             if (m_Agent == null || !m_Agent.isOnNavMesh)
                 return TaskStatus.Failure;
 
@@ -43,6 +50,10 @@ namespace BehaviorDesigner.Runtime.Tasks
             }
 
             float distanceToTarget = Vector3.Distance(transform.position, aiEntity.target.position);
+            
+            //fix bug:
+            if(distanceToTarget > 8f) // If target is too far, stop chasing and return failure to trigger other behaviors like patrolling
+                return TaskStatus.Failure;
             
             if (distanceToTarget <= m_Agent.stoppingDistance+1)
             {

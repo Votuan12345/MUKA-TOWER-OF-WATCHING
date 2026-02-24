@@ -102,8 +102,23 @@ public class AgentLinkMover : MonoBehaviour
             NavMeshLink link = (NavMeshLink)Agent.navMeshOwner;
             int areaType = link.area;
             
+            // NavMeshPath path = Agent.path;
+            // Vector3 nextWaypoint = path.status == NavMeshPathStatus.PathComplete ? path.corners[0] : Agent.destination;
+            //Fix Bug: Out index
             NavMeshPath path = Agent.path;
-            Vector3 nextWaypoint = path.status == NavMeshPathStatus.PathComplete ? path.corners[0] : Agent.destination;
+
+            Vector3 nextWaypoint;
+
+            if (path.status == NavMeshPathStatus.PathComplete && 
+                path.corners != null && 
+                path.corners.Length > 0)
+            {
+                nextWaypoint = path.corners[0];
+            }
+            else
+            {
+                nextWaypoint = Agent.destination;
+            }
             
             if (Vector3.Distance(data.endPos, nextWaypoint) < Vector3.Distance(data.startPos, nextWaypoint))
             {

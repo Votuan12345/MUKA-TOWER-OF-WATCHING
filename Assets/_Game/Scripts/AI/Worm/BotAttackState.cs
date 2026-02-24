@@ -39,12 +39,13 @@ public class BotAttackState : IState
         if(bot.CurrentTarget==null) return;
         if (!bot.CurrentTarget.IsKnocked)
         {
+            //Debug.Log($"Attacking {bot.CurrentTarget.GetTransform().name}");
             bot.CurrentTarget.TakeDamage(bot.transform.position, 100f);
             if (bot.Anim != null)
                 bot.Anim.SetTrigger("Attack");
             bot.DetectionArea.RemoveTarget(bot.CurrentTarget);
 
         }
-        Debug.Log($"Attacking {bot.CurrentTarget.GetTransform().name}");
+        //Debug.Log($"Attacking {bot.CurrentTarget.GetTransform().name}");
     }
 }

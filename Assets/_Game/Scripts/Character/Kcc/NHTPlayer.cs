@@ -94,6 +94,7 @@ namespace NHT
             #if UNITY_EDITOR
             float h = Input.GetAxisRaw("Horizontal");
             float v = Input.GetAxisRaw("Vertical");
+            isJumping = Input.GetKeyDown(KeyCode.Space);
             characterInputs.MoveAxisForward = v;
             characterInputs.MoveAxisRight = h;
             #endif

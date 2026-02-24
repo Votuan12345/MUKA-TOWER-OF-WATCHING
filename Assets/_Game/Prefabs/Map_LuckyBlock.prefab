@@ -42079,6 +42079,10 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -8520675179823038003, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Cube.145 - Edit
+      objectReference: {fileID: 0}
+    - target: {fileID: -8520675179823038003, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -42582,6 +42586,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 8d19b22cb165b7348a3f3432ed8be64a, type: 2}
+    - target: {fileID: -6349042706179587985, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 266.9944
+      objectReference: {fileID: 0}
     - target: {fileID: -6346204166558296616, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -42973,6 +42981,10 @@ PrefabInstance:
     - target: {fileID: -4377786596515101785, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -4310503427031299048, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 272.9944
       objectReference: {fileID: 0}
     - target: {fileID: -4270127288842861677, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -43794,6 +43806,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 8d19b22cb165b7348a3f3432ed8be64a, type: 2}
+    - target: {fileID: -188569611036561289, guid: e86224b96787f264abe588bbfabcd674, type: 3}
+      propertyPath: m_Name
+      value: Cube.146 - Error Can't Jump
+      objectReference: {fileID: 0}
     - target: {fileID: -188569611036561289, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -44908,7 +44924,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5098726972351844997, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 277.99435
+      value: 278.9944
       objectReference: {fileID: 0}
     - target: {fileID: 5110482425384375086, guid: e86224b96787f264abe588bbfabcd674, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -51065,7 +51081,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.06666667
   m_MinRegionArea: 0.001
-  m_NavMeshData: {fileID: 23800000, guid: 66ac6599d7a3f4d4ab5ca0348857a72a, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: c813b309b2df31e4999733083e33848d, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &1077638695200595041 stripped
 GameObject:

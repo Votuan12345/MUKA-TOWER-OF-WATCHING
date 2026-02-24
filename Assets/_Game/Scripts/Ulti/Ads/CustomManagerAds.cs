@@ -109,7 +109,7 @@ public class CustomManagerAds : Singleton<CustomManagerAds>
         //     return;
         // }
         //
-        ManagerAds.ins.ShowRewarded((x) => { callback.Invoke(); });
+        ManagerAds.ins?.ShowRewarded((x) => { callback.Invoke(); });
         Debug.Log("Open Rewarded Ad");
     }
 }
