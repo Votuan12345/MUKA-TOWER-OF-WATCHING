@@ -130,7 +130,7 @@ namespace NHT
         {
             if (!IsActive || Speed <= 0f) return;
             if(_charactersOnBelt.Count == 0) return;
-            Debug.Log("Applying force to characters");
+            //Debug.Log("Applying force to characters");
             foreach (var character in _charactersOnBelt)
             {
                 if (character != null && character.CurrentCharacterState == CharacterState.Default)

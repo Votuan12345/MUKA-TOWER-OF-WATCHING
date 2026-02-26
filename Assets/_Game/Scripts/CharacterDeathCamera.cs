@@ -44,7 +44,12 @@ public class CharacterDeathCamera : Singleton<CharacterDeathCamera>
         deathSequence = DOTween.Sequence();
         deathSequence.Append(deathCamera.transform.DOMove(startPoint.position, moveToStartDuration).SetEase(Ease.OutQuad))
             .Append(deathCamera.transform.DOMove(endPoint.position, zoomDuration).SetEase(Ease.InOutQuad).SetLoops(loopCount, LoopType.Yoyo))
-            .OnComplete(ResetCamera);
+            .OnComplete(() =>
+            {
+                ResetCamera();
+                //
+                GameManager.Ins.SetCharecterInvincible(2f);
+            });
     }
 
     private void ResetCamera()

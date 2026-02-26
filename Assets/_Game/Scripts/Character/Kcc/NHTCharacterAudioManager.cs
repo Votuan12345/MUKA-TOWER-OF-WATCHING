@@ -36,6 +36,12 @@ namespace NHT
         {
             PlaySound(audioClips.landSound);
         }
+
+        public void PlayerInvincibleSound()
+        {
+            PlaySound(audioClips.invincibleSound);
+        }
+        
         public void UpdateAudio(Vector3 velocity, bool isGrounded)
         {
             // Handle footsteps
@@ -83,6 +89,6 @@ namespace NHT
         public AudioClip footWalkStep;
         [Header("Action Audio")] public AudioClip jumpSound;
         public AudioClip landSound;
-
+        public AudioClip invincibleSound;
     }
 }

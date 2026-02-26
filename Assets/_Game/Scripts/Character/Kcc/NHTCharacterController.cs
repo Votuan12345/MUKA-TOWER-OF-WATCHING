@@ -11,6 +11,8 @@ using Sirenix.OdinInspector;
 
 namespace NHT
 {
+    #region Enum
+
     public enum CharacterState
     {
         Default,
@@ -53,6 +55,7 @@ namespace NHT
         TowardsGravity,
         TowardsGroundSlopeAndGravity,
     }
+#endregion
 
     public class NHTCharacterController : MonoBehaviour, ICharacterController, ICharacterIdentity
     {
@@ -130,6 +133,9 @@ namespace NHT
         private Quaternion _anchoringStartRotation = Quaternion.identity;
         private Quaternion _rotationBeforeClimbing = Quaternion.identity;
         public NHTPlayer nHTPlayer;
+        
+        public bool IsInvincible { get; set; }
+        
         private void Awake()
         {
             // Handle initial state
@@ -170,6 +176,7 @@ namespace NHT
                 {
                     nHTPlayer.SetupCameraCinemachine(true);
                     recoveryTimer = RECOVERY_TIME;
+
                     Motor.enabled = false;
                     // Motor.Capsule.enabled = false;
                     _rigidbody.useGravity = true;
@@ -237,7 +244,11 @@ namespace NHT
                         characterAnimationManager.SetAllRigidbodiesKinematic(true);
                         characterAnimationManager.PlayFalling(false);
                     }
-                    Motor.SetPositionAndRotation(transform.position, transform.rotation);
+
+                    // 
+                    //Motor.SetPositionAndRotation(transform.position, transform.rotation);
+                    if(startPos == Vector3.zero) startPos = transform.position;
+                    Motor.SetPositionAndRotation(startPos, startRot);
                     // Motor.Capsule.enabled = true;
                     _rigidbody.useGravity = false;
                     Motor.enabled = true;
@@ -912,25 +923,36 @@ namespace NHT
         }
 
         public bool IsOnLadder(NHTLadder ladder) => _activeLadder == ladder;
+
+        private const float fallingDelay = 3f;
+        private float fallingTimer = 0f;
+        
+        // find update
         private void Update()
         {
             if(CurrentCharacterState == CharacterState.Knockback)
             {
                 recoveryTimer -= Time.deltaTime;
+                fallingTimer += Time.deltaTime;
                 audioManager.StopFootstepSound();
                 if (recoveryTimer <= 0f)
                 {
-                    if (characterAnimationManager!= null && characterAnimationManager.IsRagdollStopped())
+                    if (characterAnimationManager!= null && (characterAnimationManager.IsRagdollStopped() || fallingTimer >= fallingDelay))
                     {
                         TransitionToState(CharacterState.Default);
+                        fallingTimer = 0f;
+                        //BuffInvincible();
                     }
                 }
             }
-            
         }
+        
         private float recoveryTimer;
         private const float RECOVERY_TIME = 3.5f;
         public bool canAttack = true;
+        private Vector3 startPos;
+        private Quaternion startRot;
+        
         public bool CanAttack
         {
             get => canAttack;
@@ -940,14 +962,19 @@ namespace NHT
         [Button]
         public void TakeDamage(Vector3 attackerPosition, float forceAmount = 500f)
         {
+            if (IsInvincible || CurrentCharacterState == CharacterState.Knockback) return;
+            
             TransitionToState(CharacterState.Knockback);
+
+            startPos = transform.position;
+            startRot = transform.rotation;
+            
             if (characterAnimationManager != null)
             {
                 characterAnimationManager.ApplyKnockbackForce(attackerPosition, forceAmount);
             }
-
+            
             AudioManager.Ins.PlaySFX("PlayerPain");
-
         }
 
         public Transform GetTransform()
@@ -957,6 +984,7 @@ namespace NHT
 
         public void SetCharacterPosition(Vector3 position, bool instant)
         {
+            Debug.Log(gameObject.name + " "+ "Check" + position + " " + instant);
             if (instant)
             {
                 // if (IsKnockedOut())
@@ -973,6 +1001,7 @@ namespace NHT
                 // Motor.set
             }
         }
+        
 
         public bool IsKnocked => IsKnockedOut();
 
@@ -985,6 +1014,7 @@ namespace NHT
         [Button]
         public void ReviveAtHighestPosition(bool isReset)
         {
+            Debug.Log("ReviveAtHighestPosition" + isReset);
             if(isReset)
                 SetCharacterPosition(_lastStableHighestPosition, true);
             else
@@ -996,6 +1026,50 @@ namespace NHT
         public void ResetLastStableHighestPosition()
         {
             _lastStableHighestPosition = Motor.TransientPosition;
+        }
+        
+        
+        
+        // Invincible: new code
+        private float invincibleEndTime;
+        private Coroutine invincibleCoroutine;
+        
+        public void BuffInvincible(float duration = 2f)
+        {
+            float newEndTime = Time.time + duration;
+            
+            if (IsInvincible)
+            {
+                float remainingTime = invincibleEndTime - Time.time;
+                
+                if (remainingTime >= duration)
+                    return;
+            }
+            
+            invincibleEndTime = newEndTime;
+            
+            if (invincibleCoroutine != null)
+            {
+                StopCoroutine(invincibleCoroutine);
+            }
+
+            invincibleCoroutine = StartCoroutine(InvincibleCoroutine());
+        }
+
+        private IEnumerator InvincibleCoroutine()
+        {
+            IsInvincible = true;
+            characterAnimationManager?.ShowBuffInvincibleEffect(true);
+            audioManager.PlayerInvincibleSound();
+            
+            while (Time.time < invincibleEndTime)
+            {
+                yield return null;
+            }
+            
+            IsInvincible = false;
+            characterAnimationManager?.ShowBuffInvincibleEffect(false);
+            invincibleCoroutine = null;
         }
     }
 }

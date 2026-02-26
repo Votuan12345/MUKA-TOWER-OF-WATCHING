@@ -30,6 +30,14 @@ MonoBehaviour:
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1045042624-0
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1278492145-0
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1035304841716316941-5329575875431807903
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-5303237321954774318-5329575875431807903
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1498334997-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1180848401-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-976146878-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1471698784-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1883341103-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1750813631-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1128284695-0
         values:
         - colorIndex: 2
           iconNameOrGuid: 
@@ -79,6 +87,38 @@ MonoBehaviour:
           iconNameOrGuid: 
           isIconRecursive: 0
           isColorRecursive: 1
+        - colorIndex: 2
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
+        - colorIndex: 8
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
+        - colorIndex: 9
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 2
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
+        - colorIndex: 2
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
+        - colorIndex: 0
+          iconNameOrGuid: Settings Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: cs Script Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
+        - colorIndex: 0
+          iconNameOrGuid: WheelCollider Icon
+          isIconRecursive: 1
+          isColorRecursive: 0
   bookmarks: []
   bookmarkedScenePaths:
   - Assets/_Game/Scenes/LoadingScene.unity

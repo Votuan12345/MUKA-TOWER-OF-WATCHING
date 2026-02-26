@@ -56,4 +56,20 @@ public class NavMeshLinkCostRandomizer : Singleton<NavMeshLinkCostRandomizer>
             link.costModifier = Random.Range(minCost, maxCost);
         }
     }
+
+    [Button("Find All Links")]
+    private void FindLinks()
+    {
+        links.Clear();
+        links.AddRange(GetComponentsInChildren<NavMeshLink>());
+    }
+
+    [Button("Find Links Jump")]
+    private void FindLinksJump()
+    {
+        foreach (var link in links)
+        {
+            if(link.area == 2) Debug.Log(link.name);
+        }
+    }
 }

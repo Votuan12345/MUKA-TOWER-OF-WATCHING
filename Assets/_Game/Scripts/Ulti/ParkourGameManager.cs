@@ -63,7 +63,7 @@ public class ParkourGameManager : Singleton<ParkourGameManager>
     }
     private void KillPlayer()
     {
-        if (playerController != null && !playerController.IsKnockedOut())
+        if (playerController != null && !playerController.IsKnockedOut() && !playerController.IsInvincible)
         {
             Vector3 knockbackDirection = playerController.transform.position;
             

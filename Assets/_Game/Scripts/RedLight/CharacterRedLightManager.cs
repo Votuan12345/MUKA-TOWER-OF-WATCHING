@@ -64,6 +64,8 @@ public class CharacterRedLightManager : MonoBehaviour
         if (redLightGameManager is null) return;
         if (redLightGameManager.isRedLight && redLightGameManager.isGameActive && !redLightGameManager.isGameOver)
         {
+            if (character.IsKnocked || character.IsInvincible) return;
+            
             if (character.Motor.Velocity.magnitude > 1 && !target.IsKnocked && target.CanAttack)
             {
                 if (Time.time - lastAudioTime >= 2f)

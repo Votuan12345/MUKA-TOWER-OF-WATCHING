@@ -6,20 +6,22 @@ namespace BehaviorDesigner.Runtime.Tasks
     [TaskDescription("Faces and attacks the target")]
     public class AttackTarget : Action
     {
-        [SharedRequired]
-        [SerializeField] private AIEntity aiEntity;
-        
+        [SharedRequired] [SerializeField] private AIEntity aiEntity;
+
         [SerializeField] private SharedFloat rotationSpeed = 10f;
         [SerializeField] private SharedInt itemSlotID = 0;
         [SerializeField] private AIItemManager itemManager;
 
+        private float timer;
+        private const float totalTimer = 3.0f;
+        
         public override void OnAwake()
         {
-          
         }
 
         public override void OnStart()
         {
+            timer = 0f;
         }
 
         public override TaskStatus OnUpdate()
@@ -28,19 +30,31 @@ namespace BehaviorDesigner.Runtime.Tasks
                 return TaskStatus.Failure;
 
             FaceTarget();
-            
+
             if (IsLookingAtTarget())
             {
                 UseItem();
                 return TaskStatus.Success;
             }
+            
+            // fix bug
+            timer += Time.deltaTime;
+            if (timer > totalTimer)
+            {
+                timer = 0f;
+                return TaskStatus.Failure;
+            }
+            
+            // Fix Bug: Invincible
+            if (!aiEntity.TryGetComponent<ICharacterIdentity>(out var identity)) return TaskStatus.Failure;
+            if(identity.IsInvincible) return TaskStatus.Failure;
 
             // Fix Bug: If target moves out of range while attacking, stop attacking and return failure
             if ((aiEntity.target.position - transform.position).sqrMagnitude > (2.5f * 2.5f))
             {
                 return TaskStatus.Failure;
             }
-            
+
             return TaskStatus.Running;
         }
 
@@ -53,8 +67,8 @@ namespace BehaviorDesigner.Runtime.Tasks
             {
                 Quaternion targetRotation = Quaternion.LookRotation(direction);
                 transform.rotation = Quaternion.Slerp(
-                    transform.rotation, 
-                    targetRotation, 
+                    transform.rotation,
+                    targetRotation,
                     Time.deltaTime * rotationSpeed.Value
                 );
             }
@@ -74,7 +88,6 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void OnEnd()
         {
-           
         }
     }
 }

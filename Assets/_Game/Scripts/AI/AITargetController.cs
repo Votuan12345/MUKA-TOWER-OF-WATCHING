@@ -64,10 +64,12 @@ public class AITargetController : MonoBehaviour
         }
         else
         {
-            randomCase = Random.Range(0, 3);
+            //randomCase = Random.Range(0, 3);
+            // fix bug
+            randomCase = 2;
         }
         
-        Debug.Log(randomCase);
+        //Debug.Log(randomCase);
         
         switch (randomCase)
         {
@@ -90,7 +92,7 @@ public class AITargetController : MonoBehaviour
                 Target randomTarget = GetRandomTarget(aiEntity);
                 if (randomTarget != null)
                 {
-                    botCharacterIdentity.SetCharacterPosition(randomTarget.transform.position, true);
+                    botCharacterIdentity.SetCharacterPosition(randomTarget.Nodes[0].transform.position, true);
                 }
                 break;
         }

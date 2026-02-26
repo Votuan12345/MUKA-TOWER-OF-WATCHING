@@ -17,12 +17,14 @@ namespace BehaviorDesigner.Runtime.Tasks
         public SharedFloat maxSpeed = 7f;
         [SerializeField] private NavMeshAgent m_Agent;
         private float m_NextUpdateTime;
-
+        private float timer = 0f;
+        private const float totalTimer = 3f;
         
 
         public override void OnStart()
         {
             m_NextUpdateTime = 0f;
+            timer = 0f;
             
             m_Agent.speed = Random.Range(minSpeed.Value, maxSpeed.Value);
         }
@@ -37,7 +39,7 @@ namespace BehaviorDesigner.Runtime.Tasks
             if(!aiEntity.target.TryGetComponent(out ICharacterIdentity identity))
                 return TaskStatus.Failure;
             
-            if(identity.IsKnocked) return TaskStatus.Failure;
+            if(identity.IsKnocked || identity.IsInvincible) return TaskStatus.Failure;
             //
             
             if (m_Agent == null || !m_Agent.isOnNavMesh)
@@ -48,7 +50,15 @@ namespace BehaviorDesigner.Runtime.Tasks
                 m_Agent.SetDestination(aiEntity.target.position);
                 m_NextUpdateTime = Time.time + updateRate.Value;
             }
-
+            
+            // fix bug: 
+            timer += Time.deltaTime;
+            if (timer > totalTimer)
+            {
+                return TaskStatus.Failure;
+                timer = 0f;
+            }
+            
             float distanceToTarget = Vector3.Distance(transform.position, aiEntity.target.position);
             
             //fix bug:

@@ -28,8 +28,8 @@ namespace BehaviorDesigner.Runtime.Tasks
                 //Debug.Log(identity.GetTransform().name);
                 if (identity == null) continue;
                 //Debug.Log("Oke now finding");
-                if (identity.IsKnocked) continue;
-
+                if (identity.IsKnocked || identity.IsInvincible) continue;
+                
                 float distance = Vector3.Distance(transform.position, col.transform.position);
                 //Debug.Log("Oke now finding not null");
                 if (distance < closestDistance)

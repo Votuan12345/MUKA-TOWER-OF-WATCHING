@@ -15,6 +15,11 @@ public class MoveToTarget : Action
     private AIEntity aiEntity; //
     private int currentTargetIndex = 0;
     private float stopDistance = 1;
+    
+    private Vector3 currentTargetPosition = Vector3.zero;
+    private float timer;
+    private float checkPathTimer = Time.deltaTime;
+    
     public override void OnAwake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -30,8 +35,15 @@ public class MoveToTarget : Action
         if(agent.isStopped)
             agent.isStopped = false;
         agent.speed = Random.Range(minSpeed.Value, maxSpeed.Value); 
-        Debug.Log("Moving to target: " + currentTargetIndex);
-        agent.SetDestination(aiTargetController.GetTargets(currentTargetIndex).RandomNode.transform.position);
+        //Debug.Log(gameObject.name + " " + "Moving to target: " + currentTargetIndex);
+        
+        if(currentTargetPosition == Vector3.zero) currentTargetPosition = aiTargetController.GetTargets(currentTargetIndex).RandomNode.transform.position;
+        
+        // 
+        agent.SetDestination(currentTargetPosition);
+        
+        timer = 0f;
+        //Debug.Log(gameObject.name + " " + "Moving to target: " + currentTargetPosition);
     }
 
     public override TaskStatus OnUpdate()
@@ -49,12 +61,26 @@ public class MoveToTarget : Action
             if (aiTargetController.GetTargetsCount() >= currentTargetIndex+1)
             {
                 currentTargetIndex++;
-                
+                // fix bug
+                currentTargetPosition = currentTargetPosition = aiTargetController.GetTargets(currentTargetIndex).RandomNode.transform.position;
                 // 
                 aiEntity.CurrentIndexTarget = currentTargetIndex;
             }
             return TaskStatus.Success;
         }
+
+        
+        timer += Time.deltaTime;
+        if (timer > checkPathTimer)
+        {
+            if (agent.pathStatus != NavMeshPathStatus.PathComplete)
+            {
+                agent.ResetPath();
+                //Debug.Log(gameObject.name  + " Path error");
+                return TaskStatus.Failure;
+            }
+        }
+        
         return TaskStatus.Running;
     }
 

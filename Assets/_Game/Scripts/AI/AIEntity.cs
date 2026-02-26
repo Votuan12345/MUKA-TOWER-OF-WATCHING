@@ -33,7 +33,8 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
     private OffMeshLinkMoveMethod currentLinkMethod;
 
     private static readonly WaitForSeconds KnockbackDelay = new(3.5f);
-
+    public bool IsInvincible { get; set; }
+    
     // ─── Unity ───────────────────────────────────────────────────────────────
 
     private void OnValidate()
@@ -97,7 +98,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
 
         if (pause && currentLinkMethod != OffMeshLinkMoveMethod.Ladder && !IsGrounded())
         {
-            Debug.Log("AI SetPauseCharacter called without landing! Applying damage.");
+            //Debug.Log("AI SetPauseCharacter called without landing! Applying damage.");
             TakeDamage(Vector3.down, 10f);
             return;
         }
@@ -166,7 +167,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
             yield return null;
         }
         
-        Debug.Log("AI Recover Coroutine finished!");
+        //Debug.Log(gameObject.name + " " + "AI Recover Coroutine finished!");
         SetRecover();
     }
 

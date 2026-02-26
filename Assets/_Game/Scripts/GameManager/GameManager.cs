@@ -78,6 +78,11 @@ public class GameManager : Singleton<GameManager>
         Debug.Log("CurrentRebirth __" + DataManager.Ins.GetCurrentRebirth());
     }
 
+    public void SetCharecterInvincible(float duration)
+    {
+        characterController.BuffInvincible(duration);
+    }
+    
     public void SetCharacterRevive(bool revive)
     {
         if (characterController != null && revive)

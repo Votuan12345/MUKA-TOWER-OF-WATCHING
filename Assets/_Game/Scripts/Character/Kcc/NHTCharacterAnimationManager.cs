@@ -12,6 +12,9 @@ namespace NHT
         [SerializeField] private ParticleSystem smokePrefab;
 
         [SerializeField] private ParticleSystem smokeland;
+
+        [SerializeField] private GameObject buffInvincibleEffect;
+        
         // Cache rigidbodies
         private List<Rigidbody> validRigidbodies = new List<Rigidbody>();
         private Rigidbody mainRigidbody;
@@ -199,6 +202,16 @@ namespace NHT
             }
 
             return true;
+        }
+
+        public void ShowBuffInvincibleEffect(bool show)
+        {
+            if(buffInvincibleEffect == null) return;
+            
+            if (buffInvincibleEffect.activeSelf != show)
+            {
+                buffInvincibleEffect.SetActive(show);
+            }
         }
     }
 }

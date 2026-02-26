@@ -26,7 +26,7 @@ public class RopeAutoRotating : MonoBehaviour
     {
         if (other.TryGetComponent<ICharacterIdentity>(out var character))
         {
-            if (!character.IsKnocked)
+            if (!character.IsKnocked && !character.IsInvincible)
             {
                 Vector3 hitPoint = other.ClosestPoint(transform.position);
                 Vector3 knockDir = Mathf.Sign(other.transform.position.x - transform.position.x) * Vector3.right;
