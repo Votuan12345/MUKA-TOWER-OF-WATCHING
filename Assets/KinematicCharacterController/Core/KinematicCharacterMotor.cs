@@ -613,7 +613,7 @@ namespace KinematicCharacterController
         /// </summary>
         public void SetPosition(Vector3 position, bool bypassInterpolation = true)
         {
-            Debug.Log(gameObject.name +  " " + "Check");
+            //Debug.Log(gameObject.name +  " " + "Check");
             _transform.position = position;
             _initialSimulationPosition = position;
             _transientPosition = position;

@@ -19,7 +19,7 @@ NavMeshProjectSettings:
     cost: 1
   - name: MoveBackCurveJump
     cost: 1
-  - name: 
+  - name: HighJump
     cost: 1
   - name: 
     cost: 1

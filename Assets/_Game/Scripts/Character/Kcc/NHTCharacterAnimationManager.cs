@@ -2,6 +2,7 @@ using System;
 using DG.Tweening;
 using UnityEngine;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 
 namespace NHT
 {
@@ -14,6 +15,8 @@ namespace NHT
         [SerializeField] private ParticleSystem smokeland;
 
         [SerializeField] private GameObject buffInvincibleEffect;
+
+        [SerializeField] private GameObject teleSmokeEffect;
         
         // Cache rigidbodies
         private List<Rigidbody> validRigidbodies = new List<Rigidbody>();
@@ -42,7 +45,11 @@ namespace NHT
 
         private void OnEnable()
         {
-            smokePrefab.gameObject.SetActive(false);
+            if(smokePrefab.gameObject != null)
+                smokePrefab.gameObject.SetActive(false);
+            
+            if(teleSmokeEffect != null)
+                teleSmokeEffect.gameObject.SetActive(false);
         }
 
         private void CacheRigidbodies()
@@ -211,6 +218,33 @@ namespace NHT
             if (buffInvincibleEffect.activeSelf != show)
             {
                 buffInvincibleEffect.SetActive(show);
+            }
+        }
+
+        public void ShowTeleEffect(bool show)
+        {
+            if(teleSmokeEffect == null) return;
+
+            if (teleSmokeEffect.activeSelf != show)
+            {
+                teleSmokeEffect.SetActive(show);
+            }
+        }
+
+        [Button("Find TeleSmoke")]
+        private void FindTeleSmoke()
+        {
+            var list = gameObject.GetComponentsInChildren<ParticleSystem>();
+
+            foreach (var ps in list)
+            {
+                if (ps.name == "TeleSmoke")
+                {
+                    teleSmokeEffect = ps.gameObject;
+                    teleSmokeEffect.transform.localPosition = Vector3.zero;
+                    teleSmokeEffect.transform.localRotation = Quaternion.identity;  
+                    break;
+                }
             }
         }
     }

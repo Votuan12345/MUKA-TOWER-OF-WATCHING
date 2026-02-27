@@ -8,7 +8,7 @@ using NHT;
 [TaskDescription("Selects a random reachable position on the NavMesh within the given radius and moves the agent toward it.")]
 public class RandomNavMeshMove : Action
 {
-    public SharedFloat radius = 10f;
+    public SharedFloat radius = 3f;
     public SharedFloat stopDistance = 0.5f;
     public SharedFloat minSpeed = 3f;
     public SharedFloat maxSpeed = 7f;

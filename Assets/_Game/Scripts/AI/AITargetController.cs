@@ -7,9 +7,10 @@ public class AITargetController : MonoBehaviour
 {
     [SerializeField] private Transform player;
     [SerializeField] List<Target> targets = new List<Target>();
+    [SerializeField] private Transform playerTransform;
+    
     private float resetTimer = 20f;
     private float timer = 0f;
-    
    
     public int CheckTargetIndex(Target target)
     {
@@ -96,15 +97,41 @@ public class AITargetController : MonoBehaviour
                 }
                 break;
         }
+        
+        aiEntity.AnimationManager.ShowTeleEffect(true);
     }
     private Target GetRandomTarget(AIEntity aiEntity)
     {
         if (targets == null || targets.Count == 0) return null;
+
+        float min = float.MaxValue;
+        Target targetSpawn = null;
+        
+        foreach(var target in targets)
+        {
+            float disSqrt = (target.Nodes[0].transform.position - player.position).sqrMagnitude;
+
+            if (disSqrt < min)
+            {
+                min = disSqrt;
+                targetSpawn = target;
+            }
+        }
+        
+        int index = targets.IndexOf(targetSpawn);
+
+        if (index == targets.Count - 1) index = targets.Count - 2;
+        aiEntity.CurrentIndexTarget = index + 1;
+        
         //int randomIndex = Random.Range(0, targets.Count);
         
         // fix bug:
-        int randomIndex = Random.Range(0, aiEntity.CurrentIndexTarget);
-        return targets[randomIndex];
+        //int randomIndex = Random.Range(0, aiEntity.CurrentIndexTarget);
+        //int random = aiEntity.CurrentIndexTarget;
+        //if(random == 0) return targets[0];
+        
+        //return targets[aiEntity.CurrentIndexTarget-1];
+        return targetSpawn;
     }
 
     private Target GetWeightedRandomTarget(Transform playerTransform)

@@ -27,12 +27,15 @@ public class RedGreenLightReaction: MonoBehaviour
     void CheckRedLight()
     {
         if(aIEntity.IsKnocked || aIEntity.IsRecoveringFromKnockBack) return;
+        
+        float dead = Random.Range(0f, 0.5f);
         float randomValue = Random.Range(0f, 1f);
-
-        if (randomValue < 0.3f)
+        
+        if (randomValue < dead)
         {
             AudioManager.Ins.PlaySFX("Shooting3D");
             aIEntity.TakeDamage(Vector3.forward, 20f);
+            
             //Debug.Log("Hit by red light! AI took damage.");
         }
         else

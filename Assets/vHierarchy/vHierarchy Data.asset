@@ -38,6 +38,7 @@ MonoBehaviour:
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1883341103-0
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1750813631-0
         - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-1128284695-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b72c516f2f8790d4f925cd99fd37e216-515604668-0
         values:
         - colorIndex: 2
           iconNameOrGuid: 
@@ -119,6 +120,10 @@ MonoBehaviour:
           iconNameOrGuid: WheelCollider Icon
           isIconRecursive: 1
           isColorRecursive: 0
+        - colorIndex: 2
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 1
   bookmarks: []
   bookmarkedScenePaths:
   - Assets/_Game/Scenes/LoadingScene.unity

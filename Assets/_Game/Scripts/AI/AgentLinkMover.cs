@@ -16,7 +16,8 @@ public enum OffMeshLinkMoveMethod
     JumpFast,
     RightCurveJump,
     LeftCurveJump,
-    BackCurveJump
+    BackCurveJump,
+    HighJump
 }
 
 [RequireComponent(typeof(NavMeshAgent))]
@@ -29,7 +30,7 @@ public class AgentLinkMover : MonoBehaviour
 
     [field: SerializeField, Range(0, 5)]
     public float ParabolaHeight { get; private set; } = 8f;
-
+    
     [field: SerializeField, Range(0, 10)]
     public float RightCurveDistance { get; private set; } = 3f;
 
@@ -56,6 +57,9 @@ public class AgentLinkMover : MonoBehaviour
 
     [field: SerializeField, Range(0.1f, 3f)]
     public float BackCurveSpeedMultiplier { get; private set; } = 1f;
+    
+    [field: SerializeField, Range(1, 10)]
+    public float JumpHeight { get; private set; } = 5f;
 
     [SerializeField] private List<LinkTraversalConfiguration> NavMeshLinkTraversalTypes = new();
 
@@ -124,7 +128,6 @@ public class AgentLinkMover : MonoBehaviour
             {
                 LinkTraversalConfiguration config = NavMeshLinkTraversalTypes.Find(t => t.AreaType == areaType);
                 OffMeshLinkMoveMethod method = config?.MoveMethod ?? DefaultMoveMethod;
-
                 OnLinkStart?.Invoke(method);
                 
                 float distance = Vector3.Distance(data.startPos, data.endPos);
@@ -139,6 +142,9 @@ public class AgentLinkMover : MonoBehaviour
                         break;
                     case OffMeshLinkMoveMethod.Parabola:
                         yield return MoveParabola(duration);
+                        break;
+                    case OffMeshLinkMoveMethod.HighJump:
+                        yield return HighJump(duration);
                         break;
                     case OffMeshLinkMoveMethod.Curve:
                         yield return MoveCurve(duration);
@@ -191,9 +197,20 @@ public class AgentLinkMover : MonoBehaviour
         yield return LookAtTargetForward(endPos - startPos);
         yield return MoveWithVerticalOffset(startPos, endPos, duration, t => ParabolaHeight * (t - t * t));
         animationManager.OnFalling();
-
     }
 
+    private IEnumerator HighJump(float duration)
+    {
+        animationManager.OnJump();
+        OffMeshLinkData data = Agent.currentOffMeshLinkData;
+        Vector3 startPos = Agent.transform.position;
+        Vector3 endPos = data.endPos + Vector3.up * Agent.baseOffset;
+        
+        yield return LookAtTargetForward(endPos - startPos);
+        yield return MoveWithVerticalOffset(startPos, endPos, duration, t => JumpHeight * (t - t * t));
+        animationManager.OnFalling();
+    }
+    
     private IEnumerator MoveCurve(float duration)
     {
         OffMeshLinkData data = Agent.currentOffMeshLinkData;

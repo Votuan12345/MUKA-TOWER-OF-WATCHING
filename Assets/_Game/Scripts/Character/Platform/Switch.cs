@@ -32,7 +32,8 @@ public class Switch : MonoBehaviour
         InstantVanish,
         DelayedVanish,
         TogglePlatform,
-        Custom
+        Custom,
+        ToggleVanish
     }
 
     private void OnValidate()
@@ -70,7 +71,9 @@ public class Switch : MonoBehaviour
             case SwitchActionType.InstantVanish:
                 currentAction = GetComponent<InstantVanishAction>();
                 break;
-            
+            case SwitchActionType.ToggleVanish:
+                currentAction = GetComponent<ToggleVanishAction>();
+                break;
         }
     }
 
@@ -87,6 +90,8 @@ public class Switch : MonoBehaviour
         if (isActivated) return;
         
         isActivated = true;
+        
+        AudioManager.Ins.PlaySFX("ButtonActive");
         
         // Đổi màu sang đỏ
         if (switchMaterial != null)

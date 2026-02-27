@@ -924,7 +924,7 @@ namespace NHT
 
         public bool IsOnLadder(NHTLadder ladder) => _activeLadder == ladder;
 
-        private const float fallingDelay = 3f;
+        private const float fallingDelay = 2f;
         private float fallingTimer = 0f;
         
         // find update
@@ -941,7 +941,8 @@ namespace NHT
                     {
                         TransitionToState(CharacterState.Default);
                         fallingTimer = 0f;
-                        //BuffInvincible();
+                        
+                        BuffInvincible();
                     }
                 }
             }
@@ -984,7 +985,7 @@ namespace NHT
 
         public void SetCharacterPosition(Vector3 position, bool instant)
         {
-            Debug.Log(gameObject.name + " "+ "Check" + position + " " + instant);
+            //Debug.Log(gameObject.name + " "+ "Check" + position + " " + instant);
             if (instant)
             {
                 // if (IsKnockedOut())

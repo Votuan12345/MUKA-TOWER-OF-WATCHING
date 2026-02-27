@@ -14,14 +14,16 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
     [SerializeField] private AgentLinkMover agentLinkMover;
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private Behaviour aIBehaviour;
-
+    [SerializeField] private AITargetController aiTargetController;
+    
     public NavMeshAgent Agent => agent;
     public bool CanAttack { get; set; } = true;
     public bool canAutoRecover = true;
     public bool IsKnockedBack => isKnockedBack;
     public bool IsRecoveringFromKnockBack => isRecoveringFromKnockback;
     public bool IsKnocked => isKnockedBack;
-    
+    public NHTCharacterAnimationManager AnimationManager => animationManager;
+    public AITargetController AITargetController => aiTargetController;
     // Fix Bug
     public int CurrentIndexTarget { get; set; } = 0;
     [ReadOnly] public Transform target;
@@ -167,8 +169,10 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
             yield return null;
         }
         
-        //Debug.Log(gameObject.name + " " + "AI Recover Coroutine finished!");
-        SetRecover();
+        yield return new WaitForSeconds(Random.Range(0.5f, 3f));
+
+        SetRecover();   
+        aiTargetController.SetBotInRandomTarget(gameObject);
     }
 
     private void SetAgentActive(bool active)

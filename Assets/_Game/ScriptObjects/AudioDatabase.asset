@@ -382,3 +382,14 @@ MonoBehaviour:
     priority: 128
     audioType: 1
     variations: []
+  - id: ButtonSwitch
+    clip: {fileID: 8300000, guid: 64a8f86d6e48acc4c867c9e27a80b524, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    loop: 0
+    is3D: 0
+    maxDistance: 50
+    priority: 128
+    audioType: 1
+    variations: []

@@ -57,6 +57,7 @@ public class NavMeshLinkCostRandomizer : Singleton<NavMeshLinkCostRandomizer>
         }
     }
 
+#if UNITY_EDITOR
     [Button("Find All Links")]
     private void FindLinks()
     {
@@ -72,4 +73,5 @@ public class NavMeshLinkCostRandomizer : Singleton<NavMeshLinkCostRandomizer>
             if(link.area == 2) Debug.Log(link.name);
         }
     }
+    #endif
 }

@@ -11,13 +11,13 @@ public class StopVanishingAction : MonoBehaviour, ISwitchAction
             if (platform != null)
             {
                 platform.SetVisible();
-                Debug.Log($"Stopped vanishing for {platform.name}");
+                //Debug.Log($"Stopped vanishing for {platform.name}");
             }
         }
     }
 
     public void OnSwitchActivated(Switch sender)
     {
-        Debug.Log("StopVanishing action activated!");
+        //Debug.Log("StopVanishing action activated!");
     }
 }

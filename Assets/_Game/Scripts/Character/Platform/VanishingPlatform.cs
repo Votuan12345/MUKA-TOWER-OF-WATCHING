@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO.IsolatedStorage;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class VanishingPlatform: MonoBehaviour
 {
@@ -13,8 +14,8 @@ public class VanishingPlatform: MonoBehaviour
     [SerializeField] private BoxCollider collider;
     [SerializeField] private BoxCollider baseCollider;
     [SerializeField] private bool isAutoVanishing = true;
-    private bool isPlayerOnPlatform = false;
-    private bool isDisappearing = false;
+    public bool IsPlayerOnPlatform { get; private set; }
+    public bool IsDisappearing { get; private set; }
 
     private void OnValidate()
     {
@@ -46,16 +47,16 @@ public class VanishingPlatform: MonoBehaviour
     public void SetVanishing()
     {
         // return; // Errror
-        if (!isDisappearing && !fadeManager.IsFading())
+        if (!IsDisappearing && !fadeManager.IsFading())
         {
             fadeManager.FadeOut(fadeSpeed, () =>
             {
-                isDisappearing = true;
+                IsDisappearing = true;
                 baseCollider.enabled = false;
                 DOVirtual.DelayedCall(respawnTime, () =>
                 {
                     baseCollider.enabled = true;
-                    isDisappearing = false;
+                    IsDisappearing = false;
                     fadeManager.ResetAlpha();
                 });
             });
@@ -66,7 +67,7 @@ public class VanishingPlatform: MonoBehaviour
     {
         // return; // Errror
         baseCollider.enabled = true;
-        isDisappearing = false;
+        IsDisappearing = false;
         fadeManager.ResetAlpha();
     }
     

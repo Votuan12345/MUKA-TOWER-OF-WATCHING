@@ -37,7 +37,7 @@ public class BotAttackState : IState
     private void Attack()
     {
         if(bot.CurrentTarget==null) return;
-        if (!bot.CurrentTarget.IsKnocked)
+        if (!bot.CurrentTarget.IsKnocked && !bot.CurrentTarget.IsInvincible)
         {
             //Debug.Log($"Attacking {bot.CurrentTarget.GetTransform().name}");
             bot.CurrentTarget.TakeDamage(bot.transform.position, 100f);
