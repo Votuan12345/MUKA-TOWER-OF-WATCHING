@@ -64,6 +64,8 @@ public class CheckPointManager : Singleton<CheckPointManager>
 
     public void SetCharacterCurrentCheckPoint()
     {
+        if (_currentCheckPointIndex >= _checkPoints.Count) _currentCheckPointIndex = 0;
+        
         _characterController.SetCharacterPosition(_checkPoints[_currentCheckPointIndex].transform.position, true);
         NavMeshLinkCostRandomizer.Ins.RandomizeCosts();
     }

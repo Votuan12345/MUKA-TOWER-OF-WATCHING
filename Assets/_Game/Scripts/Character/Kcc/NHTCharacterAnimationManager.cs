@@ -230,22 +230,5 @@ namespace NHT
                 teleSmokeEffect.SetActive(show);
             }
         }
-
-        [Button("Find TeleSmoke")]
-        private void FindTeleSmoke()
-        {
-            var list = gameObject.GetComponentsInChildren<ParticleSystem>();
-
-            foreach (var ps in list)
-            {
-                if (ps.name == "TeleSmoke")
-                {
-                    teleSmokeEffect = ps.gameObject;
-                    teleSmokeEffect.transform.localPosition = Vector3.zero;
-                    teleSmokeEffect.transform.localRotation = Quaternion.identity;  
-                    break;
-                }
-            }
-        }
     }
 }

@@ -19,14 +19,14 @@ public class Lava : MonoBehaviour
         }
         else
         {
-            // var ai = other.GetComponent<AIEntity>();
-            // if (ai != null)
-            // {
-            //     if (!ai.IsRecoveringFromKnockBack)
-            //     {
-            //         ai.TakeDamage(ai.GetTransform().position, 2f);
-            //     }
-            // }
+            var ai = other.GetComponent<AIEntity>();
+            if (ai != null)
+            {
+                if (!ai.IsRecoveringFromKnockBack)
+                {
+                    ai.TakeDamage(ai.GetTransform().position, 2f);
+                }
+            }
         }
     }
 

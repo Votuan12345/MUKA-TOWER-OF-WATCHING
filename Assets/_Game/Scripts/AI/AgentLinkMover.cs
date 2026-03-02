@@ -432,6 +432,17 @@ public class AgentLinkMover : MonoBehaviour
         Agent.transform.rotation = Quaternion.Euler(finalEuler);
     }
 
+    public IEnumerator JumpCoroutine(float duration, float height)
+    {
+        animationManager.OnJump();
+
+        Vector3 startPos = Agent.transform.position;
+        Vector3 endPos = startPos + Vector3.up * height;
+        
+        yield return MoveWithVerticalOffset(startPos, endPos, duration, t => JumpHeight * (t - t * t));
+        animationManager.OnFalling();
+    }
+    
     [Serializable]
     public class LinkTraversalConfiguration
     {

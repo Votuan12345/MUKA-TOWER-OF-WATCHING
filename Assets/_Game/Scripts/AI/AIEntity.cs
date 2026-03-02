@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using BehaviorDesigner.Runtime;
 using Gilzoide.UpdateManager;
@@ -6,6 +7,7 @@ using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
 {
@@ -15,7 +17,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private Behaviour aIBehaviour;
     [SerializeField] private AITargetController aiTargetController;
-    
+
     public NavMeshAgent Agent => agent;
     public bool CanAttack { get; set; } = true;
     public bool canAutoRecover = true;
@@ -23,7 +25,9 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
     public bool IsRecoveringFromKnockBack => isRecoveringFromKnockback;
     public bool IsKnocked => isKnockedBack;
     public NHTCharacterAnimationManager AnimationManager => animationManager;
+
     public AITargetController AITargetController => aiTargetController;
+
     // Fix Bug
     public int CurrentIndexTarget { get; set; } = 0;
     [ReadOnly] public Transform target;
@@ -33,10 +37,13 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
     private Vector3 knockbackOrigin;
     private float knockbackForce;
     private OffMeshLinkMoveMethod currentLinkMethod;
+    public bool IsRedLight { get; set; }
 
     private static readonly WaitForSeconds KnockbackDelay = new(3.5f);
     public bool IsInvincible { get; set; }
-    
+    private bool isOffMeshLink;
+    private bool isPaused;
+
     // ─── Unity ───────────────────────────────────────────────────────────────
 
     private void OnValidate()
@@ -56,6 +63,11 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
         agentLinkMover.OnLinkEnd += OnLinkEnd;
     }
 
+    private void Start()
+    {
+        agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
+    }
+
     private void OnDisable()
     {
         UpdateManager.Instance.Unregister(this);
@@ -73,7 +85,17 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
 
     // ─── Link Events ─────────────────────────────────────────────────────────
 
-    private void OnLinkStart(OffMeshLinkMoveMethod method) => currentLinkMethod = method;
+    private void OnLinkStart(OffMeshLinkMoveMethod method)
+    {
+        if (isPaused && IsRedLight && !IsKnocked)
+        {
+            SetAgentActive(false);
+            animationManager.PlayFalling(false);
+        }
+
+        currentLinkMethod = method;
+        isOffMeshLink = true;
+    }
 
     private void OnLinkEnd(OffMeshLinkMoveMethod method)
     {
@@ -81,6 +103,16 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
         {
             Debug.Log("Falling from off-mesh link without landing! Applying damage.");
             TakeDamage(Vector3.down, 10f);
+        }
+
+        agent.CompleteOffMeshLink();
+
+        isOffMeshLink = false;
+
+        if (isPaused && IsRedLight && !IsKnocked)
+        {
+            SetAgentActive(false);
+            animationManager.PlayFalling(false);
         }
     }
 
@@ -92,21 +124,53 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
         knockbackOrigin = attackerPosition;
         knockbackForce = forceAmount;
         isKnockedBack = true;
+
+        target = null;
     }
 
     public void SetPauseCharacter(bool pause)
     {
         if (isRecoveringFromKnockback) return;
 
-        if (pause && currentLinkMethod != OffMeshLinkMoveMethod.Ladder && !IsGrounded())
-        {
-            //Debug.Log("AI SetPauseCharacter called without landing! Applying damage.");
-            TakeDamage(Vector3.down, 10f);
-            return;
-        }
+        // if (pause && currentLinkMethod != OffMeshLinkMoveMethod.Ladder && !IsGrounded())
+        // {
+        //     //Debug.Log("AI SetPauseCharacter called without landing! Applying damage.");
+        //     TakeDamage(Vector3.down, 10f);
+        //     return;
+        // }
+        isPaused = pause;
 
-        SetAgentActive(!pause);
-        animationManager.PlayFalling(pause);
+        if (pause)
+        {
+            if (!agent.isOnOffMeshLink || (agent.isOnOffMeshLink && currentLinkMethod == OffMeshLinkMoveMethod.Ladder))
+            {
+                SetAgentActive(false);
+                animationManager.PlayFalling(false);
+            }
+
+            //StartCoroutine(CheckFalling());
+        }
+        else
+        {
+            SetAgentActive(true);
+            animationManager.PlayFalling(false);
+        }
+    }
+
+    private IEnumerator CheckFalling()
+    {
+        if (agent.isOnOffMeshLink && currentLinkMethod == OffMeshLinkMoveMethod.Ladder) yield break;
+
+        while (isPaused && !IsKnocked && !agent.enabled)
+        {
+            if (!IsGrounded())
+            {
+                TakeDamage(Vector3.down, 10f);
+                yield break;
+            }
+
+            yield return null;
+        }
     }
 
     public void SetRecover()
@@ -154,7 +218,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
     //     Debug.Log("AI Recovered!");
     //     SetRecover();
     // }
-    
+
     // fix bug: error occurs when ragdoll is still moving after knockback delay, causing AI to recover while still in motion
     private IEnumerator RecoverCoroutine()
     {
@@ -168,10 +232,11 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
             timer += Time.deltaTime;
             yield return null;
         }
-        
+
         yield return new WaitForSeconds(Random.Range(0.5f, 3f));
 
-        SetRecover();   
+        SetRecover();
+        if (aiTargetController == null) yield break;
         aiTargetController.SetBotInRandomTarget(gameObject);
     }
 
@@ -182,7 +247,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
     }
 
     //private bool IsGrounded() => Physics.Raycast(transform.position, Vector3.down, 1f);
-    
+
     //Fix Bug
     private bool IsGrounded()
     {
@@ -195,6 +260,28 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
             layerMask: 1 << 0,
             QueryTriggerInteraction.Ignore
         );
+    }
+
+    Coroutine jumpingCoroutine;
+    
+    [Button("Test Jump")]
+    public void Jump()
+    {
+        if(isKnockedBack || isRecoveringFromKnockback) return;
+        if (!agent.isOnNavMesh && agent.enabled) return;
+        if (agent.isOnOffMeshLink && agent.enabled) return;
+        
+        if(jumpingCoroutine != null) StopCoroutine(jumpingCoroutine);
+
+        jumpingCoroutine = StartCoroutine(JumpCoroutine());
+    }
+
+    private IEnumerator JumpCoroutine()
+    {
+        if (agent.isOnNavMesh) agent.isStopped = true;
+        yield return StartCoroutine(agentLinkMover.JumpCoroutine(0.7f, 0.35f));
+        if (agent.isOnNavMesh) agent.isStopped = false;
+        jumpingCoroutine = null;
     }
 
 #if UNITY_EDITOR

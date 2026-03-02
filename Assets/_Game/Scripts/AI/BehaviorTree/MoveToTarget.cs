@@ -26,6 +26,8 @@ public class MoveToTarget : Action
         
         //
         aiEntity = GetComponent<AIEntity>();
+        if(aiTargetController == null)
+            aiTargetController = aiEntity.AITargetController;
     }
 
     public override void OnStart()
@@ -33,18 +35,13 @@ public class MoveToTarget : Action
         if (agent == null || !agent.isOnNavMesh) return;
         if(agent.isStopped)
             agent.isStopped = false;
-        agent.speed = Random.Range(minSpeed.Value, maxSpeed.Value); 
-        agent.ResetPath();
-        //Debug.Log(gameObject.name + " " + "Moving to target: " + currentTargetIndex);
-        
-        
+        agent.speed = Random.Range(minSpeed.Value, maxSpeed.Value);
+
         currentTargetPosition = aiTargetController.GetTargets(aiEntity.CurrentIndexTarget).RandomNode.transform.position;
-        
-        // 
+
         agent.SetDestination(currentTargetPosition);
-        
+        //Debug.Log(gameObject.name+ " " + aiEntity.CurrentIndexTarget);
         timer = 0f;
-        //Debug.Log(gameObject.name + " " + "Moving to target: " + currentTargetIndex);
     }
 
     public override TaskStatus OnUpdate()
@@ -62,7 +59,6 @@ public class MoveToTarget : Action
             if (aiTargetController.GetTargetsCount() >= aiEntity.CurrentIndexTarget+1)
             {
                 aiEntity.CurrentIndexTarget++;
-                // fix bug
                 currentTargetPosition = aiTargetController.GetTargets(aiEntity.CurrentIndexTarget).RandomNode.transform.position;
             }
             return TaskStatus.Success;

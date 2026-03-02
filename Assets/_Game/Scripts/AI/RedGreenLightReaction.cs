@@ -26,6 +26,7 @@ public class RedGreenLightReaction: MonoBehaviour
 
     void CheckRedLight()
     {
+        aIEntity.IsRedLight = true;
         if(aIEntity.IsKnocked || aIEntity.IsRecoveringFromKnockBack) return;
         
         float dead = Random.Range(0f, 0.5f);
@@ -48,5 +49,6 @@ public class RedGreenLightReaction: MonoBehaviour
     void CheckGreenLight()
     {
         aIEntity.SetPauseCharacter(false);
+        aIEntity.IsRedLight = false;
     }
 }

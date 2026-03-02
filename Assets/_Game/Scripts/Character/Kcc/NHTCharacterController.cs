@@ -18,6 +18,7 @@ namespace NHT
         Default,
         Knockback,
         Climbing,
+        Jetpack
     }
 
     public enum ClimbingState
@@ -41,6 +42,7 @@ namespace NHT
         public bool JumpDown;
         public bool CrouchDown;
         public bool CrouchUp;
+        public bool JetpackHeld;
     }
 
     public struct AICharacterInputs
@@ -55,7 +57,8 @@ namespace NHT
         TowardsGravity,
         TowardsGroundSlopeAndGravity,
     }
-#endregion
+
+    #endregion
 
     public class NHTCharacterController : MonoBehaviour, ICharacterController, ICharacterIdentity
     {
@@ -87,6 +90,13 @@ namespace NHT
         public Transform CameraFollowPoint;
         public float CrouchedCapsuleHeight = 1f;
 
+        // [Header("Jetpack")] public float JetpackThrustForce = 20f;
+        // public float JetpackMaxFuel = 10f;
+        // public float JetpackFuelRechargeRate = 1f;
+        // public float JetpackFuelConsumeRate = 1f;
+
+        private float _currentJetpackFuel;
+        private bool _jetpackHeld = false;
         public CharacterState CurrentCharacterState { get; private set; }
 
         private Collider[] _probedColliders = new Collider[8];
@@ -109,10 +119,13 @@ namespace NHT
         private Rigidbody _rigidbody;
         private float _ladderUpDownInput;
         private NHTLadder _activeLadder { get; set; }
+
         private ClimbingState _internalClimbingState;
+
         //Field Cached Highest Position
         private Vector3 _lastStableHighestPosition;
         private float _maxFallDistance = 15f;
+
         private ClimbingState _climbingState
         {
             get { return _internalClimbingState; }
@@ -133,9 +146,9 @@ namespace NHT
         private Quaternion _anchoringStartRotation = Quaternion.identity;
         private Quaternion _rotationBeforeClimbing = Quaternion.identity;
         public NHTPlayer nHTPlayer;
-        
+
         public bool IsInvincible { get; set; }
-        
+
         private void Awake()
         {
             // Handle initial state
@@ -185,7 +198,7 @@ namespace NHT
                         characterAnimationManager.SetAllRigidbodiesKinematic(false);
                         characterAnimationManager.PlayFalling(true);
                     }
-                    
+
                     AudioManager.Ins.PlaySFX("Uhm");
                     MMVibrationManager.Vibrate();
                     break;
@@ -196,6 +209,7 @@ namespace NHT
                     {
                         characterAnimationManager.ChangeLadderState(true);
                     }
+
                     _rotationBeforeClimbing = Motor.TransientRotation;
 
                     Motor.SetMovementCollisionsSolvingActivation(false);
@@ -218,7 +232,7 @@ namespace NHT
                     }
 
                     _ladderTargetRotation = _activeLadder.transform.rotation;
-                   
+
                     break;
                 }
             }
@@ -247,7 +261,7 @@ namespace NHT
 
                     // 
                     //Motor.SetPositionAndRotation(transform.position, transform.rotation);
-                    if(startPos == Vector3.zero) startPos = transform.position;
+                    if (startPos == Vector3.zero) startPos = transform.position;
                     Motor.SetPositionAndRotation(startPos, startRot);
                     // Motor.Capsule.enabled = true;
                     _rigidbody.useGravity = false;
@@ -329,6 +343,14 @@ namespace NHT
                         _shouldBeCrouching = false;
                     }
 
+                    // 
+                    _jetpackHeld = inputs.JetpackHeld;
+
+                    if (inputs.JetpackHeld && _currentJetpackFuel > 0f)
+                    {
+                        TransitionToState(CharacterState.Jetpack);
+                    }
+
                     break;
                 }
                 case CharacterState.Climbing:
@@ -337,9 +359,21 @@ namespace NHT
                     {
                         characterAnimationManager.UpdateLadderSpeed(_ladderUpDownInput);
                     }
-                    break;  
+
+                    break;
                 }
 
+                case CharacterState.Jetpack:
+                {
+                    _jetpackHeld = inputs.JetpackHeld;
+
+                    if (!inputs.JetpackHeld || _currentJetpackFuel <= 0f)
+                    {
+                        TransitionToState(CharacterState.Default);
+                    }
+
+                    break;
+                }
             }
         }
 
@@ -524,6 +558,7 @@ namespace NHT
                                         Vector3.ProjectOnPlane(addedVelocity, perpenticularObstructionNormal);
                                 }
                             }
+
                             characterAnimationManager.UpdateAnimation(currentVelocity,
                                 false);
                             // Apply added velocity
@@ -600,11 +635,33 @@ namespace NHT
                                 Motor.GetVelocityForMovePosition(Motor.TransientPosition, tmpPosition, deltaTime);
                             break;
                     }
+
                     audioManager.UpdateAudio(Vector3.zero, false);
                     characterAnimationManager.UpdateAnimation(currentVelocity,
                         false);
                     break;
                 }
+
+                // case CharacterState.Jetpack:
+                // {
+                //     if (_moveInputVector.sqrMagnitude > 0f)
+                //     {
+                //         Vector3 addedVelocity = _moveInputVector * AirAccelerationSpeed * deltaTime;
+                //         currentVelocity += addedVelocity;
+                //     }
+                //     
+                //     currentVelocity += Gravity * deltaTime;
+                //     
+                //     currentVelocity += Motor.CharacterUp * JetpackThrustForce * deltaTime;
+                //
+                //     // Drag
+                //     currentVelocity *= (1f / (1f + (Drag * deltaTime)));
+                //     
+                //     _currentJetpackFuel -= JetpackFuelConsumeRate * deltaTime;
+                //     _currentJetpackFuel = Mathf.Max(0f, _currentJetpackFuel);
+                //
+                //     break;
+                // }
             }
         }
 
@@ -667,6 +724,14 @@ namespace NHT
                             _isCrouching = false;
                         }
                     }
+
+                    // if (Motor.GroundingStatus.IsStableOnGround)
+                    // {
+                    //     _currentJetpackFuel = Mathf.Min(
+                    //         _currentJetpackFuel + JetpackFuelRechargeRate * deltaTime,
+                    //         JetpackMaxFuel
+                    //     );
+                    // }
 
                     break;
                 }
@@ -781,7 +846,7 @@ namespace NHT
             if (Motor.GroundingStatus.IsStableOnGround)
             {
                 float currentY = Motor.TransientPosition.y;
-    
+
                 if (currentY >= _lastStableHighestPosition.y - 0.5f)
                 {
                     _lastStableHighestPosition = Motor.TransientPosition;
@@ -865,9 +930,10 @@ namespace NHT
                 }
             }
         }
+
         protected void OnLanded()
         {
-            if(!Motor.GroundingStatus.IsStableOnGround) return;
+            if (!Motor.GroundingStatus.IsStableOnGround) return;
             characterAnimationManager.OnLand();
             audioManager.PlayLandSound();
             float fallDistance = _lastStableHighestPosition.y - Motor.TransientPosition.y;
@@ -875,24 +941,21 @@ namespace NHT
             {
                 // if (!DeathCamera.isPlaying)
                 // {
-                    if (!UIManager.Ins.IsOpened<UIRevive>())
-                    {
-                        // DOVirtual.DelayedCall(0.5f, () =>
-                        // {
-                        UIManager.Ins.OpenUI<UIRevive>();
-                        // });
-                    }
-                    // DeathCamera.OnCharacterDeath();
+                if (!UIManager.Ins.IsOpened<UIRevive>())
+                {
+                    // DOVirtual.DelayedCall(0.5f, () =>
+                    // {
+                    UIManager.Ins.OpenUI<UIRevive>();
+                    // });
+                }
+                // DeathCamera.OnCharacterDeath();
                 // }
-                
             }
-           
         }
 
         protected void OnLeaveStableGround()
         {
-           
-            if(IsKnockedOut()) return;
+            if (IsKnockedOut()) return;
             characterAnimationManager.OnJump();
         }
 
@@ -905,7 +968,7 @@ namespace NHT
 
         public void SetActiveLadder(NHTLadder ladder, bool isNear)
         {
-            if(IsKnockedOut()) return;
+            if (IsKnockedOut()) return;
             _nearbyLadder = isNear ? ladder : null;
             _isNearLadder = isNear;
 
@@ -926,55 +989,57 @@ namespace NHT
 
         private const float fallingDelay = 2f;
         private float fallingTimer = 0f;
-        
+
         // find update
         private void Update()
         {
-            if(CurrentCharacterState == CharacterState.Knockback)
+            if (CurrentCharacterState == CharacterState.Knockback)
             {
                 recoveryTimer -= Time.deltaTime;
                 fallingTimer += Time.deltaTime;
                 audioManager.StopFootstepSound();
                 if (recoveryTimer <= 0f)
                 {
-                    if (characterAnimationManager!= null && (characterAnimationManager.IsRagdollStopped() || fallingTimer >= fallingDelay))
+                    if (characterAnimationManager != null &&
+                        (characterAnimationManager.IsRagdollStopped() || fallingTimer >= fallingDelay))
                     {
                         TransitionToState(CharacterState.Default);
                         fallingTimer = 0f;
-                        
+
                         BuffInvincible();
                     }
                 }
             }
         }
-        
+
         private float recoveryTimer;
         private const float RECOVERY_TIME = 3.5f;
         public bool canAttack = true;
         private Vector3 startPos;
         private Quaternion startRot;
-        
+
         public bool CanAttack
         {
             get => canAttack;
             set => canAttack = value;
         }
+
         // public string CharacterName => DataManager.Ins.LoadPlayerName();
         [Button]
         public void TakeDamage(Vector3 attackerPosition, float forceAmount = 500f)
         {
             if (IsInvincible || CurrentCharacterState == CharacterState.Knockback) return;
-            
+
             TransitionToState(CharacterState.Knockback);
 
             startPos = transform.position;
             startRot = transform.rotation;
-            
+
             if (characterAnimationManager != null)
             {
                 characterAnimationManager.ApplyKnockbackForce(attackerPosition, forceAmount);
             }
-            
+
             AudioManager.Ins.PlaySFX("PlayerPain");
         }
 
@@ -994,7 +1059,7 @@ namespace NHT
                 //     return;
                 // }
                 TransitionToState(CharacterState.Default);
-               Motor.SetPosition(position);
+                Motor.SetPosition(position);
             }
             else
             {
@@ -1002,7 +1067,7 @@ namespace NHT
                 // Motor.set
             }
         }
-        
+
 
         public bool IsKnocked => IsKnockedOut();
 
@@ -1010,13 +1075,14 @@ namespace NHT
         {
             return CurrentCharacterState == CharacterState.Knockback;
         }
+
         public Vector3 GetLastStableHighestPosition() => _lastStableHighestPosition;
 
         [Button]
         public void ReviveAtHighestPosition(bool isReset)
         {
             Debug.Log("ReviveAtHighestPosition" + isReset);
-            if(isReset)
+            if (isReset)
                 SetCharacterPosition(_lastStableHighestPosition, true);
             else
             {
@@ -1028,27 +1094,26 @@ namespace NHT
         {
             _lastStableHighestPosition = Motor.TransientPosition;
         }
-        
-        
-        
+
+
         // Invincible: new code
         private float invincibleEndTime;
         private Coroutine invincibleCoroutine;
-        
+
         public void BuffInvincible(float duration = 2f)
         {
             float newEndTime = Time.time + duration;
-            
+
             if (IsInvincible)
             {
                 float remainingTime = invincibleEndTime - Time.time;
-                
+
                 if (remainingTime >= duration)
                     return;
             }
-            
+
             invincibleEndTime = newEndTime;
-            
+
             if (invincibleCoroutine != null)
             {
                 StopCoroutine(invincibleCoroutine);
@@ -1062,15 +1127,21 @@ namespace NHT
             IsInvincible = true;
             characterAnimationManager?.ShowBuffInvincibleEffect(true);
             audioManager.PlayerInvincibleSound();
-            
+
             while (Time.time < invincibleEndTime)
             {
                 yield return null;
             }
-            
+
             IsInvincible = false;
             characterAnimationManager?.ShowBuffInvincibleEffect(false);
             invincibleCoroutine = null;
+        }
+
+        [Button("Check State")]
+        private void CheckState()
+        {
+            Debug.Log(gameObject.name + " is " + CurrentCharacterState);
         }
     }
 }

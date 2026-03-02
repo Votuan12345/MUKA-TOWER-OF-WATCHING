@@ -28,7 +28,9 @@ namespace BehaviorDesigner.Runtime.Tasks
         {
             if (aiEntity.target == null)
                 return TaskStatus.Failure;
-
+            if(aiEntity.IsRedLight)
+                return TaskStatus.Failure;
+            
             FaceTarget();
 
             if (IsLookingAtTarget())

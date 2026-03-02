@@ -5,13 +5,19 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ShieldButton : MonoBehaviour
+public class RewardButton : MonoBehaviour
 {
     [SerializeField] private Button btn;
     [SerializeField] private Image fadeImg;
     [SerializeField] private float duration = 10f;
-    
-    private bool isShielded = false;
+    [SerializeField] private RewardType rewardType;
+    private bool isRewarded = false;
+
+    public enum RewardType
+    {
+        Shield,
+        Jetpack
+    }
     
     private void Start()
     {
@@ -20,28 +26,40 @@ public class ShieldButton : MonoBehaviour
 
     private void OnClick()
     {
-        if (isShielded) return;
-        
-        ManagerAds.ins.ShowRewarded((x) =>
+        if (isRewarded) return;
+
+        if (ManagerAds.ins == null)
         {
             CountDown();
-        });
+        }
+        else
+        {
+            ManagerAds.ins.ShowRewarded((x) => { CountDown(); });
+        }
     }
 
     private void CountDown()
     {
-        isShielded = true;
+        isRewarded = true;
         btn.interactable = false;
-        
+
         fadeImg.fillAmount = 1f;
         fadeImg.gameObject.SetActive(true);
-        GameManager.Ins.SetCharecterInvincible(duration);
         
+        switch (rewardType)
+        {
+            case RewardType.Shield:
+                GameManager.Ins.SetCharecterInvincible(duration);
+                break;
+            case RewardType.Jetpack:
+                break;
+        }
+
         fadeImg.DOFillAmount(0f, duration).OnComplete(() =>
         {
             btn.interactable = true;
             fadeImg.gameObject.SetActive(false);
-            isShielded = false;
+            isRewarded = false;
         });
     }
 }

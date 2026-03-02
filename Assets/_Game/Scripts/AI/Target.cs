@@ -8,7 +8,7 @@ public class Target : MonoBehaviour
     [SerializeField] private bool canTarget = true;
     
     public List<Node> Nodes => nodes;
-    public Node RandomNode => nodes.Count > 0 ? nodes[Random.Range(0, nodes.Count)] : null;
+    public Node RandomNode => nodes?.Count > 0 ? nodes[Random.Range(0, nodes.Count)] : null;
     public bool CanTarget { get => canTarget; set => canTarget = value; }
 
     public Node GetNodeSavePoint()

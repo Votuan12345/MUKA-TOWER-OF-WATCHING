@@ -120,6 +120,18 @@ public class AITargetController : MonoBehaviour
         
         int index = targets.IndexOf(targetSpawn);
 
+        float randomTarget = UnityEngine.Random.Range(0f, 1f);
+
+        if (randomTarget <= 0.3f)
+        {
+            index--;
+            if(index < 0) index = 0;
+        }
+        else if (randomTarget <= 0.6f)
+        {
+            index++;
+        }
+        
         if (index == targets.Count - 1) index = targets.Count - 2;
         aiEntity.CurrentIndexTarget = index + 1;
         
@@ -131,7 +143,7 @@ public class AITargetController : MonoBehaviour
         //if(random == 0) return targets[0];
         
         //return targets[aiEntity.CurrentIndexTarget-1];
-        return targetSpawn;
+        return targets[index];
     }
 
     private Target GetWeightedRandomTarget(Transform playerTransform)
