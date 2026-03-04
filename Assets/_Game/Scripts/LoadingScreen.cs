@@ -35,10 +35,15 @@ public class LoadingScreen : MonoBehaviour
 
     IEnumerator IEWait()
     {
-        yield return new WaitForSeconds(loadingTime-0.1f);       
-        ManagerAds.ins.HideMRecAds();
-        if( ManagerAds.ins.isShowAds)
-            ManagerAds.ins.ShowAppOpenAd();
+        yield return new WaitForSeconds(loadingTime-0.1f);      
+        
+        if(ManagerAds.ins != null)
+        {
+            ManagerAds.ins.HideMRecAds();
+            if (ManagerAds.ins.isShowAds)
+                ManagerAds.ins.ShowAppOpenAd();
+        }
+
     }
     
 }

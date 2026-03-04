@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using KinematicCharacterController;
@@ -90,13 +90,21 @@ namespace NHT
         public Transform CameraFollowPoint;
         public float CrouchedCapsuleHeight = 1f;
 
-        // [Header("Jetpack")] public float JetpackThrustForce = 20f;
-        // public float JetpackMaxFuel = 10f;
-        // public float JetpackFuelRechargeRate = 1f;
-        // public float JetpackFuelConsumeRate = 1f;
+        [Header("Jetpack")]
+        public float JetpackMaxFuel = 10f;            // tổng số giây dùng được
+        public float JetpackFuelConsumeRate = 1f;    // tiêu bao nhiêu giây/giây (thường = 1)
+        public float JetpackMaxVerticalSpeed = 2f;  // tốc độ bay lên tối đa
+        public float JetpackAcceleration = 1.5f;       // tăng tốc lên khi giữ nút
+        public float JetpackDeceleration = 3.5f;      // giảm tốc khi thả nút
 
-        private float _currentJetpackFuel;
+        private float _currentJetpackFuel = 0f;      // bắt đầu = 0, chỉ có khi xem ads
         private bool _jetpackHeld = false;
+        private bool _jetpackAvailable = false;      // chỉ true sau khi xem ads
+        private float _jetpackVerticalVelocity = 0f; // tốc độ bay lên hiện tại (riêng trục Y)
+
+
+        public event Action OnJetpackExpired;
+
         public CharacterState CurrentCharacterState { get; private set; }
 
         private Collider[] _probedColliders = new Collider[8];
@@ -182,59 +190,59 @@ namespace NHT
             switch (state)
             {
                 case CharacterState.Default:
-                {
-                    break;
-                }
+                    {
+                        break;
+                    }
                 case CharacterState.Knockback:
-                {
-                    nHTPlayer.SetupCameraCinemachine(true);
-                    recoveryTimer = RECOVERY_TIME;
-
-                    Motor.enabled = false;
-                    // Motor.Capsule.enabled = false;
-                    _rigidbody.useGravity = true;
-                    if (characterAnimationManager != null)
                     {
-                        characterAnimationManager.SetAllRigidbodiesKinematic(false);
-                        characterAnimationManager.PlayFalling(true);
-                    }
+                        nHTPlayer.SetupCameraCinemachine(true);
+                        recoveryTimer = RECOVERY_TIME;
 
-                    AudioManager.Ins.PlaySFX("Uhm");
-                    MMVibrationManager.Vibrate();
-                    break;
-                }
+                        Motor.enabled = false;
+                        // Motor.Capsule.enabled = false;
+                        _rigidbody.useGravity = true;
+                        if (characterAnimationManager != null)
+                        {
+                            characterAnimationManager.SetAllRigidbodiesKinematic(false);
+                            characterAnimationManager.PlayFalling(true);
+                        }
+
+                        AudioManager.Ins.PlaySFX("Uhm");
+                        MMVibrationManager.Vibrate();
+                        break;
+                    }
                 case CharacterState.Climbing:
-                {
-                    if (characterAnimationManager != null)
                     {
-                        characterAnimationManager.ChangeLadderState(true);
+                        if (characterAnimationManager != null)
+                        {
+                            characterAnimationManager.ChangeLadderState(true);
+                        }
+
+                        _rotationBeforeClimbing = Motor.TransientRotation;
+
+                        Motor.SetMovementCollisionsSolvingActivation(false);
+                        Motor.SetGroundSolvingActivation(false);
+                        _climbingState = ClimbingState.Anchoring;
+
+                        // Store the target position and rotation to snap to
+                        var currentPos =
+                            _activeLadder.ClosestPointOnLadderSegment(Motor.TransientPosition, out _onLadderSegmentState);
+                        Vector3 ladderForward = _activeLadder.transform.forward;
+                        bool isAlongZ = Mathf.Abs(ladderForward.z) > Mathf.Abs(ladderForward.x);
+
+                        if (isAlongZ)
+                        {
+                            _ladderTargetPosition = new Vector3(transform.position.x, currentPos.y, currentPos.z);
+                        }
+                        else
+                        {
+                            _ladderTargetPosition = new Vector3(currentPos.x, currentPos.y, transform.position.z);
+                        }
+
+                        _ladderTargetRotation = _activeLadder.transform.rotation;
+
+                        break;
                     }
-
-                    _rotationBeforeClimbing = Motor.TransientRotation;
-
-                    Motor.SetMovementCollisionsSolvingActivation(false);
-                    Motor.SetGroundSolvingActivation(false);
-                    _climbingState = ClimbingState.Anchoring;
-
-                    // Store the target position and rotation to snap to
-                    var currentPos =
-                        _activeLadder.ClosestPointOnLadderSegment(Motor.TransientPosition, out _onLadderSegmentState);
-                    Vector3 ladderForward = _activeLadder.transform.forward;
-                    bool isAlongZ = Mathf.Abs(ladderForward.z) > Mathf.Abs(ladderForward.x);
-
-                    if (isAlongZ)
-                    {
-                        _ladderTargetPosition = new Vector3(transform.position.x, currentPos.y, currentPos.z);
-                    }
-                    else
-                    {
-                        _ladderTargetPosition = new Vector3(currentPos.x, currentPos.y, transform.position.z);
-                    }
-
-                    _ladderTargetRotation = _activeLadder.transform.rotation;
-
-                    break;
-                }
             }
         }
 
@@ -246,36 +254,36 @@ namespace NHT
             switch (state)
             {
                 case CharacterState.Default:
-                {
-                    break;
-                }
-                case CharacterState.Knockback:
-                {
-                    nHTPlayer.SetupCameraCinemachine(false);
-                    if (characterAnimationManager != null)
                     {
-                        characterAnimationManager.ResetAllVelocities();
-                        characterAnimationManager.SetAllRigidbodiesKinematic(true);
-                        characterAnimationManager.PlayFalling(false);
+                        break;
                     }
+                case CharacterState.Knockback:
+                    {
+                        nHTPlayer.SetupCameraCinemachine(false);
+                        if (characterAnimationManager != null)
+                        {
+                            characterAnimationManager.ResetAllVelocities();
+                            characterAnimationManager.SetAllRigidbodiesKinematic(true);
+                            characterAnimationManager.PlayFalling(false);
+                        }
 
-                    // 
-                    //Motor.SetPositionAndRotation(transform.position, transform.rotation);
-                    if (startPos == Vector3.zero) startPos = transform.position;
-                    Motor.SetPositionAndRotation(startPos, startRot);
-                    // Motor.Capsule.enabled = true;
-                    _rigidbody.useGravity = false;
-                    Motor.enabled = true;
-                    break;
-                }
+                        // 
+                        //Motor.SetPositionAndRotation(transform.position, transform.rotation);
+                        if (startPos == Vector3.zero) startPos = transform.position;
+                        Motor.SetPositionAndRotation(startPos, startRot);
+                        // Motor.Capsule.enabled = true;
+                        _rigidbody.useGravity = false;
+                        Motor.enabled = true;
+                        break;
+                    }
                 case CharacterState.Climbing:
-                {
-                    Motor.SetMovementCollisionsSolvingActivation(true);
-                    Motor.SetGroundSolvingActivation(true);
-                    characterAnimationManager.ChangeLadderState(false);
-                    characterAnimationManager.UpdateLadderSpeed(1);
-                    break;
-                }
+                    {
+                        Motor.SetMovementCollisionsSolvingActivation(true);
+                        Motor.SetGroundSolvingActivation(true);
+                        characterAnimationManager.ChangeLadderState(false);
+                        characterAnimationManager.UpdateLadderSpeed(1);
+                        break;
+                    }
             }
         }
 
@@ -305,75 +313,65 @@ namespace NHT
             switch (CurrentCharacterState)
             {
                 case CharacterState.Default:
-                {
-                    // Move and look inputs
-                    _moveInputVector = cameraPlanarRotation * moveInputVector;
-
-                    switch (OrientationMethod)
                     {
-                        case OrientationMethod.TowardsCamera:
-                            _lookInputVector = cameraPlanarDirection;
-                            break;
-                        case OrientationMethod.TowardsMovement:
-                            _lookInputVector = _moveInputVector.normalized;
-                            break;
-                    }
+                        // Move and look inputs
+                        _moveInputVector = cameraPlanarRotation * moveInputVector;
 
-                    // Jumping input
-                    if (inputs.JumpDown)
-                    {
-                        _timeSinceJumpRequested = 0f;
-                        _jumpRequested = true;
-                    }
-
-                    // Crouching input
-                    if (inputs.CrouchDown)
-                    {
-                        _shouldBeCrouching = true;
-
-                        if (!_isCrouching)
+                        switch (OrientationMethod)
                         {
-                            _isCrouching = true;
-                            Motor.SetCapsuleDimensions(0.5f, CrouchedCapsuleHeight, CrouchedCapsuleHeight * 0.5f);
-                            MeshRoot.localScale = new Vector3(1f, 0.5f, 1f);
+                            case OrientationMethod.TowardsCamera:
+                                _lookInputVector = cameraPlanarDirection;
+                                break;
+                            case OrientationMethod.TowardsMovement:
+                                _lookInputVector = _moveInputVector.normalized;
+                                break;
                         }
-                    }
-                    else if (inputs.CrouchUp)
-                    {
-                        _shouldBeCrouching = false;
-                    }
 
-                    // 
-                    _jetpackHeld = inputs.JetpackHeld;
+                        // Jumping input
+                        if (inputs.JumpDown && Motor.GroundingStatus.IsStableOnGround)
+                        {
+                            _timeSinceJumpRequested = 0f;
+                            _jumpRequested = true;
+                        }
 
-                    if (inputs.JetpackHeld && _currentJetpackFuel > 0f)
-                    {
-                        TransitionToState(CharacterState.Jetpack);
+                        // Crouching input
+                        if (inputs.CrouchDown)
+                        {
+                            _shouldBeCrouching = true;
+
+                            if (!_isCrouching)
+                            {
+                                _isCrouching = true;
+                                Motor.SetCapsuleDimensions(0.5f, CrouchedCapsuleHeight, CrouchedCapsuleHeight * 0.5f);
+                                MeshRoot.localScale = new Vector3(1f, 0.5f, 1f);
+                            }
+                        }
+                        else if (inputs.CrouchUp)
+                        {
+                            _shouldBeCrouching = false;
+                        }
+
+                        // Jetpack input
+                        _jetpackHeld = inputs.JetpackHeld
+                                       && _jetpackAvailable
+                                       && _currentJetpackFuel > 0f;
+
+                        if (_jetpackHeld && Motor.GroundingStatus.IsStableOnGround)
+                        {
+                            Motor.ForceUnground();
+                        }
+
+                        break;
                     }
-
-                    break;
-                }
                 case CharacterState.Climbing:
-                {
-                    if (characterAnimationManager != null)
                     {
-                        characterAnimationManager.UpdateLadderSpeed(_ladderUpDownInput);
+                        if (characterAnimationManager != null)
+                        {
+                            characterAnimationManager.UpdateLadderSpeed(_ladderUpDownInput);
+                        }
+
+                        break;
                     }
-
-                    break;
-                }
-
-                case CharacterState.Jetpack:
-                {
-                    _jetpackHeld = inputs.JetpackHeld;
-
-                    if (!inputs.JetpackHeld || _currentJetpackFuel <= 0f)
-                    {
-                        TransitionToState(CharacterState.Default);
-                    }
-
-                    break;
-                }
             }
         }
 
@@ -410,75 +408,75 @@ namespace NHT
             switch (CurrentCharacterState)
             {
                 case CharacterState.Default:
-                {
-                    if (_lookInputVector.sqrMagnitude > 0f && OrientationSharpness > 0f)
                     {
-                        // Smoothly interpolate from current to target look direction
-                        Vector3 smoothedLookInputDirection = Vector3.Slerp(Motor.CharacterForward, _lookInputVector,
-                            1 - Mathf.Exp(-OrientationSharpness * deltaTime)).normalized;
-
-                        // Set the current rotation (which will be used by the KinematicCharacterMotor)
-                        currentRotation = Quaternion.LookRotation(smoothedLookInputDirection, Motor.CharacterUp);
-                    }
-
-                    Vector3 currentUp = (currentRotation * Vector3.up);
-                    if (BonusOrientationMethod == BonusOrientationMethod.TowardsGravity)
-                    {
-                        // Rotate from current up to invert gravity
-                        Vector3 smoothedGravityDir = Vector3.Slerp(currentUp, -Gravity.normalized,
-                            1 - Mathf.Exp(-BonusOrientationSharpness * deltaTime));
-                        currentRotation = Quaternion.FromToRotation(currentUp, smoothedGravityDir) * currentRotation;
-                    }
-                    else if (BonusOrientationMethod == BonusOrientationMethod.TowardsGroundSlopeAndGravity)
-                    {
-                        if (Motor.GroundingStatus.IsStableOnGround)
+                        if (_lookInputVector.sqrMagnitude > 0f && OrientationSharpness > 0f)
                         {
-                            Vector3 initialCharacterBottomHemiCenter =
-                                Motor.TransientPosition + (currentUp * Motor.Capsule.radius);
+                            // Smoothly interpolate from current to target look direction
+                            Vector3 smoothedLookInputDirection = Vector3.Slerp(Motor.CharacterForward, _lookInputVector,
+                                1 - Mathf.Exp(-OrientationSharpness * deltaTime)).normalized;
 
-                            Vector3 smoothedGroundNormal = Vector3.Slerp(Motor.CharacterUp,
-                                Motor.GroundingStatus.GroundNormal,
+                            // Set the current rotation (which will be used by the KinematicCharacterMotor)
+                            currentRotation = Quaternion.LookRotation(smoothedLookInputDirection, Motor.CharacterUp);
+                        }
+
+                        Vector3 currentUp = (currentRotation * Vector3.up);
+                        if (BonusOrientationMethod == BonusOrientationMethod.TowardsGravity)
+                        {
+                            // Rotate from current up to invert gravity
+                            Vector3 smoothedGravityDir = Vector3.Slerp(currentUp, -Gravity.normalized,
                                 1 - Mathf.Exp(-BonusOrientationSharpness * deltaTime));
-                            currentRotation = Quaternion.FromToRotation(currentUp, smoothedGroundNormal) *
-                                              currentRotation;
+                            currentRotation = Quaternion.FromToRotation(currentUp, smoothedGravityDir) * currentRotation;
+                        }
+                        else if (BonusOrientationMethod == BonusOrientationMethod.TowardsGroundSlopeAndGravity)
+                        {
+                            if (Motor.GroundingStatus.IsStableOnGround)
+                            {
+                                Vector3 initialCharacterBottomHemiCenter =
+                                    Motor.TransientPosition + (currentUp * Motor.Capsule.radius);
 
-                            // Move the position to create a rotation around the bottom hemi center instead of around the pivot
-                            Motor.SetTransientPosition(initialCharacterBottomHemiCenter +
-                                                       (currentRotation * Vector3.down * Motor.Capsule.radius));
+                                Vector3 smoothedGroundNormal = Vector3.Slerp(Motor.CharacterUp,
+                                    Motor.GroundingStatus.GroundNormal,
+                                    1 - Mathf.Exp(-BonusOrientationSharpness * deltaTime));
+                                currentRotation = Quaternion.FromToRotation(currentUp, smoothedGroundNormal) *
+                                                  currentRotation;
+
+                                // Move the position to create a rotation around the bottom hemi center instead of around the pivot
+                                Motor.SetTransientPosition(initialCharacterBottomHemiCenter +
+                                                           (currentRotation * Vector3.down * Motor.Capsule.radius));
+                            }
+                            else
+                            {
+                                Vector3 smoothedGravityDir = Vector3.Slerp(currentUp, -Gravity.normalized,
+                                    1 - Mathf.Exp(-BonusOrientationSharpness * deltaTime));
+                                currentRotation = Quaternion.FromToRotation(currentUp, smoothedGravityDir) *
+                                                  currentRotation;
+                            }
                         }
                         else
                         {
-                            Vector3 smoothedGravityDir = Vector3.Slerp(currentUp, -Gravity.normalized,
+                            Vector3 smoothedGravityDir = Vector3.Slerp(currentUp, Vector3.up,
                                 1 - Mathf.Exp(-BonusOrientationSharpness * deltaTime));
-                            currentRotation = Quaternion.FromToRotation(currentUp, smoothedGravityDir) *
-                                              currentRotation;
+                            currentRotation = Quaternion.FromToRotation(currentUp, smoothedGravityDir) * currentRotation;
                         }
-                    }
-                    else
-                    {
-                        Vector3 smoothedGravityDir = Vector3.Slerp(currentUp, Vector3.up,
-                            1 - Mathf.Exp(-BonusOrientationSharpness * deltaTime));
-                        currentRotation = Quaternion.FromToRotation(currentUp, smoothedGravityDir) * currentRotation;
-                    }
 
-                    break;
-                }
+                        break;
+                    }
                 case CharacterState.Climbing:
-                {
-                    switch (_climbingState)
                     {
-                        case ClimbingState.Climbing:
-                            currentRotation = _activeLadder.transform.rotation;
-                            break;
-                        case ClimbingState.Anchoring:
-                        case ClimbingState.DeAnchoring:
-                            currentRotation = Quaternion.Slerp(_anchoringStartRotation, _ladderTargetRotation,
-                                (_anchoringTimer / AnchoringDuration));
-                            break;
-                    }
+                        switch (_climbingState)
+                        {
+                            case ClimbingState.Climbing:
+                                currentRotation = _activeLadder.transform.rotation;
+                                break;
+                            case ClimbingState.Anchoring:
+                            case ClimbingState.DeAnchoring:
+                                currentRotation = Quaternion.Slerp(_anchoringStartRotation, _ladderTargetRotation,
+                                    (_anchoringTimer / AnchoringDuration));
+                                break;
+                        }
 
-                    break;
-                }
+                        break;
+                    }
             }
         }
 
@@ -492,176 +490,193 @@ namespace NHT
             switch (CurrentCharacterState)
             {
                 case CharacterState.Default:
-                {
-                    // Ground movement
-                    if (Motor.GroundingStatus.IsStableOnGround)
                     {
-                        float currentVelocityMagnitude = currentVelocity.magnitude;
-
-                        Vector3 effectiveGroundNormal = Motor.GroundingStatus.GroundNormal;
-
-                        // Reorient velocity on slope
-                        currentVelocity = Motor.GetDirectionTangentToSurface(currentVelocity, effectiveGroundNormal) *
-                                          currentVelocityMagnitude;
-
-                        // Calculate target velocity
-                        Vector3 inputRight = Vector3.Cross(_moveInputVector, Motor.CharacterUp);
-                        Vector3 reorientedInput = Vector3.Cross(effectiveGroundNormal, inputRight).normalized *
-                                                  _moveInputVector.magnitude;
-                        Vector3 targetMovementVelocity = reorientedInput * MaxStableMoveSpeed;
-
-                        // Smooth movement Velocity
-                        currentVelocity = Vector3.Lerp(currentVelocity, targetMovementVelocity,
-                            1f - Mathf.Exp(-StableMovementSharpness * deltaTime));
-                        characterAnimationManager.UpdateAnimation(currentVelocity,
-                            Motor.GroundingStatus.IsStableOnGround);
-                        audioManager.UpdateAudio(currentVelocity, Motor.GroundingStatus.IsStableOnGround);
-                    }
-                    // Air movement
-                    else
-                    {
-                        // Add move input
-                        if (_moveInputVector.sqrMagnitude > 0f)
+                        // Ground movement
+                        if (Motor.GroundingStatus.IsStableOnGround)
                         {
-                            Vector3 addedVelocity = _moveInputVector * AirAccelerationSpeed * deltaTime;
+                            float currentVelocityMagnitude = currentVelocity.magnitude;
 
-                            Vector3 currentVelocityOnInputsPlane =
-                                Vector3.ProjectOnPlane(currentVelocity, Motor.CharacterUp);
+                            Vector3 effectiveGroundNormal = Motor.GroundingStatus.GroundNormal;
 
-                            // Limit air velocity from inputs
-                            if (currentVelocityOnInputsPlane.magnitude < MaxAirMoveSpeed)
-                            {
-                                // clamp addedVel to make total vel not exceed max vel on inputs plane
-                                Vector3 newTotal = Vector3.ClampMagnitude(currentVelocityOnInputsPlane + addedVelocity,
-                                    MaxAirMoveSpeed);
-                                addedVelocity = newTotal - currentVelocityOnInputsPlane;
-                            }
-                            else
-                            {
-                                // Make sure added vel doesn't go in the direction of the already-exceeding velocity
-                                if (Vector3.Dot(currentVelocityOnInputsPlane, addedVelocity) > 0f)
-                                {
-                                    addedVelocity = Vector3.ProjectOnPlane(addedVelocity,
-                                        currentVelocityOnInputsPlane.normalized);
-                                }
-                            }
+                            // Reorient velocity on slope
+                            currentVelocity = Motor.GetDirectionTangentToSurface(currentVelocity, effectiveGroundNormal) *
+                                              currentVelocityMagnitude;
 
-                            // Prevent air-climbing sloped walls
-                            if (Motor.GroundingStatus.FoundAnyGround)
-                            {
-                                if (Vector3.Dot(currentVelocity + addedVelocity, addedVelocity) > 0f)
-                                {
-                                    Vector3 perpenticularObstructionNormal = Vector3
-                                        .Cross(Vector3.Cross(Motor.CharacterUp, Motor.GroundingStatus.GroundNormal),
-                                            Motor.CharacterUp).normalized;
-                                    addedVelocity =
-                                        Vector3.ProjectOnPlane(addedVelocity, perpenticularObstructionNormal);
-                                }
-                            }
+                            // Calculate target velocity
+                            Vector3 inputRight = Vector3.Cross(_moveInputVector, Motor.CharacterUp);
+                            Vector3 reorientedInput = Vector3.Cross(effectiveGroundNormal, inputRight).normalized *
+                                                      _moveInputVector.magnitude;
+                            Vector3 targetMovementVelocity = reorientedInput * MaxStableMoveSpeed;
 
+                            // Smooth movement Velocity
+                            currentVelocity = Vector3.Lerp(currentVelocity, targetMovementVelocity,
+                                1f - Mathf.Exp(-StableMovementSharpness * deltaTime));
                             characterAnimationManager.UpdateAnimation(currentVelocity,
-                                false);
-                            // Apply added velocity
-                            currentVelocity += addedVelocity;
-                            audioManager.UpdateAudio(Vector3.zero, false);
-                        }
+                                Motor.GroundingStatus.IsStableOnGround);
+                            audioManager.UpdateAudio(currentVelocity, Motor.GroundingStatus.IsStableOnGround);
 
-                        // Gravity
-                        currentVelocity += Gravity * deltaTime;
-
-                        // Drag
-                        currentVelocity *= (1f / (1f + (Drag * deltaTime)));
-                    }
-
-                    // Handle jumping
-                    _jumpedThisFrame = false;
-                    _timeSinceJumpRequested += deltaTime;
-                    if (_jumpRequested)
-                    {
-                        // See if we actually are allowed to jump
-                        if (!_jumpConsumed &&
-                            ((AllowJumpingWhenSliding
-                                 ? Motor.GroundingStatus.FoundAnyGround
-                                 : Motor.GroundingStatus.IsStableOnGround) ||
-                             _timeSinceLastAbleToJump <= JumpPostGroundingGraceTime))
-                        {
-                            // Calculate jump direction before ungrounding
-                            Vector3 jumpDirection = Motor.CharacterUp;
-                            if (Motor.GroundingStatus.FoundAnyGround && !Motor.GroundingStatus.IsStableOnGround)
+                            // reset jetpack
+                            if (!_jetpackHeld)
                             {
-                                jumpDirection = Motor.GroundingStatus.GroundNormal;
+                                _jetpackVerticalVelocity = 0f;
+                            }
+                        }
+                        // Air movement
+                        else
+                        {
+                            // Add move input
+                            if (_moveInputVector.sqrMagnitude > 0f)
+                            {
+                                Vector3 addedVelocity = _moveInputVector * AirAccelerationSpeed * deltaTime;
+
+                                Vector3 currentVelocityOnInputsPlane =
+                                    Vector3.ProjectOnPlane(currentVelocity, Motor.CharacterUp);
+
+                                // Limit air velocity from inputs
+                                if (currentVelocityOnInputsPlane.magnitude < MaxAirMoveSpeed)
+                                {
+                                    // clamp addedVel to make total vel not exceed max vel on inputs plane
+                                    Vector3 newTotal = Vector3.ClampMagnitude(currentVelocityOnInputsPlane + addedVelocity,
+                                        MaxAirMoveSpeed);
+                                    addedVelocity = newTotal - currentVelocityOnInputsPlane;
+                                }
+                                else
+                                {
+                                    // Make sure added vel doesn't go in the direction of the already-exceeding velocity
+                                    if (Vector3.Dot(currentVelocityOnInputsPlane, addedVelocity) > 0f)
+                                    {
+                                        addedVelocity = Vector3.ProjectOnPlane(addedVelocity,
+                                            currentVelocityOnInputsPlane.normalized);
+                                    }
+                                }
+
+                                // Prevent air-climbing sloped walls
+                                if (Motor.GroundingStatus.FoundAnyGround)
+                                {
+                                    if (Vector3.Dot(currentVelocity + addedVelocity, addedVelocity) > 0f)
+                                    {
+                                        Vector3 perpenticularObstructionNormal = Vector3
+                                            .Cross(Vector3.Cross(Motor.CharacterUp, Motor.GroundingStatus.GroundNormal),
+                                                Motor.CharacterUp).normalized;
+                                        addedVelocity =
+                                            Vector3.ProjectOnPlane(addedVelocity, perpenticularObstructionNormal);
+                                    }
+                                }
+
+                                characterAnimationManager.UpdateAnimation(currentVelocity,
+                                    false);
+                                // Apply added velocity
+                                currentVelocity += addedVelocity;
+                                audioManager.UpdateAudio(Vector3.zero, false);
                             }
 
-                            // Makes the character skip ground probing/snapping on its next update. 
-                            // If this line weren't here, the character would remain snapped to the ground when trying to jump. Try commenting this line out and see.
-                            Motor.ForceUnground();
+                            // Gravity
+                            currentVelocity += Gravity * deltaTime;
 
-                            // Add to the return velocity and reset jump state
-                            currentVelocity += (jumpDirection * JumpUpSpeed) -
-                                               Vector3.Project(currentVelocity, Motor.CharacterUp);
-                            currentVelocity += (_moveInputVector * JumpScalableForwardSpeed);
-                            _jumpRequested = false;
-                            _jumpConsumed = true;
-                            _jumpedThisFrame = true;
-                            // characterAnimationManager.OnJump();
-                            audioManager.PlayJumpSound();
+                            // Drag
+                            currentVelocity *= (1f / (1f + (Drag * deltaTime)));   
                         }
-                    }
 
-                    // Take into account additive velocity
-                    if (_internalVelocityAdd.sqrMagnitude > 0f)
-                    {
-                        currentVelocity += _internalVelocityAdd;
-                        _internalVelocityAdd = Vector3.zero;
-                    }
+                        // jetpack
+                        if (_jetpackHeld)
+                        {
+                            // Tăng dần vận tốc lên
+                            _jetpackVerticalVelocity = Mathf.MoveTowards(
+                                _jetpackVerticalVelocity,
+                                JetpackMaxVerticalSpeed,
+                                JetpackAcceleration * deltaTime
+                            );
+                        }
+                        else
+                        {
+                            // Giảm dần về 0 khi thả
+                            _jetpackVerticalVelocity = Mathf.MoveTowards(
+                                _jetpackVerticalVelocity,
+                                0f,
+                                JetpackDeceleration * deltaTime
+                            );
+                        }
 
-                    break;
-                }
+                        // Cộng vận tốc jetpack vào trục Y (override phần Y từ gravity)
+                        // Tách phần ngang ra, thay phần Y bằng jetpack
+                        if (_jetpackVerticalVelocity > 0f)
+                        {
+                            Vector3 horizontalVel = Vector3.ProjectOnPlane(currentVelocity, Motor.CharacterUp);
+                            float currentVertical = Vector3.Dot(currentVelocity, Motor.CharacterUp);
+
+                            // Jetpack override phần vertical nếu jetpackVel lớn hơn
+                            float finalVertical = Mathf.Max(currentVertical, _jetpackVerticalVelocity);
+                            currentVelocity = horizontalVel + Motor.CharacterUp * finalVertical;
+                        }
+
+                        // Handle jumping
+                        _jumpedThisFrame = false;
+                        _timeSinceJumpRequested += deltaTime;
+                        if (_jumpRequested)
+                        {
+                            // See if we actually are allowed to jump
+                            if (!_jumpConsumed &&
+                                ((AllowJumpingWhenSliding
+                                     ? Motor.GroundingStatus.FoundAnyGround
+                                     : Motor.GroundingStatus.IsStableOnGround) ||
+                                 _timeSinceLastAbleToJump <= JumpPostGroundingGraceTime))
+                            {
+                                // Calculate jump direction before ungrounding
+                                Vector3 jumpDirection = Motor.CharacterUp;
+                                if (Motor.GroundingStatus.FoundAnyGround && !Motor.GroundingStatus.IsStableOnGround)
+                                {
+                                    jumpDirection = Motor.GroundingStatus.GroundNormal;
+                                }
+
+                                // Makes the character skip ground probing/snapping on its next update. 
+                                // If this line weren't here, the character would remain snapped to the ground when trying to jump. Try commenting this line out and see.
+                                Motor.ForceUnground();
+
+                                // Add to the return velocity and reset jump state
+                                currentVelocity += (jumpDirection * JumpUpSpeed) -
+                                                   Vector3.Project(currentVelocity, Motor.CharacterUp);
+                                currentVelocity += (_moveInputVector * JumpScalableForwardSpeed);
+                                _jumpRequested = false;
+                                _jumpConsumed = true;
+                                _jumpedThisFrame = true;
+                                // characterAnimationManager.OnJump();
+                                audioManager.PlayJumpSound();
+                            }
+                        }
+
+                        // Take into account additive velocity
+                        if (_internalVelocityAdd.sqrMagnitude > 0f)
+                        {
+                            currentVelocity += _internalVelocityAdd;
+                            _internalVelocityAdd = Vector3.zero;
+                        }
+
+                        break;
+                    }
                 case CharacterState.Climbing:
-                {
-                    currentVelocity = Vector3.zero;
-
-                    switch (_climbingState)
                     {
-                        case ClimbingState.Climbing:
-                            currentVelocity = (_ladderUpDownInput * _activeLadder.transform.up).normalized *
-                                              ClimbingSpeed;
-                            break;
-                        case ClimbingState.Anchoring:
-                        case ClimbingState.DeAnchoring:
-                            Vector3 tmpPosition = Vector3.Lerp(_anchoringStartPosition, _ladderTargetPosition,
-                                (_anchoringTimer / AnchoringDuration));
-                            currentVelocity =
-                                Motor.GetVelocityForMovePosition(Motor.TransientPosition, tmpPosition, deltaTime);
-                            break;
+                        currentVelocity = Vector3.zero;
+
+                        switch (_climbingState)
+                        {
+                            case ClimbingState.Climbing:
+                                currentVelocity = (_ladderUpDownInput * _activeLadder.transform.up).normalized *
+                                                  ClimbingSpeed;
+                                break;
+                            case ClimbingState.Anchoring:
+                            case ClimbingState.DeAnchoring:
+                                Vector3 tmpPosition = Vector3.Lerp(_anchoringStartPosition, _ladderTargetPosition,
+                                    (_anchoringTimer / AnchoringDuration));
+                                currentVelocity =
+                                    Motor.GetVelocityForMovePosition(Motor.TransientPosition, tmpPosition, deltaTime);
+                                break;
+                        }
+
+                        audioManager.UpdateAudio(Vector3.zero, false);
+                        characterAnimationManager.UpdateAnimation(currentVelocity,
+                            false);
+                        break;
                     }
-
-                    audioManager.UpdateAudio(Vector3.zero, false);
-                    characterAnimationManager.UpdateAnimation(currentVelocity,
-                        false);
-                    break;
-                }
-
-                // case CharacterState.Jetpack:
-                // {
-                //     if (_moveInputVector.sqrMagnitude > 0f)
-                //     {
-                //         Vector3 addedVelocity = _moveInputVector * AirAccelerationSpeed * deltaTime;
-                //         currentVelocity += addedVelocity;
-                //     }
-                //     
-                //     currentVelocity += Gravity * deltaTime;
-                //     
-                //     currentVelocity += Motor.CharacterUp * JetpackThrustForce * deltaTime;
-                //
-                //     // Drag
-                //     currentVelocity *= (1f / (1f + (Drag * deltaTime)));
-                //     
-                //     _currentJetpackFuel -= JetpackFuelConsumeRate * deltaTime;
-                //     _currentJetpackFuel = Mathf.Max(0f, _currentJetpackFuel);
-                //
-                //     break;
-                // }
             }
         }
 
@@ -674,144 +689,150 @@ namespace NHT
             switch (CurrentCharacterState)
             {
                 case CharacterState.Default:
-                {
-                    // Handle jump-related values
                     {
-                        // Handle jumping pre-ground grace period
-                        if (_jumpRequested && _timeSinceJumpRequested > JumpPreGroundingGraceTime)
+                        // Handle jump-related values
                         {
-                            _jumpRequested = false;
-                        }
-
-                        if (AllowJumpingWhenSliding
-                                ? Motor.GroundingStatus.FoundAnyGround
-                                : Motor.GroundingStatus.IsStableOnGround)
-                        {
-                            // If we're on a ground surface, reset jumping values
-                            if (!_jumpedThisFrame)
+                            // Handle jumping pre-ground grace period
+                            if (_jumpRequested && _timeSinceJumpRequested > JumpPreGroundingGraceTime)
                             {
-                                _jumpConsumed = false;
+                                _jumpRequested = false;
                             }
 
-                            _timeSinceLastAbleToJump = 0f;
+                            if (AllowJumpingWhenSliding
+                                    ? Motor.GroundingStatus.FoundAnyGround
+                                    : Motor.GroundingStatus.IsStableOnGround)
+                            {
+                                // If we're on a ground surface, reset jumping values
+                                if (!_jumpedThisFrame)
+                                {
+                                    _jumpConsumed = false;
+                                }
+
+                                _timeSinceLastAbleToJump = 0f;
+                            }
+                            else
+                            {
+                                // Keep track of time since we were last able to jump (for grace period)
+                                _timeSinceLastAbleToJump += deltaTime;
+                            }
                         }
-                        else
+
+                        // Handle uncrouching
+                        if (_isCrouching && !_shouldBeCrouching)
                         {
-                            // Keep track of time since we were last able to jump (for grace period)
-                            _timeSinceLastAbleToJump += deltaTime;
+                            // Do an overlap test with the character's standing height to see if there are any obstructions
+                            Motor.SetCapsuleDimensions(0.5f, 2f, 1f);
+                            if (Motor.CharacterOverlap(
+                                    Motor.TransientPosition,
+                                    Motor.TransientRotation,
+                                    _probedColliders,
+                                    Motor.CollidableLayers,
+                                    QueryTriggerInteraction.Ignore) > 0)
+                            {
+                                // If obstructions, just stick to crouching dimensions
+                                Motor.SetCapsuleDimensions(0.5f, CrouchedCapsuleHeight, CrouchedCapsuleHeight * 0.5f);
+                            }
+                            else
+                            {
+                                // If no obstructions, uncrouch
+                                MeshRoot.localScale = new Vector3(1f, 1f, 1f);
+                                _isCrouching = false;
+                            }
                         }
+
+                        if (_jetpackHeld)
+                        {
+                            _currentJetpackFuel -= JetpackFuelConsumeRate * deltaTime;
+                            _currentJetpackFuel = Mathf.Max(0f, _currentJetpackFuel);
+
+                            if (_currentJetpackFuel <= 0f)
+                            {
+                                _jetpackAvailable = false;
+                                _jetpackHeld = false;
+                                characterAnimationManager.ShowJetPack(false);
+                                OnJetpackExpired?.Invoke();
+                            }
+                        }
+
+                        break;
                     }
-
-                    // Handle uncrouching
-                    if (_isCrouching && !_shouldBeCrouching)
-                    {
-                        // Do an overlap test with the character's standing height to see if there are any obstructions
-                        Motor.SetCapsuleDimensions(0.5f, 2f, 1f);
-                        if (Motor.CharacterOverlap(
-                                Motor.TransientPosition,
-                                Motor.TransientRotation,
-                                _probedColliders,
-                                Motor.CollidableLayers,
-                                QueryTriggerInteraction.Ignore) > 0)
-                        {
-                            // If obstructions, just stick to crouching dimensions
-                            Motor.SetCapsuleDimensions(0.5f, CrouchedCapsuleHeight, CrouchedCapsuleHeight * 0.5f);
-                        }
-                        else
-                        {
-                            // If no obstructions, uncrouch
-                            MeshRoot.localScale = new Vector3(1f, 1f, 1f);
-                            _isCrouching = false;
-                        }
-                    }
-
-                    // if (Motor.GroundingStatus.IsStableOnGround)
-                    // {
-                    //     _currentJetpackFuel = Mathf.Min(
-                    //         _currentJetpackFuel + JetpackFuelRechargeRate * deltaTime,
-                    //         JetpackMaxFuel
-                    //     );
-                    // }
-
-                    break;
-                }
                 case CharacterState.Climbing:
-                {
-                    switch (_climbingState)
                     {
-                        case ClimbingState.Climbing:
-                            // Detect getting off ladder during climbing
-                            _activeLadder.ClosestPointOnLadderSegment(Motor.TransientPosition,
-                                out _onLadderSegmentState);
-                            if (Mathf.Abs(_onLadderSegmentState) > 0.05f)
-                            {
-                                _climbingState = ClimbingState.DeAnchoring;
-
-                                // If we're higher than the ladder top point
-                                if (_onLadderSegmentState > 0)
+                        switch (_climbingState)
+                        {
+                            case ClimbingState.Climbing:
+                                // Detect getting off ladder during climbing
+                                _activeLadder.ClosestPointOnLadderSegment(Motor.TransientPosition,
+                                    out _onLadderSegmentState);
+                                if (Mathf.Abs(_onLadderSegmentState) > 0.05f)
                                 {
-                                    Vector3 ladderForward = _activeLadder.transform.forward;
-                                    bool isAlongZ = Mathf.Abs(ladderForward.z) > Mathf.Abs(ladderForward.x);
+                                    _climbingState = ClimbingState.DeAnchoring;
 
-                                    if (isAlongZ)
+                                    // If we're higher than the ladder top point
+                                    if (_onLadderSegmentState > 0)
                                     {
-                                        _ladderTargetPosition = new Vector3(transform.position.x,
-                                            _activeLadder.TopReleasePoint.position.y,
-                                            _activeLadder.TopReleasePoint.position.z);
-                                    }
-                                    else
-                                    {
-                                        _ladderTargetPosition = new Vector3(_activeLadder.TopReleasePoint.position.x,
-                                            _activeLadder.TopReleasePoint.position.y, transform.position.z);
-                                    }
+                                        Vector3 ladderForward = _activeLadder.transform.forward;
+                                        bool isAlongZ = Mathf.Abs(ladderForward.z) > Mathf.Abs(ladderForward.x);
 
-                                    _ladderTargetRotation = _activeLadder.TopReleasePoint.rotation;
+                                        if (isAlongZ)
+                                        {
+                                            _ladderTargetPosition = new Vector3(transform.position.x,
+                                                _activeLadder.TopReleasePoint.position.y,
+                                                _activeLadder.TopReleasePoint.position.z);
+                                        }
+                                        else
+                                        {
+                                            _ladderTargetPosition = new Vector3(_activeLadder.TopReleasePoint.position.x,
+                                                _activeLadder.TopReleasePoint.position.y, transform.position.z);
+                                        }
+
+                                        _ladderTargetRotation = _activeLadder.TopReleasePoint.rotation;
+                                    }
+                                    // If we're lower than the ladder bottom point
+                                    else if (_onLadderSegmentState < 0)
+                                    {
+                                        Vector3 ladderForward = _activeLadder.transform.forward;
+                                        bool isAlongZ = Mathf.Abs(ladderForward.z) > Mathf.Abs(ladderForward.x);
+
+                                        if (isAlongZ)
+                                        {
+                                            _ladderTargetPosition = new Vector3(transform.position.x,
+                                                _activeLadder.BottomReleasePoint.position.y,
+                                                _activeLadder.BottomReleasePoint.position.z);
+                                        }
+                                        else
+                                        {
+                                            _ladderTargetPosition = new Vector3(_activeLadder.BottomReleasePoint.position.x,
+                                                _activeLadder.BottomReleasePoint.position.y, transform.position.z);
+                                        }
+
+                                        _ladderTargetRotation = _activeLadder.BottomReleasePoint.rotation;
+                                    }
                                 }
-                                // If we're lower than the ladder bottom point
-                                else if (_onLadderSegmentState < 0)
+
+                                break;
+                            case ClimbingState.Anchoring:
+                            case ClimbingState.DeAnchoring:
+                                // Detect transitioning out from anchoring states
+                                if (_anchoringTimer >= AnchoringDuration)
                                 {
-                                    Vector3 ladderForward = _activeLadder.transform.forward;
-                                    bool isAlongZ = Mathf.Abs(ladderForward.z) > Mathf.Abs(ladderForward.x);
-
-                                    if (isAlongZ)
+                                    if (_climbingState == ClimbingState.Anchoring)
                                     {
-                                        _ladderTargetPosition = new Vector3(transform.position.x,
-                                            _activeLadder.BottomReleasePoint.position.y,
-                                            _activeLadder.BottomReleasePoint.position.z);
+                                        _climbingState = ClimbingState.Climbing;
                                     }
-                                    else
+                                    else if (_climbingState == ClimbingState.DeAnchoring)
                                     {
-                                        _ladderTargetPosition = new Vector3(_activeLadder.BottomReleasePoint.position.x,
-                                            _activeLadder.BottomReleasePoint.position.y, transform.position.z);
+                                        TransitionToState(CharacterState.Default);
                                     }
-
-                                    _ladderTargetRotation = _activeLadder.BottomReleasePoint.rotation;
                                 }
-                            }
 
-                            break;
-                        case ClimbingState.Anchoring:
-                        case ClimbingState.DeAnchoring:
-                            // Detect transitioning out from anchoring states
-                            if (_anchoringTimer >= AnchoringDuration)
-                            {
-                                if (_climbingState == ClimbingState.Anchoring)
-                                {
-                                    _climbingState = ClimbingState.Climbing;
-                                }
-                                else if (_climbingState == ClimbingState.DeAnchoring)
-                                {
-                                    TransitionToState(CharacterState.Default);
-                                }
-                            }
+                                // Keep track of time since we started anchoring
+                                _anchoringTimer += deltaTime;
+                                break;
+                        }
 
-                            // Keep track of time since we started anchoring
-                            _anchoringTimer += deltaTime;
-                            break;
+                        break;
                     }
-
-                    break;
-                }
             }
         }
 
@@ -901,10 +922,10 @@ namespace NHT
             switch (CurrentCharacterState)
             {
                 case CharacterState.Default:
-                {
-                    _internalVelocityAdd += velocity;
-                    break;
-                }
+                    {
+                        _internalVelocityAdd += velocity;
+                        break;
+                    }
             }
         }
 
@@ -914,20 +935,20 @@ namespace NHT
             switch (CurrentCharacterState)
             {
                 case CharacterState.Default:
-                {
-                    if (Motor.GroundingStatus.IsStableOnGround &&
-                        !hitStabilityReport.IsStable &&
-                        _moveInputVector.magnitude > 0.1f &&
-                        Vector3.Dot(_moveInputVector.normalized, -hitNormal) > 0.5f &&
-                        hitStabilityReport.LedgeDetected && !hitCollider.CompareTag("Ladder"))
                     {
-                        _timeSinceJumpRequested = 0f;
-                        _jumpRequested = true;
-                        Debug.Log("Auto jump activated!");
-                    }
+                        if (Motor.GroundingStatus.IsStableOnGround &&
+                            !hitStabilityReport.IsStable &&
+                            _moveInputVector.magnitude > 0.1f &&
+                            Vector3.Dot(_moveInputVector.normalized, -hitNormal) > 0.5f &&
+                            hitStabilityReport.LedgeDetected && !hitCollider.CompareTag("Ladder"))
+                        {
+                            _timeSinceJumpRequested = 0f;
+                            _jumpRequested = true;
+                            Debug.Log("Auto jump activated!");
+                        }
 
-                    break;
-                }
+                        break;
+                    }
             }
         }
 
@@ -987,8 +1008,12 @@ namespace NHT
 
         public bool IsOnLadder(NHTLadder ladder) => _activeLadder == ladder;
 
-        private const float fallingDelay = 2f;
+        private const float fallingDelay = 1.8f;
         private float fallingTimer = 0f;
+
+        private const float checkGroundDelay = 0.2f;
+        private float checkGroundTimer = 0f;
+        private bool isGroundedCached;
 
         // find update
         private void Update()
@@ -997,19 +1022,47 @@ namespace NHT
             {
                 recoveryTimer -= Time.deltaTime;
                 fallingTimer += Time.deltaTime;
+                checkGroundTimer += Time.deltaTime;
+
                 audioManager.StopFootstepSound();
+
                 if (recoveryTimer <= 0f)
                 {
-                    if (characterAnimationManager != null &&
+                    if (checkGroundTimer >= checkGroundDelay)
+                    {
+                        checkGroundTimer = 0f;
+                        isGroundedCached = IsGrounded();
+                    }
+
+                    if (fallingTimer >= fallingDelay && !isGroundedCached)
+                    {
+                        fallingTimer = 0f;
+                        checkGroundTimer = 0f;
+
+                        if (!UIManager.Ins.IsOpened<UIRevive>())
+                        {
+                            // DOVirtual.DelayedCall(0.5f, () =>
+                            // {
+                            UIManager.Ins.OpenUI<UIRevive>();
+                            // });
+                        }
+                    }
+                    else if (characterAnimationManager != null &&
                         (characterAnimationManager.IsRagdollStopped() || fallingTimer >= fallingDelay))
                     {
                         TransitionToState(CharacterState.Default);
                         fallingTimer = 0f;
+                        checkGroundTimer = 0f;
 
                         BuffInvincible();
                     }
                 }
             }
+        }
+
+        private bool IsGrounded()
+        {
+            return Physics.SphereCast(transform.position, 0.2f, Vector3.down, out RaycastHit hit, 0.7f, layerMask: 1 << 0, QueryTriggerInteraction.Ignore);
         }
 
         private float recoveryTimer;
@@ -1067,7 +1120,6 @@ namespace NHT
                 // Motor.set
             }
         }
-
 
         public bool IsKnocked => IsKnockedOut();
 
@@ -1137,6 +1189,31 @@ namespace NHT
             characterAnimationManager?.ShowBuffInvincibleEffect(false);
             invincibleCoroutine = null;
         }
+
+        private Coroutine jetpackCoroutine; 
+
+        [Button("Test JetPack")]
+        public void GrantJetpack()
+        {
+            _currentJetpackFuel = JetpackMaxFuel;
+            _jetpackAvailable = true;
+            characterAnimationManager.ShowJetPack(true);
+
+            if(jetpackCoroutine == null) StopCoroutine(jetpackCoroutine);
+            jetpackCoroutine = StartCoroutine(JetPackCoroutine());
+        }
+
+        private IEnumerator JetPackCoroutine()
+        {
+            yield return new WaitForSeconds(JetpackMaxFuel);
+
+            jetpackCoroutine = null;
+            _jetpackAvailable = false;
+            characterAnimationManager.ShowJetPack(false);
+        } 
+
+        public float GetJetpackFuelRatio() => _currentJetpackFuel / JetpackMaxFuel; 
+        public bool IsJetpackAvailable => _jetpackAvailable;
 
         [Button("Check State")]
         private void CheckState()

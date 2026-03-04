@@ -95,8 +95,8 @@ namespace NHT
             float h = Input.GetAxisRaw("Horizontal");
             float v = Input.GetAxisRaw("Vertical");
             isJumping = Input.GetKeyDown(KeyCode.Space);
-            
-            characterInputs.JetpackHeld = Input.GetKey(KeyCode.LeftAlt);
+
+            characterInputs.JetpackHeld = Input.GetKey(KeyCode.R);
             characterInputs.MoveAxisForward = v;
             characterInputs.MoveAxisRight = h;
             #endif

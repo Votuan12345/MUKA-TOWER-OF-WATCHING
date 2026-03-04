@@ -33,7 +33,7 @@ public class TapOnlyActivator : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     {
         if (isPointerDown && !movedTooMuch)
         {
-            Debug.Log("Tapped!");
+            ///Debug.Log("Tapped!");
             OnTap?.Invoke(); 
         }
 

@@ -17,12 +17,16 @@ namespace NHT
         [SerializeField] private GameObject buffInvincibleEffect;
 
         [SerializeField] private GameObject teleSmokeEffect;
+        [SerializeField] private GameObject jetPackOb;
+        
         
         // Cache rigidbodies
         private List<Rigidbody> validRigidbodies = new List<Rigidbody>();
         private Rigidbody mainRigidbody;
         private int rigidbodyCount;
-
+        
+        public bool IsFalling { get; private set; }
+        
         // Animation parameter names
         public static readonly int SpeedParam = Animator.StringToHash("Speed");
         public static readonly int IsGroundedParam = Animator.StringToHash("IsGrounded");
@@ -228,6 +232,16 @@ namespace NHT
             if (teleSmokeEffect.activeSelf != show)
             {
                 teleSmokeEffect.SetActive(show);
+            }
+        }
+
+        public void ShowJetPack(bool show)
+        {
+            if(jetPackOb == null) return;
+
+            if(jetPackOb.activeSelf != show)
+            {
+                jetPackOb.SetActive(show);
             }
         }
     }
