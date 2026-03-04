@@ -35,7 +35,7 @@ public class ManagerAds : MonoBehaviour
 
     public int timeShowAds = 30;
     public bool isCollapsible = false;
-    public bool isShowAds = true;
+    public bool isMaketing;
     private void Awake()
     {
         ins = this;
@@ -273,6 +273,7 @@ public class ManagerAds : MonoBehaviour
 
     public void ShowBanner()
     {
+        if (isMaketing) return;
         MaxSdk.ShowBanner(bannerAdUnitId);
     }
 
@@ -292,7 +293,7 @@ public class ManagerAds : MonoBehaviour
 
     public void ShowInterstitial(UnityAction callback = null)
     {
-        
+
         //if (!GameManager.Ins.interAdsAvailable)
         //{
         //    return;
@@ -301,6 +302,8 @@ public class ManagerAds : MonoBehaviour
         //{
         //    GameManager.Ins.interAdsAvailable = false;
         //}
+
+        if (isMaketing) return;
 
         if (MaxSdk.IsInterstitialReady(interstitialAdUnitId))
         {
@@ -332,12 +335,20 @@ public class ManagerAds : MonoBehaviour
 
     public void ShowRewarded(UnityAction<bool> callback = null)
     {
+        if (isMaketing)
+        {
+            receivedRewardComplete = true;
+            CompleteRewardedVideo(true);
+            callback(true);
+
+            return;
+        }
+
         if (MaxSdk.IsRewardedAdReady(rewardedAdsAdUnitId))
         {
             receivedRewardComplete = false;
             OnCompleteRewardMethod = callback;
             MaxSdk.ShowRewardedAd(rewardedAdsAdUnitId);
-            // HideBannerAd();
             isAdsShowing = true;
             FirebaseAnalytics.LogEvent("SHOW_REWARDED");
         }
@@ -555,6 +566,8 @@ public class ManagerAds : MonoBehaviour
     }
     public void ShowAppOpenAd()
     {
+        if (isMaketing) return;
+
         var isRemove = PlayerPrefs.GetInt("isRemoveAds", 0);
         if(isRemove == 1) return;
         if (IsAdAvailable())
@@ -836,6 +849,8 @@ public class ManagerAds : MonoBehaviour
     }
     public void ShowMRecAds()
     {
+        if (isMaketing) return;
+
         MaxSdk.ShowMRec(mrecAdUnitId);
         Debug.LogError("SHOW MREC ADS");
     }

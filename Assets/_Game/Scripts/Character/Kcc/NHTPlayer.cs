@@ -16,7 +16,9 @@ namespace NHT
         private LookPad lookPad;
         private FloatingOnScreenStick joystick;
         private ButtonHandler jumpButton;
+        private ButtonHandler jetpackButton;
         private bool isJumping;
+        private bool isJetpack;
         private Vector2 currentLookInput = Vector2.zero;
         private float sensitivityMultiplier = 1.2f;
         private Action<object> updateCameraSensitivity;
@@ -37,6 +39,13 @@ namespace NHT
                 isJumping = true;
             });
             jumpButton.AddPointerUpAction(()=>isJumping = false);
+
+            jetpackButton = UIManager.Ins.GetUI<UIGamePlay>().JetPackButton;
+            jetpackButton.AddPointerDownAction(() =>
+            {
+                isJetpack = true;
+            });
+            jetpackButton.AddPointerUpAction(() => isJetpack = false);
         }
 
         private void Update()
@@ -58,6 +67,10 @@ namespace NHT
             HandleCameraInput();
         }
 
+        public void HideJetPack()
+        {
+            isJetpack = false;
+        }
         private void HandleCameraInput()
         {
             // Create the look input vector for the camera
@@ -96,7 +109,7 @@ namespace NHT
             float v = Input.GetAxisRaw("Vertical");
             isJumping = Input.GetKeyDown(KeyCode.Space);
 
-            characterInputs.JetpackHeld = Input.GetKey(KeyCode.R);
+            //characterInputs.JetpackHeld = Input.GetKey(KeyCode.R);
             characterInputs.MoveAxisForward = v;
             characterInputs.MoveAxisRight = h;
             #endif
@@ -104,6 +117,7 @@ namespace NHT
             characterInputs.JumpDown = isJumping;
             characterInputs.CrouchDown = Input.GetKeyDown(KeyCode.C);
             characterInputs.CrouchUp = Input.GetKeyUp(KeyCode.C);
+            characterInputs.JetpackHeld = isJetpack;
 
             // Apply inputs to character
             Character.SetInputs(ref characterInputs);

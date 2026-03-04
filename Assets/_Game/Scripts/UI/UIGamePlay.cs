@@ -20,6 +20,7 @@ public class UIGamePlay : UICanvas
     [SerializeField] private Button settingsBtn;
     [SerializeField] private Button shopBtn;
     [SerializeField] private Button rebirthBtn;
+    [SerializeField] private ButtonHandler jetpackBtn;
 
     [Header("Item Random Serialize")] [SerializeField]
     private Transform itemRandom;
@@ -57,6 +58,7 @@ public class UIGamePlay : UICanvas
     public FloatingOnScreenStick JoyStick => joyStick;
     public UIHoldingInteract UIInteract => uiInteract;
     public TapOnlyActivator ActiveBtn => activeBtn;
+    public ButtonHandler JetPackButton => jetpackBtn;
 
     private void Awake()
     {

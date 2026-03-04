@@ -93,9 +93,9 @@ namespace NHT
         [Header("Jetpack")]
         public float JetpackMaxFuel = 10f;            // tổng số giây dùng được
         public float JetpackFuelConsumeRate = 1f;    // tiêu bao nhiêu giây/giây (thường = 1)
-        public float JetpackMaxVerticalSpeed = 2f;  // tốc độ bay lên tối đa
-        public float JetpackAcceleration = 1.5f;       // tăng tốc lên khi giữ nút
-        public float JetpackDeceleration = 3.5f;      // giảm tốc khi thả nút
+        public float JetpackMaxVerticalSpeed = 3f;  // tốc độ bay lên tối đa
+        public float JetpackAcceleration = 3f;       // tăng tốc lên khi giữ nút
+        public float JetpackDeceleration = 5f;      // giảm tốc khi thả nút
 
         private float _currentJetpackFuel = 0f;      // bắt đầu = 0, chỉ có khi xem ads
         private bool _jetpackHeld = false;
@@ -569,12 +569,22 @@ namespace NHT
                                 currentVelocity += addedVelocity;
                                 audioManager.UpdateAudio(Vector3.zero, false);
                             }
+                            else
+                            {
+                                // Không có input → giảm tốc ngang dần về 0
+                                Vector3 horizontalVel = Vector3.ProjectOnPlane(currentVelocity, Motor.CharacterUp);
+                                Vector3 verticalVel = Vector3.Project(currentVelocity, Motor.CharacterUp);
+
+                                // Lerp phần ngang về 0, giữ nguyên phần dọc
+                                horizontalVel = Vector3.Lerp(horizontalVel, Vector3.zero, 5f * deltaTime);
+                                currentVelocity = horizontalVel + verticalVel;
+                            }
 
                             // Gravity
                             currentVelocity += Gravity * deltaTime;
 
                             // Drag
-                            currentVelocity *= (1f / (1f + (Drag * deltaTime)));   
+                            currentVelocity *= (1f / (1f + (Drag * deltaTime)));
                         }
 
                         // jetpack
@@ -747,6 +757,7 @@ namespace NHT
 
                             if (_currentJetpackFuel <= 0f)
                             {
+                                _jetpackVerticalVelocity = 0f;
                                 _jetpackAvailable = false;
                                 _jetpackHeld = false;
                                 characterAnimationManager.ShowJetPack(false);
@@ -1190,16 +1201,19 @@ namespace NHT
             invincibleCoroutine = null;
         }
 
-        private Coroutine jetpackCoroutine; 
+        private Coroutine jetpackCoroutine;
 
         [Button("Test JetPack")]
-        public void GrantJetpack()
+        public void GrantJetpack(float duration)
         {
+            _jetpackVerticalVelocity = 0f;
+            JetpackMaxFuel = duration;
             _currentJetpackFuel = JetpackMaxFuel;
             _jetpackAvailable = true;
             characterAnimationManager.ShowJetPack(true);
+            UIManager.Ins.GetUI<UIGamePlay>().JetPackButton.gameObject.SetActive(true);
 
-            if(jetpackCoroutine == null) StopCoroutine(jetpackCoroutine);
+            if (jetpackCoroutine != null) StopCoroutine(jetpackCoroutine);
             jetpackCoroutine = StartCoroutine(JetPackCoroutine());
         }
 
@@ -1207,12 +1221,15 @@ namespace NHT
         {
             yield return new WaitForSeconds(JetpackMaxFuel);
 
+            nHTPlayer.HideJetPack();
+            _jetpackVerticalVelocity = 0f;
             jetpackCoroutine = null;
             _jetpackAvailable = false;
             characterAnimationManager.ShowJetPack(false);
-        } 
+            UIManager.Ins.GetUI<UIGamePlay>().JetPackButton.gameObject.SetActive(false);
+        }
 
-        public float GetJetpackFuelRatio() => _currentJetpackFuel / JetpackMaxFuel; 
+        public float GetJetpackFuelRatio() => _currentJetpackFuel / JetpackMaxFuel;
         public bool IsJetpackAvailable => _jetpackAvailable;
 
         [Button("Check State")]

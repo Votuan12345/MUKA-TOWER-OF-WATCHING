@@ -858,7 +858,7 @@ MonoBehaviour:
   rewardedAdsAdUnitId: 8b29a193a80fb2c4
   timeShowAds: 30
   isCollapsible: 0
-  isShowAds: 1
+  isMaketing: 1
   _adUnitId: ca-app-pub-9900730300733887/1219792560
   _bannerAdUnitId: ca-app-pub-9900730300733887/5884828944
   mrecAdUnitId: fd8834dbd6bb3540

@@ -83,6 +83,11 @@ public class GameManager : Singleton<GameManager>
         characterController.BuffInvincible(duration);
     }
     
+    public void SetCharacterJetPack(float duration)
+    {
+        characterController.GrantJetpack(duration);
+    }
+
     public void SetCharacterRevive(bool revive)
     {
         if (characterController != null && revive)

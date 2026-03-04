@@ -28,7 +28,7 @@ public class CustomManagerAds : Singleton<CustomManagerAds>
     {
         if (!ManagerAds.ins) return;
         
-        if (CanShowAds() && ManagerAds.ins.isShowAds)
+        if (CanShowAds() && ManagerAds.ins.isMaketing)
         {
             if(!ManagerAds.ins) return;
             ManagerAds.ins.ShowBannerGame();
@@ -61,7 +61,7 @@ public class CustomManagerAds : Singleton<CustomManagerAds>
     {
         if(!CanShowAds()) return;
         if (!ManagerAds.ins) return;
-        if( !ManagerAds.ins.isShowAds) return;
+        if( !ManagerAds.ins.isMaketing) return;
         ManagerAds.ins.ShowMRecAds();
         // HideBanner();
     }
@@ -84,7 +84,7 @@ public class CustomManagerAds : Singleton<CustomManagerAds>
         Debug.Log("CanShowInter");
         if (CanShowAds())
         {
-            if( !ManagerAds.ins.isShowAds) return;
+            if( !ManagerAds.ins.isMaketing) return;
             ManagerAds.ins.ShowInterstitial();
             Debug.Log("Open Inter");
             lastTimeShowInter = Time.time;

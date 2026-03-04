@@ -52,6 +52,7 @@ public class RewardButton : MonoBehaviour
                 GameManager.Ins.SetCharecterInvincible(duration);
                 break;
             case RewardType.Jetpack:
+                GameManager.Ins.SetCharacterJetPack(duration);
                 break;
         }
 

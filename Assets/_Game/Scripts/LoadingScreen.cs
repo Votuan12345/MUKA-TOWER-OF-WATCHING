@@ -40,7 +40,7 @@ public class LoadingScreen : MonoBehaviour
         if(ManagerAds.ins != null)
         {
             ManagerAds.ins.HideMRecAds();
-            if (ManagerAds.ins.isShowAds)
+            if (ManagerAds.ins.isMaketing)
                 ManagerAds.ins.ShowAppOpenAd();
         }
 
