@@ -1,4 +1,5 @@
 using System;
+using Firebase.Analytics;
 using NHT;
 using TMPro;
 using UnityEngine;
@@ -31,7 +32,12 @@ public class ItemRewardTrigger : MonoBehaviour
         }
         else
         {
-            CustomManagerAds.Ins.OpenReward(GrantReward);
+            FirebaseAnalytics.LogEvent("BTN_REWARD_TOOL_MAP");
+            
+            ManagerAds.ins.ShowRewarded((x) =>
+            {
+                GrantReward();
+            }, "Tool");
         }
     }
 

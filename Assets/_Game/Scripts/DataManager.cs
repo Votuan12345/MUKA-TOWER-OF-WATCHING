@@ -26,18 +26,12 @@ public class DataManager : Singleton<DataManager>
     private List<string> AINames = new List<string>();
     private List<string> availableNames = new List<string>();
     private const string CHECKPOINT = "CHECKPOINT";
+    private const string ISTUTATTACK = "ISTUTATACK";
+    private const string ISTUTLUCKYBOX = "ISTUTLUCKYBOX";
+    
     private void Awake()
     {
         availableNames = new List<string>(AiNameDocument.countryCodeByBotsName.Keys);
-    }
-
-    private void OnEnable()
-    {
-        InAppPurchaseManager.Ins.onPurchased += OnRemoveAds;
-    }
-    private void OnDisable()
-    {
-        InAppPurchaseManager.Ins.onPurchased -= OnRemoveAds;
     }
     void OnRemoveAds(InAppPurchaseData.PurchaseItem purchaseItem)
     {
@@ -104,6 +98,25 @@ public class DataManager : Singleton<DataManager>
         return "PLAYER_" + UnityEngine.Random.Range(10000, 99999);
     }
 
+    public bool GetTutAttack()
+    {
+        return ES3.Load<bool>(ISTUTATTACK, false);
+    }
+
+    public void SetTutAttack()
+    {
+        ES3.Save(ISTUTATTACK, true);
+    }  
+    public bool GetTutLuckyBox()
+    {
+        return ES3.Load<bool>(ISTUTLUCKYBOX, false);
+    }
+
+    public void SetTutLuckyBox()
+    {
+        ES3.Save(ISTUTLUCKYBOX, true);
+    }
+    
     public bool GetSoundState()
     {
         return ES3.Load<bool>(CURRENT_SOUND, true);
@@ -115,7 +128,7 @@ public class DataManager : Singleton<DataManager>
         if(checkPoint > current)
             ES3.Save(CHECKPOINT, checkPoint);
     }
-
+    
     public void ResetCheckPoint()
     {
         ES3.Save(CHECKPOINT, -1);

@@ -28,8 +28,9 @@ public class LoadingScreen : MonoBehaviour
             float progress = fillImage.fillAmount * 100;
             loadingText.text = $"Loading... {progress:0}%";
         }).SetEase(Ease.OutCubic);
-        StartCoroutine(IEWait());
-        GadsmeSDK.Init();
+         if (ManagerAds.ins.isMaketing) return;
+            StartCoroutine(IEWait());
+
     }
     
 
@@ -40,8 +41,7 @@ public class LoadingScreen : MonoBehaviour
         if(ManagerAds.ins != null)
         {
             ManagerAds.ins.HideMRecAds();
-            if (ManagerAds.ins.isMaketing)
-                ManagerAds.ins.ShowAppOpenAd();
+            ManagerAds.ins.ShowAppOpenAd("Loading");
         }
 
     }

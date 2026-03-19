@@ -1,3 +1,4 @@
+using Firebase.Analytics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -53,9 +54,11 @@ public class ItemSkin : MonoBehaviour
 
     private void OnUnlockClick()
     {
-        CustomManagerAds.Ins.OpenReward(() =>
+        FirebaseAnalytics.LogEvent("BTN_REWARD_SKIN_SHOP");
+        
+        ManagerAds.ins.ShowRewarded((x) =>
         {
             shopUI.OnSkinUnlocked(skinData);
-        });
+        }, "ShopSkin");
     }
 }

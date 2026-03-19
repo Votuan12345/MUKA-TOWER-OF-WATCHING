@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using Firebase.Analytics;
 using MoreMountains.NiceVibrations;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -12,6 +13,7 @@ using UnityProgressBar;
 public class UIGamePlay : UICanvas
 {
     [SerializeField] private ButtonHandler jumpBtn;
+    [SerializeField] private ButtonHandler attackBtn;
     [SerializeField] private LookPad lookPad;
     [SerializeField] private FloatingOnScreenStick joyStick;
     [SerializeField] private TapOnlyActivator activeBtn;
@@ -21,7 +23,9 @@ public class UIGamePlay : UICanvas
     [SerializeField] private Button shopBtn;
     [SerializeField] private Button rebirthBtn;
     [SerializeField] private ButtonHandler jetpackBtn;
-
+    [SerializeField] private GameObject handAnim;
+    [SerializeField] private GameObject handAnimRandom;
+    
     [Header("Item Random Serialize")] [SerializeField]
     private Transform itemRandom;
 
@@ -44,22 +48,26 @@ public class UIGamePlay : UICanvas
 
     [Header("Cooldown Process Bar")] [SerializeField]
     private GameObject cooldownBar;
-
+    
     [SerializeField] private ProgressBar progressBar;
     [SerializeField] private TMP_Text cooldownText;
     [Header("RedLight")] [SerializeField] private GameObject redLight;
     [SerializeField] private Image redLightFill;
     [SerializeField] private GameObject greenLight;
     [SerializeField] private Image greenLightFill;
+    
     public TextMeshProUGUI timeText;
     private Action skipTimeItem;
     public ButtonHandler JumpBtn => jumpBtn;
+    public ButtonHandler AttackBtn => attackBtn;
     public LookPad LookPad => lookPad;
     public FloatingOnScreenStick JoyStick => joyStick;
     public UIHoldingInteract UIInteract => uiInteract;
     public TapOnlyActivator ActiveBtn => activeBtn;
     public ButtonHandler JetPackButton => jetpackBtn;
-
+    public GameObject HandAnimUI => handAnim;
+    public GameObject HandAnimRandom => handAnimRandom;
+    
     private void Awake()
     {
         dailyGiftsBtn.onClick.AddListener(() => { UIManager.Ins.OpenUI<UIDailyGift>(); });
@@ -187,7 +195,8 @@ public class UIGamePlay : UICanvas
 
     private void SkipWaitingTime()
     {
-        CustomManagerAds.Ins.OpenReward(() => { skipTimeItem?.Invoke(); });
+        FirebaseAnalytics.LogEvent("BTN_REWARD_SKIP_TIME");
+        ManagerAds.ins.ShowRewarded((x) => { skipTimeItem?.Invoke(); }, "SkipTime");
     }
 
     public void SetRedGreenLight(bool isRed)
@@ -211,6 +220,7 @@ public class UIGamePlay : UICanvas
         redLight.SetActive(false);
         greenLight.SetActive(false);
     }
+
     public void UpdateFillRedLight(float timeLeft, float totalTime)
     {
         if (totalTime <= 0f)

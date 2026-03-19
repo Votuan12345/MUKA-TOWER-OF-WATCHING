@@ -62,7 +62,7 @@ public class UICheckPoint : UICanvas
 
     private void ShowAdsAndClose()
     {
-        CustomManagerAds.Ins.OpenInter();
+        CustomManagerAds.Ins.OpenInter("Checkpoint");
         CloseDirectly();
     }
 

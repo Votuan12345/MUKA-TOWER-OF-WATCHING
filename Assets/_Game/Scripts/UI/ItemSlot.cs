@@ -79,6 +79,19 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
             
             // Feedback
             transform.DOPunchScale(Vector3.one * 0.1f, 0.2f);
+
+            if (currentItem.type == ItemType.LuckyBlock)
+            {
+                if (UIManager.Ins.GetUI<UIGamePlay>().HandAnimRandom.activeSelf)
+                {
+                    UIManager.Ins.GetUI<UIGamePlay>().HandAnimRandom.SetActive(false);
+                }
+
+                if (!DataManager.Ins.GetTutLuckyBox())
+                {
+                    DataManager.Ins.SetTutLuckyBox();
+                }
+            }
         }
     }
     

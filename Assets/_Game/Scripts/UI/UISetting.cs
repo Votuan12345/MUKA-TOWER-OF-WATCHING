@@ -20,6 +20,8 @@ public class UISetting : UICanvas
     // [SerializeField] private TextMeshProUGUI titleText;
     // [SerializeField] private Button homeButton;
     // [SerializeField] private Button restartButton;
+    public GameObject maketingObj;
+
     private void Awake()
     {
         soundToggle.onClick.AddListener(OnSoundToggleChanged);
@@ -46,6 +48,7 @@ public class UISetting : UICanvas
         // nameText.text = DataManager.GetNamePlayer();
         // holderNameText.text = DataManager.GetNamePlayer();
         transform.SetAsLastSibling();
+        maketingObj.SetActive(ManagerAds.ins.isMaketing);
     }
     // private void OnDisable()
     // {

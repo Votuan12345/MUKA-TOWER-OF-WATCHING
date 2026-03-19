@@ -11,7 +11,10 @@ public class ItemSwitchManager : MonoBehaviour
 {
     [SerializeField] private SerializedDictionary<ItemData, ItemController> itemControllers = new SerializedDictionary<ItemData, ItemController>();
     [SerializeField] private NHTCharacterAnimationManager animationManager;
+    [SerializeField] private CheckPointManager checkPointManager;
+    
     private ItemData currentItem;
+    
     private void Awake()
     {
         ItemManager.Ins.OnItemActivated += SwitchItem;
@@ -25,7 +28,9 @@ public class ItemSwitchManager : MonoBehaviour
 
     private void Start()
     {
-        UIManager.Ins.GetUI<UIGamePlay>().ActiveBtn.OnTap+=ActiveItem;
+        //UIManager.Ins.GetUI<UIGamePlay>().ActiveBtn.OnTap+=ActiveItem;
+        UIManager.Ins.GetUI<UIGamePlay>().AttackBtn.AddPointerDownAction(ActiveItem);
+        
         foreach (var itemController in itemControllers)
         {
             if(itemController.Key.type == ItemType.LuckyBlock)
@@ -37,11 +42,25 @@ public class ItemSwitchManager : MonoBehaviour
     {
         if(currentItem == null) return;
         itemControllers[currentItem].Use();
-        
+
+        if (currentItem.type == ItemType.Weapon)
+        {
+            if (UIManager.Ins.GetUI<UIGamePlay>().HandAnimUI.activeSelf)
+            {
+                UIManager.Ins.GetUI<UIGamePlay>().HandAnimUI.SetActive(false);
+            }
+            
+            if (!DataManager.Ins.GetTutAttack())
+            {
+                DataManager.Ins.SetTutAttack();
+            }
+        }
     }
 
     void DeactivateItem()
     {
+        UIManager.Ins.GetUI<UIGamePlay>().AttackBtn.gameObject.SetActive(false);
+        
         if(currentItem == null) return;
         itemControllers[currentItem].Deactivate();
         currentItem = null;
@@ -57,6 +76,19 @@ public class ItemSwitchManager : MonoBehaviour
         OnDisableItem();
         OnEnableItem(item);
         currentItem = item;
+
+        if (item.type == ItemType.Weapon)
+        {
+            if (!UIManager.Ins.GetUI<UIGamePlay>().AttackBtn.gameObject.activeSelf)
+            {
+                UIManager.Ins.GetUI<UIGamePlay>().AttackBtn.gameObject.SetActive(true);
+            }
+
+            if (!DataManager.Ins.GetTutAttack() && checkPointManager.CurrentIndex == 1)
+            {
+                UIManager.Ins.GetUI<UIGamePlay>().HandAnimUI.SetActive(true);
+            }
+        }
     }
 
     private void OnEnableItem(ItemData item)

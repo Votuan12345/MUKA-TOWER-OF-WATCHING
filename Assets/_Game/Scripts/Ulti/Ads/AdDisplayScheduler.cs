@@ -39,7 +39,6 @@ public class AdDisplayScheduler : MonoBehaviour
         }
 
         // adShowTimerText = UIManager.Ins.GetUI<UIGamePlay>().AdShowTime;
-        InAppPurchaseManager.Ins.onPurchased += OnRemoveAds;
     }
     void OnRemoveAds(InAppPurchaseData.PurchaseItem purchaseItem)
     {

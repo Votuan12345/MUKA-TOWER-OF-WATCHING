@@ -28,12 +28,12 @@ public class ConfigFireBaseRemote : MonoBehaviour
         }
         return value;
     }
-    private bool GetIsShowAds()
+
+    private bool ShowAds()
     {
-        bool value = (bool)Firebase.RemoteConfig.FirebaseRemoteConfig.DefaultInstance.GetValue("isShowBanner").BooleanValue;
-      
-        return value;
+        return Firebase.RemoteConfig.FirebaseRemoteConfig.DefaultInstance.GetValue("showAds").BooleanValue;
     }
+
     public Task FetchDataAsync()
     {
         Debug.Log("Fetching data...");
@@ -53,7 +53,7 @@ public class ConfigFireBaseRemote : MonoBehaviour
                 .ContinueWithOnMainThread(task =>
                 {
                     ManagerAds.ins.timeShowAds = GetTimeShowAds();
-                    ManagerAds.ins.isMaketing = GetIsShowAds();
+                    ManagerAds.ins.showAds = ShowAds();
                     Debug.Log(String.Format("Remote data loaded and ready (last fetch time {0}).",
                                    info.FetchTime));
                 });

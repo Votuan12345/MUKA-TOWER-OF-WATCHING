@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Firebase.Analytics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +18,7 @@ public class UIRevive : UICanvas
             DataManager.Ins.DecreasePlayerHealth(1);
             CloseDirectly();
             GameManager.Ins.SetCharacterRevive(true);
-            CustomManagerAds.Ins?.OpenInter();
+            CustomManagerAds.Ins?.OpenInter("ReviveSpecial");
             
         });
         noThanksButton.onClick.AddListener(() =>
@@ -26,15 +27,17 @@ public class UIRevive : UICanvas
             CloseDirectly();
             GameManager.Ins.SetCharacterRevive(false);
             CharacterDeathCamera.Ins.OnCharacterDeath();
-            CustomManagerAds.Ins?.OpenInter();
+            CustomManagerAds.Ins?.OpenInter("NoThanks");
         });
         rewardButton.onClick.AddListener(() =>
         {
-            CustomManagerAds.Ins?.OpenReward(() =>
+            FirebaseAnalytics.LogEvent("BTN_REWARD_REVIVE");
+            
+           ManagerAds.ins.ShowRewarded((x) =>
             {
                 GameManager.Ins.SetCharacterRevive(true);
                 CloseDirectly();
-            });
+            }, "Revive");
         });
 
     }

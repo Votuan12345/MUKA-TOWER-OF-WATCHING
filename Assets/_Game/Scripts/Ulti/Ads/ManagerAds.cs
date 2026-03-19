@@ -1,12 +1,13 @@
-using System;
-using com.adjust.sdk;
+using AppsFlyerSDK;
 using Firebase.Analytics;
+using Gadsme;
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Common;
-using UnityEngine;
 using GoogleMobileAds.Ump.Api;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.Events;
-using Facebook.Unity;
 using UnityEngine.SceneManagement;
 
 public class ManagerAds : MonoBehaviour
@@ -36,6 +37,8 @@ public class ManagerAds : MonoBehaviour
     public int timeShowAds = 30;
     public bool isCollapsible = false;
     public bool isMaketing;
+    public bool showAds = true;
+
     private void Awake()
     {
         ins = this;
@@ -45,33 +48,28 @@ public class ManagerAds : MonoBehaviour
     private void OnEnable()
     {
         InitAds();
-                InitFbase();
+        InitFbase();
+        GadsmeSDK.Init();
 
     }
 
     public void Start()
     {
         StarCMP_Admob();
-        InitFaceBook();
     }
 
     void InitAds()
     {
         MobileAds.SetiOSAppPauseOnBackground(true);
         MobileAds.RaiseAdEventsOnUnityMainThread = true;
-#if UNITY_IOS
-        AudienceNetwork.IOSAdSettings.SetAdvertiserTrackingEnabled(true);
-#endif
     }
 
     public void InitLoadAds()
     {
         MobileAds.Initialize((initStatus) =>
         {
-            AppStateEventNotifier.AppStateChanged += OnAppStateChanged;
-            LoadAppOpenAd();
-            LoadBannerAd();
-            HideBannerAd();
+            //LoadBannerAd();
+            //HideBannerAd();
         });
         Debug.Log("ManagerAds MAX Start");
         InitializeMAX();
@@ -96,6 +94,7 @@ public class ManagerAds : MonoBehaviour
         HideBanner();
         LoadInterstitial();
         LoadRewardedAd();
+        MaxSdk.LoadAppOpenAd(AppOpenAdUnitId);
     }
     private void OnBannerAdLoadedEvent(string adUnitId, MaxSdkBase.AdInfo adInfo) { }
 
@@ -157,7 +156,7 @@ public class ManagerAds : MonoBehaviour
         ShowBannerGame();
         if (isShowingOpenAds)
         {
-            ShowAppOpenAd();
+            ShowAppOpenAd("OnAppStateChange");
         }
         isAdsShowing = false;
     }
@@ -210,7 +209,7 @@ public class ManagerAds : MonoBehaviour
         ShowBannerGame();
         if (isShowingOpenAds)
         {
-            ShowAppOpenAd();
+            ShowAppOpenAd("OnAppStateChange");
         }
         isAdsShowing = false;
         LoadRewardedAd();
@@ -264,6 +263,11 @@ public class ManagerAds : MonoBehaviour
         MaxSdkCallbacks.Banner.OnAdRevenuePaidEvent += OnRevenueMAXPaidEvent;
         MaxSdkCallbacks.Banner.OnAdExpandedEvent += OnBannerAdExpandedEvent;
         MaxSdkCallbacks.Banner.OnAdCollapsedEvent += OnBannerAdCollapsedEvent;
+
+        // Callback appOpen
+        MaxSdk.LoadAppOpenAd(AppOpenAdUnitId);
+        MaxSdkCallbacks.AppOpen.OnAdHiddenEvent += OnAppOpenDismissedEvent;
+        MaxSdkCallbacks.AppOpen.OnAdRevenuePaidEvent += OnRevenueMAXPaidEvent;
     }
 
     public void LoadBanner()
@@ -274,6 +278,7 @@ public class ManagerAds : MonoBehaviour
     public void ShowBanner()
     {
         if (isMaketing) return;
+        if(!showAds) return;
         MaxSdk.ShowBanner(bannerAdUnitId);
     }
 
@@ -291,26 +296,15 @@ public class ManagerAds : MonoBehaviour
         MaxSdk.LoadInterstitial(interstitialAdUnitId);
     }
 
-    public void ShowInterstitial(UnityAction callback = null)
+    public void ShowInterstitial(string placement)
     {
-
-        //if (!GameManager.Ins.interAdsAvailable)
-        //{
-        //    return;
-        //}
-        //else
-        //{
-        //    GameManager.Ins.interAdsAvailable = false;
-        //}
-
         if (isMaketing) return;
+        if (!showAds) return;
 
         if (MaxSdk.IsInterstitialReady(interstitialAdUnitId))
         {
-            MaxSdk.ShowInterstitial(interstitialAdUnitId);
-            //HideBannerAd();
+            MaxSdk.ShowInterstitial(interstitialAdUnitId, placement);
             isAdsShowing = true;
-            OnInterstitialClosed = callback;
             FirebaseAnalytics.LogEvent("SHOW_INTER");
         }
         else
@@ -333,7 +327,7 @@ public class ManagerAds : MonoBehaviour
         MaxSdk.LoadRewardedAd(rewardedAdsAdUnitId);
     }
 
-    public void ShowRewarded(UnityAction<bool> callback = null)
+    public void ShowRewarded(UnityAction<bool> callback = null, string placeId = "")
     {
         if (isMaketing)
         {
@@ -348,7 +342,7 @@ public class ManagerAds : MonoBehaviour
         {
             receivedRewardComplete = false;
             OnCompleteRewardMethod = callback;
-            MaxSdk.ShowRewardedAd(rewardedAdsAdUnitId);
+            MaxSdk.ShowRewardedAd(rewardedAdsAdUnitId, placeId);
             isAdsShowing = true;
             FirebaseAnalytics.LogEvent("SHOW_REWARDED");
         }
@@ -367,29 +361,20 @@ public class ManagerAds : MonoBehaviour
         }
     }
 
-    #region Rev MAX to Firebase && Adjust
+    #region Rev MAX to Firebase && AFF
 
     private void OnRevenueMAXPaidEvent(string adUnitId, MaxSdkBase.AdInfo adInfo)
     {
         // Ad revenue paid. Use this callback to track user revenue.
-        SendRevenueMAXToAdjust(adInfo);
         SendRevenueMAXToFirebase(adInfo);
-    }
-
-    void SendRevenueMAXToAdjust(MaxSdkBase.AdInfo adInfo)
-    {
-        var adRevenue = new AdjustAdRevenue(AdjustConfig.AdjustAdRevenueSourceAppLovinMAX);
-        adRevenue.setRevenue(adInfo.Revenue, "USD");
-        adRevenue.setAdRevenueNetwork(adInfo.NetworkName);
-        adRevenue.setAdRevenueUnit(adInfo.AdUnitIdentifier);
-        adRevenue.setAdRevenuePlacement(adInfo.Placement);
-        Adjust.trackAdRevenue(adRevenue);
     }
 
     private void SendRevenueMAXToFirebase(MaxSdkBase.AdInfo adInfo)
     {
         if (adInfo == null) return;
         if (adInfo.Revenue < 0) return;
+        if (adInfo.Revenue > 1) return;
+
 
         Firebase.Analytics.Parameter[] adParameters = {
         new Firebase.Analytics.Parameter("ad_platform", "Applovin"),
@@ -400,6 +385,17 @@ public class ManagerAds : MonoBehaviour
         new Firebase.Analytics.Parameter("value", adInfo.Revenue)
         };
         FirebaseAnalytics.LogEvent("ad_impression", adParameters);
+        //If using AppsFlyer
+        var dic = new Dictionary<string, string>
+{
+    { "ad_unit_name", adInfo.AdUnitIdentifier },
+    { "ad_format", adInfo.AdFormat }
+};
+
+        //For SDK 6.15.0 and above. Uses the ad revenue SDK API.
+        var logRevenue = new AFAdRevenueData(
+            adInfo.NetworkName, MediationNetwork.ApplovinMax, "USD", adInfo.Revenue);
+        AppsFlyer.logAdRevenue(logRevenue, dic);
     }
     #endregion
 
@@ -407,17 +403,7 @@ public class ManagerAds : MonoBehaviour
 
     public void SendRevenueAdmob(AdValue args)
     {
-        SendRevenueAdmodToAdjust(args);
         SendRevenueAdmodToFirebase(args);
-    }
-
-    public void SendRevenueAdmodToAdjust(AdValue args)
-    {
-        if (args == null) return;
-        double value = args.Value * 0.000001f;
-        AdjustAdRevenue adRevenue = new AdjustAdRevenue(AdjustConfig.AdjustAdRevenueSourceAdMob);
-        adRevenue.setRevenue(value, "USD");
-        Adjust.trackAdRevenue(adRevenue);
     }
 
     public void SendRevenueAdmodToFirebase(AdValue args)
@@ -436,155 +422,53 @@ public class ManagerAds : MonoBehaviour
 
     #endregion
 
+
     #region OPEN ADS
-
     //-------------------------------OPEN ADS----------------------------------------
-
-    [Header("App Open Ads")]
-    // These ad units are configured to always serve test ads.
-    public string _adUnitId = "ca-app-pub-3940256099942544/9257395921";
-    public UnityAction closeOpenAds; // Callback Close Open Ads
-    private AppOpenAd appOpenAd;
-
-    private void OnDestroy()
-    {
-        // Always unlisten to events when complete.
-        AppStateEventNotifier.AppStateChanged -= OnAppStateChanged;
-    }
-    public bool IsAdAvailable()
-    {
-        if (appOpenAd != null && appOpenAd.CanShowAd())
-        {
-            return true;
-        }
-        return false;
-    }
-
-    /// <summary>
-    /// Loads the app open ad.
-    /// </summary>
-    public void LoadAppOpenAd()
-    {
-        // Clean up the old ad before loading a new one.
-        if (appOpenAd != null)
-        {
-            appOpenAd.Destroy();
-            appOpenAd = null;
-        }
-
-        Debug.Log("Loading the app open ad.");
-
-        // Create our request used to load the ad.
-        var adRequest = new AdRequest();
-
-        // send the request to load the ad.
-        AppOpenAd.Load(_adUnitId, adRequest,
-            (AppOpenAd ad, LoadAdError error) =>
-            {
-                // if error is not null, the load request failed.
-                if (error != null || ad == null)
-                {
-                    Debug.LogError("app open ad failed to load an ad " +
-                                   "with error : " + error);
-                    return;
-                }
-
-                Debug.Log("App open ad loaded with response : "
-                          + ad.GetResponseInfo());
-
-                appOpenAd = ad;
-                RegisterEventHandlers(ad);
-            });
-    }
-    private int countLoadOpenAds = 0;
-    private void ReLoadOpenAds()
-    {
-        if (countLoadOpenAds < 11)
-        {
-            countLoadOpenAds++;
-            LoadAppOpenAd();
-        }
-    }
-    private void RegisterEventHandlers(AppOpenAd ad)
-    {
-        // Raised when the ad is estimated to have earned money.
-        ad.OnAdPaid += (AdValue adValue) =>
-        {
-            SendRevenueAdmob(adValue);
-        };
-        // Raised when an impression is recorded for an ad.
-        ad.OnAdImpressionRecorded += () =>
-        {
-            Debug.Log("App open ad recorded an impression.");
-        };
-        // Raised when a click is recorded for an ad.
-        ad.OnAdClicked += () =>
-        {
-            Debug.Log("App open ad was clicked.");
-        };
-        // Raised when an ad opened full screen content.
-        ad.OnAdFullScreenContentOpened += () =>
-        {
-            Debug.Log("App open ad full screen content opened.");
-        };
-
-        // Raised when the ad closed full screen content.
-        ad.OnAdFullScreenContentClosed += () =>
-        {
-            Debug.Log("App open ad full screen content closed.");
-            isShowingOpenAds = false;
-            if (SceneManager.GetActiveScene().name != "LoadingScene")
-            {
-                ShowBannerGame();
-            }
-            LoadAppOpenAd();
-        };
-        // Raised when the ad failed to open full screen content.
-        ad.OnAdFullScreenContentFailed += (AdError error) =>
-        {
-            Debug.LogError("App open ad failed to open full screen content " +
-                           "with error : " + error);
-            ReLoadOpenAds();
-            isShowingOpenAds = false;
-        };
-    }
     private bool isShowingOpenAds = false;
-
-    private void OnAppStateChanged(AppState state)
+    public string AppOpenAdUnitId = "«Android-ad-unit-ID»";
+    public void OnAppOpenDismissedEvent(string adUnitId, MaxSdk.AdInfo adInfo)
     {
-        Debug.Log("App State changed to : " + state);
+        MaxSdk.LoadAppOpenAd(AppOpenAdUnitId);
+        isShowingOpenAds = false;
+        if (SceneManager.GetActiveScene().name != "LoadingScene")
+        {
+            ShowBannerGame();
+        }
+    }
 
-        // if the app is Foregrounded and the ad is available, show it.
-        if (state == AppState.Foreground)
+    private void OnApplicationPause(bool pauseStatus)
+    {
+        if (!pauseStatus && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "LoadingScene")
         {
             isShowingOpenAds = true;
             if (!isAdsShowing)
             {
-                ShowAppOpenAd();
+                ShowAppOpenAd("OnAppStateChange");
             }
         }
     }
-    public void ShowAppOpenAd()
+
+
+    public void ShowAppOpenAd(string placement)
     {
         if (isMaketing) return;
+        if (!showAds) return;
 
         var isRemove = PlayerPrefs.GetInt("isRemoveAds", 0);
-        if(isRemove == 1) return;
-        if (IsAdAvailable())
+        if (isRemove == 1) return;
+        if (MaxSdk.IsAppOpenAdReady(AppOpenAdUnitId))
         {
-            Debug.Log("Showing app open ad.");
-            appOpenAd.Show();
+            MaxSdk.ShowAppOpenAd(AppOpenAdUnitId);
             HideBannerGame();
         }
         else
         {
-            Debug.LogError("App open ad is not ready yet.");
-            LoadAppOpenAd();
-
+            MaxSdk.LoadAppOpenAd(AppOpenAdUnitId);
         }
     }
 
-    #endregion
+#endregion
 
     #region Init Firebase
     private void InitFbase()
@@ -611,48 +495,7 @@ public class ManagerAds : MonoBehaviour
     }
     #endregion
 
-    #region Init Facebook SDK
-    private void InitFaceBook()
-    {
-        if (!FB.IsInitialized)
-        {
-            // Initialize the Facebook SDK
-            FB.Init(InitCallback, OnHideUnity);
-        }
-        else
-        {
-            // Already initialized, signal an app activation App Event
-            FB.ActivateApp();
-        }
-    }
-    private void InitCallback()
-    {
-        if (FB.IsInitialized)
-        {
-            // Signal an app activation App Event
-            FB.ActivateApp();
-            // Continue with Facebook SDK
-            // ...
-        }
-        else
-        {
-            Debug.Log("Failed to Initialize the Facebook SDK");
-        }
-    }
-    private void OnHideUnity(bool isGameShown)
-    {
-        if (!isGameShown)
-        {
-            // Pause the game - we will need to hide
-            Time.timeScale = 0;
-        }
-        else
-        {
-            // Resume the game - we're getting focus again
-            Time.timeScale = 1;
-        }
-    }
-    #endregion
+   
     #region Collapsible Banner
 
     public string _bannerAdUnitId = "ca-app-pub-3940256099942544/9257395921";
@@ -850,6 +693,7 @@ public class ManagerAds : MonoBehaviour
     public void ShowMRecAds()
     {
         if (isMaketing) return;
+        if (!showAds) return;
 
         MaxSdk.ShowMRec(mrecAdUnitId);
         Debug.LogError("SHOW MREC ADS");

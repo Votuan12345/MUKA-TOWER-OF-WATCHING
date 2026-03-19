@@ -1,6 +1,7 @@
 using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Firebase.Analytics;
 
 public class CheckPoint : MonoBehaviour
 {
@@ -16,20 +17,34 @@ public class CheckPoint : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if (_isReached || !other.CompareTag("Player")) return;
-
-        _isReached = true;
-        if (checkPointManager != null)
+        if (!other.CompareTag("Player")) return;
+        
+        FirebaseAnalytics.LogEvent("START_CHECKPOINT_" + checkPointManager.CurrentIndex);
+        Debug.LogError("START_CHECKPOINT_" + checkPointManager.CurrentIndex);
+        
+        if (!_isReached)
         {
-            // fix bug: check point
-            if (checkPointManager.CurrentIndex < checkPointManager.CheckPoints.IndexOf(this))
+            _isReached = true;
+            if (checkPointManager != null)
             {
-                checkPointManager.PlayVFXCheckPoint(this);
-                checkPointManager.SetCurrentCheckPoint(this);
-            }
+                // fix bug: check point
+                if (checkPointManager.CurrentIndex < checkPointManager.CheckPoints.IndexOf(this))
+                {
+                    checkPointManager.PlayVFXCheckPoint(this);
+                    checkPointManager.SetCurrentCheckPoint(this);
+                }
 
+                if (checkPointManager.CurrentIndex == 1)
+                {
+                    Debug.Log("Show HandAnim");
+                    if (!DataManager.Ins.GetTutLuckyBox())
+                    {
+                        UIManager.Ins.GetUI<UIGamePlay>().HandAnimRandom.SetActive(true);
+                    }
+                }
+            }
+            SetVFXCheckPoint();
         }
-        SetVFXCheckPoint();
     }
 
     private void SetVFXCheckPoint()

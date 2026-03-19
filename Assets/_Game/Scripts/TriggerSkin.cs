@@ -1,4 +1,5 @@
 using System;
+using Firebase.Analytics;
 using NHT;
 using TMPro;
 using UnityEngine;
@@ -21,7 +22,8 @@ public class TriggerSkin : MonoBehaviour
     {
         if (other.TryGetComponent(out NHTCharacterController characterController))
         {
-            CustomManagerAds.Ins.OpenReward(() =>
+            FirebaseAnalytics.LogEvent("BTN_REWARD_SKIN_MAP");
+            ManagerAds.ins.ShowRewarded((x) =>
             {
                 
                 currentCount += 1;
@@ -35,7 +37,7 @@ public class TriggerSkin : MonoBehaviour
                 }
                 text.text = $"{currentCount} / {count}";
                 ES3.Save<int>("AD_"+ soCharacterSkin.skinType, 0);
-            });
+            }, "MapSkin");
         }
     }
 }

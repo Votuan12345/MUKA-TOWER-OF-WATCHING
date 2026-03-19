@@ -28,11 +28,10 @@ public class CustomManagerAds : Singleton<CustomManagerAds>
     {
         if (!ManagerAds.ins) return;
         
-        if (CanShowAds() && ManagerAds.ins.isMaketing)
+        if (CanShowAds())
         {
             if(!ManagerAds.ins) return;
             ManagerAds.ins.ShowBannerGame();
-            // ManagerAds.ins.;
             Debug.Log("OpenBanner");
         }
         else
@@ -43,11 +42,7 @@ public class CustomManagerAds : Singleton<CustomManagerAds>
 
     public void HideBanner()
     {
-        ManagerAds.ins.HideBannerAd(); 
-    }
-    public void DestroyBanner()
-    {
-        // ManagerAds.ins.DestroyBanner();
+        ManagerAds.ins.HideBannerGame(); 
     }
 
     public void UpdateMRecPosition()
@@ -61,19 +56,16 @@ public class CustomManagerAds : Singleton<CustomManagerAds>
     {
         if(!CanShowAds()) return;
         if (!ManagerAds.ins) return;
-        if( !ManagerAds.ins.isMaketing) return;
         ManagerAds.ins.ShowMRecAds();
-        // HideBanner();
     }
 
     public void CloseMRec()
     {
         if (!ManagerAds.ins) return;
         ManagerAds.ins.HideMRecAds();
-        // OpenBanner();
     }
 
-    public void OpenInter()
+    public void OpenInter(string placeId)
     {
         if(!ManagerAds.ins) return;
         if (CanShowAds() && Time.time - lastTimeShowInter < ManagerAds.ins.timeShowAds)
@@ -84,8 +76,7 @@ public class CustomManagerAds : Singleton<CustomManagerAds>
         Debug.Log("CanShowInter");
         if (CanShowAds())
         {
-            if( !ManagerAds.ins.isMaketing) return;
-            ManagerAds.ins.ShowInterstitial();
+            ManagerAds.ins.ShowInterstitial(placeId);
             Debug.Log("Open Inter");
             lastTimeShowInter = Time.time;
         }
@@ -95,21 +86,14 @@ public class CustomManagerAds : Singleton<CustomManagerAds>
         }
     }
     
-    public void OpenReward(Action callback)
-    {
-        if (CanShowReward())
-        {
-            callback.Invoke();
-            return;
-        }
-
-        // if (!IronSource.Agent.isRewardedVideoAvailable())
-        // {
-        //     UIManager.Ins.OpenUI<UINoAdsPopup>();
-        //     return;
-        // }
-        //
-        ManagerAds.ins?.ShowRewarded((x) => { callback.Invoke(); });
-        Debug.Log("Open Rewarded Ad");
-    }
+    //public void OpenReward(Action callback)
+    //{
+    //    if (CanShowReward())
+    //    {
+    //        callback.Invoke();
+    //        return;
+    //    }
+    //    ManagerAds.ins?.ShowRewarded((x) => { callback.Invoke(); });
+    //    Debug.Log("Open Rewarded Ad");
+    //}
 }

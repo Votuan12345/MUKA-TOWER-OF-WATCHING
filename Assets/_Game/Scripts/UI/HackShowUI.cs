@@ -7,27 +7,22 @@ using UnityEngine.UI;
 public class HackShowUI : MonoBehaviour
 {
     private bool isShow;
-    private Button button;
+    public List<GameObject> list = new List<GameObject>();
 
-    private void Awake()
+    public GameObject button;
+
+    private void OnEnable()
     {
-        button = GetComponent<Button>();
+        button.SetActive(ManagerAds.ins.isMaketing);
     }
-
-    private void Start()
+    public void OnClick()
     {
-        button.onClick.AddListener(OnClick);
-    }
-
-    private void OnClick()
-    {
-        if (isShow)
+        for (int i = 0; i < list.Count; i++)
         {
-            UIManager.Ins.OpenUI<UIGamePlay>();
-        }
-        else
-        {
-            UIManager.Ins.CloseUI<UIGamePlay>();
+            if (list[i] != null)
+            {
+                list[i].SetActive(isShow);
+            }
         }
 
         isShow = !isShow;

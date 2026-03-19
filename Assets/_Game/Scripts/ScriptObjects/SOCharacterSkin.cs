@@ -22,5 +22,6 @@ public enum CharacterSkinType
     TungTungTungSahur,
     DinDun,
     BalerinaCapuchina,
-    Worm
+    Worm,
+    FemalePlayer03
 }

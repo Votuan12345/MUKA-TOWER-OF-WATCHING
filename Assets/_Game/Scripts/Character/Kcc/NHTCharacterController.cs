@@ -96,12 +96,12 @@ namespace NHT
         public float JetpackMaxVerticalSpeed = 3f;  // tốc độ bay lên tối đa
         public float JetpackAcceleration = 3f;       // tăng tốc lên khi giữ nút
         public float JetpackDeceleration = 5f;      // giảm tốc khi thả nút
+        public float _jetHorizontalAcceleration = 1.3f;
 
         private float _currentJetpackFuel = 0f;      // bắt đầu = 0, chỉ có khi xem ads
         private bool _jetpackHeld = false;
         private bool _jetpackAvailable = false;      // chỉ true sau khi xem ads
         private float _jetpackVerticalVelocity = 0f; // tốc độ bay lên hiện tại (riêng trục Y)
-
 
         public event Action OnJetpackExpired;
 
@@ -132,7 +132,7 @@ namespace NHT
 
         //Field Cached Highest Position
         private Vector3 _lastStableHighestPosition;
-        private float _maxFallDistance = 15f;
+        private float _maxFallDistance = 18f;
 
         private ClimbingState _climbingState
         {
@@ -616,7 +616,8 @@ namespace NHT
 
                             // Jetpack override phần vertical nếu jetpackVel lớn hơn
                             float finalVertical = Mathf.Max(currentVertical, _jetpackVerticalVelocity);
-                            currentVelocity = horizontalVel + Motor.CharacterUp * finalVertical;
+                            horizontalVel = new Vector3( horizontalVel.x * _jetHorizontalAcceleration, horizontalVel.y, horizontalVel.z * _jetHorizontalAcceleration);
+                            currentVelocity = horizontalVel + Motor.CharacterUp * finalVertical ;
                         }
 
                         // Handle jumping
@@ -1019,7 +1020,7 @@ namespace NHT
 
         public bool IsOnLadder(NHTLadder ladder) => _activeLadder == ladder;
 
-        private const float fallingDelay = 1.8f;
+        private const float fallingDelay = 1.5f;
         private float fallingTimer = 0f;
 
         private const float checkGroundDelay = 0.2f;
@@ -1146,7 +1147,10 @@ namespace NHT
         {
             Debug.Log("ReviveAtHighestPosition" + isReset);
             if (isReset)
+            {
+                BuffInvincible();
                 SetCharacterPosition(_lastStableHighestPosition, true);
+            }
             else
             {
                 _lastStableHighestPosition = Motor.TransientPosition;

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using Firebase.Analytics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,14 +28,18 @@ public class RewardButton : MonoBehaviour
     private void OnClick()
     {
         if (isRewarded) return;
-
+        
         if (ManagerAds.ins == null)
         {
             CountDown();
         }
         else
         {
-            ManagerAds.ins.ShowRewarded((x) => { CountDown(); });
+            FirebaseAnalytics.LogEvent("BTN_REWARD_" + rewardType.ToString());
+            
+            ManagerAds.ins.ShowRewarded((x) => { 
+                CountDown(); 
+            }, rewardType.ToString());
         }
     }
 

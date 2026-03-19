@@ -24,7 +24,6 @@ public class UIShowAds : UICanvas
 
         purchaseButton.onClick.AddListener(OnBuyPack);
         noButton.onClick.AddListener(ClosePopup);
-        InAppPurchaseManager.Ins.CachePrices();
         CustomManagerAds.Ins.UpdateMRecPosition();
     }
     
@@ -32,10 +31,6 @@ public class UIShowAds : UICanvas
     {
         base.Open();
         content.DOKill();
-
-        var cachedPrice = InAppPurchaseManager.Ins.GetCachedPrice(removeAdsProductId);
-        if (!string.IsNullOrEmpty(cachedPrice))
-            price.text = cachedPrice;
 
         content.DOAnchorPosY(originalY, 0.5f)
             .From(new Vector2(originalX, Screen.height))
@@ -47,19 +42,17 @@ public class UIShowAds : UICanvas
             .OnComplete(() => Time.timeScale = 0);
 
         transform.SetAsLastSibling();
-        InAppPurchaseManager.Ins.onPurchased += HandlePurchase;
         CustomManagerAds.Ins.OpenMRec();
     }
 
     private void OnBuyPack()
     {
-        InAppPurchaseManager.Ins.BuyProduct(removeAdsProductId);
     }
 
     private void ClosePopup()
     {
         CloseDirectly();
-        CustomManagerAds.Ins.OpenInter();
+        CustomManagerAds.Ins.OpenInter("ClosePopup");
         Time.timeScale = 1;
         CustomManagerAds.Ins.CloseMRec();
 
@@ -69,7 +62,6 @@ public class UIShowAds : UICanvas
     {
         if (item.type == InAppPurchaseData.PurchaseType.RemoveAds)
         {
-            InAppPurchaseManager.Ins.onPurchased -= HandlePurchase;
             CloseDirectly();
             Time.timeScale = 1;
             CustomManagerAds.Ins.CloseMRec();

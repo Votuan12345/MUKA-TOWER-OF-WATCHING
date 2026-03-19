@@ -1,0 +1,13 @@
+
+hand.png
+size: 184,248
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+hand
+  rotate: false
+  xy: 2, 2
+  size: 180, 244
+  orig: 180, 244
+  offset: 0, 0
+  index: -1
