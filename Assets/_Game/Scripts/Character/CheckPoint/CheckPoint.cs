@@ -32,21 +32,20 @@ public class CheckPoint : MonoBehaviour
                 {
                     checkPointManager.PlayVFXCheckPoint(this);
                     checkPointManager.SetCurrentCheckPoint(this);
+                    
+                    GameManager.Ins.ResetDeadCountInCheckPoint();
                 }
 
+                // Show Tut
                 if (checkPointManager.CurrentIndex == 1)
                 {
-                    Debug.Log("Show HandAnim");
-                    if (!DataManager.Ins.GetTutLuckyBox())
-                    {
-                        UIManager.Ins.GetUI<UIGamePlay>().HandAnimRandom.SetActive(true);
-                    }
+                    GameManager.Ins.ShowTutLuckyBox();
                 }
             }
             SetVFXCheckPoint();
         }
     }
-
+    
     private void SetVFXCheckPoint()
     {
         if (currentVfx == null)

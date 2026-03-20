@@ -130,6 +130,8 @@ public class UIItemPanel : MonoBehaviour
     private void OnQuickSlotClicked(ItemSlot slot)
     {
         var item = slot.GetItem();
+        
+        Debug.Log("OnQuickSlotClicked");
         if (item != null)
         {
             if (ItemManager.Ins?.GetActiveItem() == item)
@@ -148,6 +150,7 @@ public class UIItemPanel : MonoBehaviour
     private void OnInventorySlotClicked(ItemSlot slot)
     {
         var item = slot.GetItem();
+        Debug.Log("OnInventorySlotClicked");
         if (item != null)
         {
             if (ItemManager.Ins?.GetActiveItem() == item)

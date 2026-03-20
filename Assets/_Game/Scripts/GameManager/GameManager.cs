@@ -17,9 +17,18 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private CheckPointManager checkPointManager;
     [SerializeField] private RedLightGameManager redLightGameManager;
     [SerializeField] private CinemachinePathController previewCamera;
+    [SerializeField] private ItemSwitchManager itemSwitchManager;
+    
     public NHTCharacterController CharacterController => characterController;
     public GameState GameState = GameState.SquidGame;
+    public CheckPointManager CheckPointManager => checkPointManager;
+    
     [SerializeField] private List<GameObject> botGameObjects = new List<GameObject>();
+    
+    private int currentDeadCountInCheckPoint = 0;
+    
+    public int CurrentDeadCountInCheckPoint => currentDeadCountInCheckPoint;
+    
     void Start()
     {
         Application.targetFrameRate = 60;
@@ -106,14 +115,49 @@ public class GameManager : Singleton<GameManager>
                 checkPointManager.SetCharacterCurrentCheckPoint();
             }
         }
-
-       
     }
+
+    public void SetCharacterNextCheckPoint()
+    {
+        if(characterController != null && checkPointManager != null)
+        {
+            checkPointManager.SetCharacterNextCheckPoint();
+        }
+    }
+    
     public void SetCharacterDefaultPosition()
     {
         if (characterController != null)
         {
             characterController.SetCharacterPosition(defaultPosition, true);
+        }
+    }
+
+    public void AddDeadCountInCheckPoint()
+    {
+        if (checkPointManager.CurrentIndex >= 0)
+        {
+            currentDeadCountInCheckPoint++;
+        }
+    }
+
+    public void ResetDeadCountInCheckPoint()
+    {
+        currentDeadCountInCheckPoint = 0;
+    }
+
+    public void ShowTutLuckyBox()
+    {
+        if (itemSwitchManager == null) return;
+
+        if (!DataManager.Ins.GetTutLuckyBox())
+        {
+            if (!ItemManager.Ins.IsOwnedItemWeapon() && (itemSwitchManager.CurrentItem == null ||
+                                                         itemSwitchManager.CurrentItem.type != ItemType.LuckyBlock))
+            {
+                UIManager.Ins.GetUI<UIGamePlay>().HandAnimRandom.SetActive(true);
+            }
+            else DataManager.Ins.SetTutLuckyBox();
         }
     }
 }

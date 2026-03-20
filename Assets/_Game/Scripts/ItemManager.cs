@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class ItemManager : Singleton<ItemManager>
@@ -11,7 +12,9 @@ public class ItemManager : Singleton<ItemManager>
     public event Action<List<ItemData>> OnItemsChanged;
     public event Action<ItemData> OnItemActivated;
     public event Action OnItemDeactivated;
-
+    
+    public event Action<ItemData> OnAddItem;
+    
     private void Awake()
     {
         LoadItems();
@@ -75,6 +78,9 @@ public class ItemManager : Singleton<ItemManager>
     public List<ItemData> GetOwnedItems() => new List<ItemData>(ownedItems);
     
     public bool IsItemActive(ItemData item) => activeItem == item;
+
+    public bool IsOwnedItemWeapon() => ownedItems.Any(x => x.type == ItemType.Weapon);
+    
     public void RemoveAllExceptFirst()
     {
         if (ownedItems.Count == 0)

@@ -77,9 +77,11 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         {
             onSlotClicked?.Invoke(this);
             
+            Debug.Log("OnClicked");
             // Feedback
             transform.DOPunchScale(Vector3.one * 0.1f, 0.2f);
 
+            // Hide Tut
             if (currentItem.type == ItemType.LuckyBlock)
             {
                 if (UIManager.Ins.GetUI<UIGamePlay>().HandAnimRandom.activeSelf)
@@ -87,7 +89,7 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
                     UIManager.Ins.GetUI<UIGamePlay>().HandAnimRandom.SetActive(false);
                 }
 
-                if (!DataManager.Ins.GetTutLuckyBox())
+                if (!DataManager.Ins.GetTutLuckyBox() && GameManager.Ins.CheckPointManager.CurrentIndex == 1)
                 {
                     DataManager.Ins.SetTutLuckyBox();
                 }

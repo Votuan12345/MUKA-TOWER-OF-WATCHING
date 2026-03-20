@@ -132,7 +132,7 @@ namespace NHT
 
         //Field Cached Highest Position
         private Vector3 _lastStableHighestPosition;
-        private float _maxFallDistance = 18f;
+        private float _maxFallDistance = 20f;
 
         private ClimbingState _climbingState
         {

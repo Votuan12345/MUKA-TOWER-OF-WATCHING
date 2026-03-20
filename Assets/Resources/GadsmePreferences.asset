@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 2084442633, guid: d9a3ebe27ba204fb7a37e7cd6bf19526, type: 3}
   m_Name: GadsmePreferences
   m_EditorClassIdentifier: 
-  gameId: cmgreyukr014ytx0i23s4ax9z
+  gameId: cmmx3wnhh0029q00jk3glqz87
   forceSandbox: 0
   maxConcurrentRequests: 3
   maxActiveAdContents: 10

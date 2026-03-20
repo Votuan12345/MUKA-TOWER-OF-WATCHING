@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "536629621233",
-    "project_id": "w38---lucky-slap-tower",
-    "storage_bucket": "w38---lucky-slap-tower.firebasestorage.app"
+    "project_number": "220585279419",
+    "project_id": "squid-obby-weup",
+    "storage_bucket": "squid-obby-weup.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:536629621233:android:23d5ecdb441d1b1102d450",
+        "mobilesdk_app_id": "1:220585279419:android:754db066ecc25777690e9e",
         "android_client_info": {
-          "package_name": "com.lucky.slap.tower.troll.iq"
+          "package_name": "com.climb.squid.staystill"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAB4pO5M-FtTHvQL-8YK1ImMFBQKbX5djQ"
+          "current_key": "AIzaSyAc6xlGrrZ2b1lMHlIWgc8Gx_ioWFHFQaQ"
         }
       ],
       "services": {

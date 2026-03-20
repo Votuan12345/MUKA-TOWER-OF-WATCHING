@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿#if UNITY_EDITOR
+using UnityEngine;
 using UnityEditor;
 using System.Linq;
 
@@ -90,3 +91,4 @@ public class RecalculateBindPoses : EditorWindow
         Debug.Log($"Fix xong. Mesh mới lưu tại: {path}");
     }
 }
+#endif

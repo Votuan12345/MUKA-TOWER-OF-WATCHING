@@ -641,6 +641,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d3c77a39ddc913f418f8cd1eef405e0d, type: 2}
   - {fileID: 11400000, guid: 5f22503510e07194a99cdca5f492035e, type: 2}
   - {fileID: 11400000, guid: 0a59d4afbc73e2a428f594aafd9169f4, type: 2}
+  - {fileID: 11400000, guid: 70ec11b37a16481498a22b6d0c065075, type: 2}
   itemSkinPrefab: {fileID: 1213111343959109839, guid: 967d9f12e2160054686d240ac8c42e10, type: 3}
 --- !u!1 &6639518543059741911
 GameObject:

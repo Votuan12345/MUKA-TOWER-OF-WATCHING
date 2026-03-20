@@ -15,6 +15,8 @@ public class ItemSwitchManager : MonoBehaviour
     
     private ItemData currentItem;
     
+    public ItemData CurrentItem => currentItem;
+    
     private void Awake()
     {
         ItemManager.Ins.OnItemActivated += SwitchItem;
@@ -37,6 +39,7 @@ public class ItemSwitchManager : MonoBehaviour
                 ItemManager.Ins.AddItem(itemController.Key);
         }
     }
+    
 
     void ActiveItem()
     {
@@ -87,6 +90,13 @@ public class ItemSwitchManager : MonoBehaviour
             if (!DataManager.Ins.GetTutAttack() && checkPointManager.CurrentIndex == 1)
             {
                 UIManager.Ins.GetUI<UIGamePlay>().HandAnimUI.SetActive(true);
+            }
+        }
+        else
+        {
+            if (UIManager.Ins.GetUI<UIGamePlay>().AttackBtn.gameObject.activeSelf)
+            {
+                UIManager.Ins.GetUI<UIGamePlay>().AttackBtn.gameObject.SetActive(false);
             }
         }
     }

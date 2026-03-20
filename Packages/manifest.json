@@ -9,7 +9,6 @@
     "com.unity.cinemachine": "2.10.5",
     "com.unity.collab-proxy": "2.9.3",
     "com.unity.feature.development": "1.0.1",
-    "com.unity.purchasing": "5.0.2",
     "com.unity.textmeshpro": "3.0.7",
     "com.unity.timeline": "1.7.7",
     "com.unity.ugui": "1.0.0",
@@ -45,5 +44,14 @@
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0"
-  }
+  },
+  "scopedRegistries": [
+    {
+      "name": "Game Package Registry by Google",
+      "url": "https://unityregistry-pa.googleapis.com",
+      "scopes": [
+        "com.google"
+      ]
+    }
+  ]
 }

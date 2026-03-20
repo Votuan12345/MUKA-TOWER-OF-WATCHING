@@ -13,7 +13,7 @@ public class HandAnimUI : MonoBehaviour
     [SerializeField] private RectTransform rectTransform;
     
     private Tween handAnim;
-
+    
     private void OnEnable()
     {
         handAnim?.Kill();
@@ -34,6 +34,6 @@ public class HandAnimUI : MonoBehaviour
 
     private void OnDisable()
     {
-        handAnim.Kill();
+        handAnim?.Kill();
     }
 }

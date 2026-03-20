@@ -70,6 +70,17 @@ public class CheckPointManager : Singleton<CheckPointManager>
         NavMeshLinkCostRandomizer.Ins.RandomizeCosts();
     }
 
+    public void SetCharacterNextCheckPoint()
+    {
+        int nextCheckPoint = _currentCheckPointIndex + 1;
+
+        if (nextCheckPoint >= _checkPoints.Count) nextCheckPoint = _currentCheckPointIndex;
+        if(_currentCheckPointIndex >= _checkPoints.Count) nextCheckPoint = 0;
+        
+        _characterController.SetCharacterPosition(_checkPoints[nextCheckPoint].transform.position, true);
+        NavMeshLinkCostRandomizer.Ins.RandomizeCosts();
+    }
+
     public void SetCurrentCheckPoint(CheckPoint checkPoint)
     {
         if (_checkPoints.Contains(checkPoint))
