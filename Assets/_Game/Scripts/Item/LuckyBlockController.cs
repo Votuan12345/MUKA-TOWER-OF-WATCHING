@@ -88,7 +88,7 @@ public class LuckyBlockController : ItemController
     public override void Use()
     {
         if (isOnCooldown || currentLuckyBlocks.Count == 0) return;
-        
+
         UIManager.Ins.GetUI<UIGamePlay>().PlayRandomReward(currentLuckyBlocks[currentIndex].rewards);
         
         float cooldown = itemData.timeCoolDown;

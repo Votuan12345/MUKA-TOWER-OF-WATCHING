@@ -7,6 +7,7 @@ public class CheckPoint : MonoBehaviour
 {
     [SerializeField, ReadOnly] private bool _isReached;
     [SerializeField] private GameObject vfx;
+    [SerializeField] private GameObject confetti;
     [SerializeField] private CheckPointManager checkPointManager;
     public bool IsReached => _isReached;
     private GameObject currentVfx;
@@ -43,6 +44,7 @@ public class CheckPoint : MonoBehaviour
                 }
             }
             SetVFXCheckPoint();
+            confetti.gameObject.SetActive(true);
         }
     }
     

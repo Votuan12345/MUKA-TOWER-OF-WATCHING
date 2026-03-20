@@ -97,7 +97,7 @@ namespace NHT
         public float JetpackAcceleration = 3f;       // tăng tốc lên khi giữ nút
         public float JetpackDeceleration = 5f;      // giảm tốc khi thả nút
         public float _jetHorizontalAcceleration = 1.3f;
-
+        
         private float _currentJetpackFuel = 0f;      // bắt đầu = 0, chỉ có khi xem ads
         private bool _jetpackHeld = false;
         private bool _jetpackAvailable = false;      // chỉ true sau khi xem ads
@@ -1235,6 +1235,12 @@ namespace NHT
 
         public float GetJetpackFuelRatio() => _currentJetpackFuel / JetpackMaxFuel;
         public bool IsJetpackAvailable => _jetpackAvailable;
+        
+        public void ShowBloodFX()
+        {
+            characterAnimationManager.ShowBloodFX();
+            characterAnimationManager.ShowBloodAreaFX();
+        }
 
         [Button("Check State")]
         private void CheckState()

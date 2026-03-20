@@ -10,4 +10,5 @@ public interface ICharacterIdentity
     bool IsInvincible { get; set; }
     bool IsKnocked { get; }
     bool CanAttack { get; set; }
+    void ShowBloodFX();
 }

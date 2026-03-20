@@ -131,7 +131,6 @@ public class UIItemPanel : MonoBehaviour
     {
         var item = slot.GetItem();
         
-        Debug.Log("OnQuickSlotClicked");
         if (item != null)
         {
             if (ItemManager.Ins?.GetActiveItem() == item)

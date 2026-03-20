@@ -141,6 +141,7 @@ public class ActionDie : BTNode
         {
             context.Animator.UpdateAnimation(Vector3.zero, false);
             context.AIEntity.TakeDamage(context.AIEntity.transform.forward, 10);
+            context.AIEntity.ShowBloodFX();
             // context.Animator.SetBoolAnimation(CharacterAnimationController.Dead, true);
         }
         if(context.AudioManager!=null)

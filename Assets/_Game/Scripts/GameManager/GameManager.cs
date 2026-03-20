@@ -152,7 +152,7 @@ public class GameManager : Singleton<GameManager>
 
         if (!DataManager.Ins.GetTutLuckyBox())
         {
-            if (!ItemManager.Ins.IsOwnedItemWeapon() && (itemSwitchManager.CurrentItem == null ||
+            if (!ItemManager.Ins.IsOwnedItem() && (itemSwitchManager.CurrentItem == null ||
                                                          itemSwitchManager.CurrentItem.type != ItemType.LuckyBlock))
             {
                 UIManager.Ins.GetUI<UIGamePlay>().HandAnimRandom.SetActive(true);

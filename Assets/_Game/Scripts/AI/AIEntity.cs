@@ -20,6 +20,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
 
     public NavMeshAgent Agent => agent;
     public bool CanAttack { get; set; } = true;
+
     public bool canAutoRecover = true;
     public bool IsKnockedBack => isKnockedBack;
     public bool IsRecoveringFromKnockBack => isRecoveringFromKnockback;
@@ -120,7 +121,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
 
     public void TakeDamage(Vector3 attackerPosition = default, float forceAmount = 0f)
     {
-        //Debug.Log("AI Take Damage!");
+        Debug.Log(gameObject.name);
         knockbackOrigin = attackerPosition;
         knockbackForce = forceAmount;
         isKnockedBack = true;
@@ -282,6 +283,12 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
         yield return StartCoroutine(agentLinkMover.JumpCoroutine(0.7f, 0.35f));
         if (agent.isOnNavMesh) agent.isStopped = false;
         jumpingCoroutine = null;
+    }
+    
+    public void ShowBloodFX()
+    {
+        animationManager.ShowBloodFX();
+        animationManager.ShowBloodAreaFX();
     }
 
 #if UNITY_EDITOR

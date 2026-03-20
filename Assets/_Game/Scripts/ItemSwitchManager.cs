@@ -45,8 +45,8 @@ public class ItemSwitchManager : MonoBehaviour
     {
         if(currentItem == null) return;
         itemControllers[currentItem].Use();
-
-        if (currentItem.type == ItemType.Weapon)
+        
+        if (currentItem.type != ItemType.LuckyBlock)
         {
             if (UIManager.Ins.GetUI<UIGamePlay>().HandAnimUI.activeSelf)
             {
@@ -79,8 +79,10 @@ public class ItemSwitchManager : MonoBehaviour
         OnDisableItem();
         OnEnableItem(item);
         currentItem = item;
-
-        if (item.type == ItemType.Weapon)
+        
+        AudioManager.Ins.PlaySFX("Pop");
+        
+        if (item.type != ItemType.LuckyBlock)
         {
             if (!UIManager.Ins.GetUI<UIGamePlay>().AttackBtn.gameObject.activeSelf)
             {
@@ -98,6 +100,8 @@ public class ItemSwitchManager : MonoBehaviour
             {
                 UIManager.Ins.GetUI<UIGamePlay>().AttackBtn.gameObject.SetActive(false);
             }
+            
+            itemControllers[currentItem].Use();
         }
     }
 

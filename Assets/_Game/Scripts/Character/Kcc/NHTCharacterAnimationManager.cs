@@ -18,7 +18,8 @@ namespace NHT
 
         [SerializeField] private GameObject teleSmokeEffect;
         [SerializeField] private GameObject jetPackOb;
-        
+        [SerializeField] private GameObject bloodFX;
+        [SerializeField] private GameObject bloodAreaFX;
         
         // Cache rigidbodies
         private List<Rigidbody> validRigidbodies = new List<Rigidbody>();
@@ -243,6 +244,20 @@ namespace NHT
             {
                 jetPackOb.SetActive(show);
             }
+        }
+
+        public void ShowBloodFX()
+        {
+            if(bloodFX == null) return;
+            
+            bloodFX.SetActive(true);
+        }
+
+        public void ShowBloodAreaFX()
+        {
+            if (bloodAreaFX == null) return;
+            
+            bloodAreaFX.SetActive(true);
         }
     }
 }

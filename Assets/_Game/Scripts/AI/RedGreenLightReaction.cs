@@ -36,7 +36,6 @@ public class RedGreenLightReaction: MonoBehaviour
         {
             AudioManager.Ins.PlaySFX("Shooting3D");
             aIEntity.TakeDamage(Vector3.forward, 20f);
-            
             //Debug.Log("Hit by red light! AI took damage.");
         }
         else

@@ -72,6 +72,8 @@ public class CharacterRedLightManager : MonoBehaviour
                 {
                     redLightAudioManager.PlayShootingSound();
                     target.TakeDamage(character.transform.forward, 10);
+                    target.ShowBloodFX();
+
                     lastAudioTime = Time.time;
                     DOVirtual.DelayedCall(2, () =>
                     {

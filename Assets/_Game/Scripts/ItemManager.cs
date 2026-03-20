@@ -13,8 +13,6 @@ public class ItemManager : Singleton<ItemManager>
     public event Action<ItemData> OnItemActivated;
     public event Action OnItemDeactivated;
     
-    public event Action<ItemData> OnAddItem;
-    
     private void Awake()
     {
         LoadItems();
@@ -79,7 +77,7 @@ public class ItemManager : Singleton<ItemManager>
     
     public bool IsItemActive(ItemData item) => activeItem == item;
 
-    public bool IsOwnedItemWeapon() => ownedItems.Any(x => x.type == ItemType.Weapon);
+    public bool IsOwnedItem() => ownedItems.Count > 1;
     
     public void RemoveAllExceptFirst()
     {

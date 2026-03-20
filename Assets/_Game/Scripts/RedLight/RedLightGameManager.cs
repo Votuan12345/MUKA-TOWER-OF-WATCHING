@@ -44,6 +44,7 @@ public class RedLightGameManager : MonoBehaviour
     private float currentLightTimeLeft = 0f;
     private bool isCountingLightTime = false;  
     private bool playerReachedGoal = false;
+    
     [SerializeField] private List<BotBehaviorTreeRunner> botBehaviorTreeRunners = new List<BotBehaviorTreeRunner>();
     private void Awake()
     {
