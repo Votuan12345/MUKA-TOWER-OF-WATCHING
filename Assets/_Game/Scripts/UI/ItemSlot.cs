@@ -77,7 +77,7 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         {
             onSlotClicked?.Invoke(this);
             
-            Debug.Log("OnClicked");
+//            Debug.Log("OnClicked");
             // Feedback
             transform.DOPunchScale(Vector3.one * 0.1f, 0.2f);
 

@@ -19,8 +19,26 @@ MonoBehaviour:
     account:
       id: clmou6v730034w10i0exstxd0
       name: Rocket Studio
-    placements: []
-  AdChannels: []
+    placements:
+    - id: cmn6xpfp70009ua0jfnxxhfly
+      name: Medium Rectangle 300:250 (Channel 2)
+      adFormat:
+        id: ckbqmk7h6000201jr92i1ctos
+        name: 300x250 - Medium Rectangle
+      refreshInterval: 30
+    - id: cmn6xpp8d000cua0j43zcg8ux
+      name: Medium Rectangle 300:250 (Channel 3)
+      adFormat:
+        id: ckbqmk7h6000201jr92i1ctos
+        name: 300x250 - Medium Rectangle
+      refreshInterval: 30
+  AdChannels:
+  - number: 2
+    id: cmn6xpfp70009ua0jfnxxhfly
+    adFormatId: ckbqmk7h6000201jr92i1ctos
+  - number: 3
+    id: cmn6xpp8d000cua0j43zcg8ux
+    adFormatId: ckbqmk7h6000201jr92i1ctos
   CheckApiKey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiZ2FtZSIsImF1ZCI6ImFwaS5nYWRzbWUuY29tIiwiaXNzIjoiYXBpLmdhZHNtZS5jb20iLCJzdWIiOiJjbW14M3duaGgwMDI5cTAwamszZ2xxejg3In0.Pdttkkry54soUdq4h268PTzAkbXqV5UER5gZtGJSUy0
   SelectedAdFormatTab: 0
   SnapTool: 1

@@ -385,6 +385,8 @@ public class ManagerAds : MonoBehaviour
         new Firebase.Analytics.Parameter("value", adInfo.Revenue)
         };
         FirebaseAnalytics.LogEvent("ad_impression", adParameters);
+        FirebaseAnalytics.LogEvent("ad_impression_rocket", adParameters);
+        
         //If using AppsFlyer
         var dic = new Dictionary<string, string>
 {

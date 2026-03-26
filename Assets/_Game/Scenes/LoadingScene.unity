@@ -791,6 +791,9 @@ GameObject:
   - component: {fileID: 631659836}
   - component: {fileID: 631659839}
   - component: {fileID: 631659838}
+  - component: {fileID: 631659842}
+  - component: {fileID: 631659841}
+  - component: {fileID: 631659840}
   m_Layer: 0
   m_Name: ManagerAds
   m_TagString: Untagged
@@ -849,6 +852,44 @@ MonoBehaviour:
   AppOpenAdUnitId: 8ab1e9c7b87d0dc0
   _bannerAdUnitId: ca-app-pub-9900730300733887/5884828944
   mrecAdUnitId: 83822d46bf7074e1
+--- !u!114 &631659840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631659834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5760e745272824844bfba2358b274287, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &631659841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631659834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b390b9d78bb04c2418fcf50a94aa9c8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &631659842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631659834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 860f4fd1d8171dc4b966365536b54ae0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  androidNotifications: {fileID: 631659840}
+  iOSNotifications: {fileID: 631659841}
 --- !u!1 &640737573
 GameObject:
   m_ObjectHideFlags: 0

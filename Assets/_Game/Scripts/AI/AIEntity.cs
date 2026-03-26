@@ -121,7 +121,7 @@ public class AIEntity : MonoBehaviour, ICharacterIdentity, IUpdatable
 
     public void TakeDamage(Vector3 attackerPosition = default, float forceAmount = 0f)
     {
-        Debug.Log(gameObject.name);
+//        Debug.Log(gameObject.name);
         knockbackOrigin = attackerPosition;
         knockbackForce = forceAmount;
         isKnockedBack = true;

@@ -10,9 +10,9 @@ public class MoveToTarget : Action
     public SharedFloat minSpeed = 3f;
     public SharedFloat maxSpeed = 7f;
     public AITargetController aiTargetController;
-    private NavMeshAgent agent;
-    private NHTCharacterAnimationManager anim;
-    private AIEntity aiEntity; //
+    public NavMeshAgent agent;
+    public NHTCharacterAnimationManager anim;
+    public AIEntity aiEntity; //
     private float stopDistance = 1;
     
     private Vector3 currentTargetPosition = Vector3.zero;
@@ -21,11 +21,11 @@ public class MoveToTarget : Action
     
     public override void OnAwake()
     {
-        agent = GetComponent<NavMeshAgent>();
-        anim = GetComponent<NHTCharacterAnimationManager>();
+        if(agent == null) agent = GetComponent<NavMeshAgent>();
+        if(anim == null) anim = GetComponent<NHTCharacterAnimationManager>();
         
         //
-        aiEntity = GetComponent<AIEntity>();
+        if(aiEntity == null) aiEntity = GetComponent<AIEntity>();
         if(aiTargetController == null)
             aiTargetController = aiEntity.AITargetController;
     }
@@ -37,6 +37,8 @@ public class MoveToTarget : Action
             agent.isStopped = false;
         agent.speed = Random.Range(minSpeed.Value, maxSpeed.Value);
 
+        if (aiTargetController.GetTargets(aiEntity.CurrentIndexTarget).RandomNode == null) return;
+        
         currentTargetPosition = aiTargetController.GetTargets(aiEntity.CurrentIndexTarget).RandomNode.transform.position;
 
         agent.SetDestination(currentTargetPosition);
