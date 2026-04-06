@@ -12,6 +12,8 @@ public class UIRevive : UICanvas
     [SerializeField] private Button rewardButton;
     [SerializeField] private Button nextCheckPointButton;
     [SerializeField] private RectTransform content;
+    [SerializeField] private GameObject tutorial;
+    
     private void Awake()
     {
         reviveButton.onClick.AddListener(() =>
@@ -20,7 +22,13 @@ public class UIRevive : UICanvas
             CloseDirectly();
             GameManager.Ins.SetCharacterRevive(true);
             CustomManagerAds.Ins?.OpenInter("ReviveSpecial");
+
+            if (DataManager.Ins != null && !DataManager.Ins.GetTutTeleport())
+            {
+                DataManager.Ins.SetTutTeleport();
+            }
             
+            if(tutorial.activeSelf) tutorial.SetActive(false);
         });
         noThanksButton.onClick.AddListener(() =>
         {
@@ -75,6 +83,14 @@ public class UIRevive : UICanvas
             nextCheckPointButton.gameObject.SetActive(false);
             reviveButton.gameObject.SetActive(canRevive);
             noThanksButton.gameObject.SetActive(!canRevive);
+
+            if (canRevive)
+            {
+                if (!DataManager.Ins.GetTutTeleport())
+                {
+                    tutorial.SetActive(true);
+                }
+            }
         }
         
         PopupAnimationUtility.ShowWithMultipleEffects(content, new []{(PopupAnimationType.ScaleFrom08, PopupAnimConfig.Default), new (PopupAnimationType.Fade, PopupAnimConfig.Default)});

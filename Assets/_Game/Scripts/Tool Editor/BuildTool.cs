@@ -17,19 +17,19 @@ public class BuildTool : EditorWindow
 
     // ─── APK Release settings ─────────────────────────────────────────
     private bool apk_debugEnabled = true;   // SRDebugger + GameManager.enableLog
-    private bool apk_isMarketing = false;  // ManagerAds.isMaketing
+    private bool apk_isMarketing  = false;  // ManagerAds.isMaketing
 
     // ─── AAB Release settings ─────────────────────────────────────────
-    private string currentVersion = "";
-    private int currentVersionCode = 1;
-    private bool abb_bumpVersion = true;
+    private string currentVersion     = "";
+    private int    currentVersionCode = 1;
+    private bool   abb_bumpVersion    = true;
 
     // ─── APK Development settings ─────────────────────────────────────
     private bool dev_isMarketing = false;
-    private bool dev_enableLog = true;   // GameManager.enableLog – default ON so logs show in Editor
+    private bool dev_enableLog   = true;   // GameManager.enableLog – default ON so logs show in Editor
 
     // ─── Path Settings ────────────────────────────────────────────────
-    private bool showPathSettings = false;
+    private bool   showPathSettings = false;
 
     // SRDebugger asset path
     private string srDebuggerPath = "Assets/StompyRobot/SRDebugger/usr/Resources/SRDebugger/Settings.asset";
@@ -42,9 +42,15 @@ public class BuildTool : EditorWindow
 
     // ─── Path verification state ──────────────────────────────────────
     private enum VerifyState { None, OK, Fail }
-    private VerifyState srVerifyState = VerifyState.None;
-    private VerifyState managerAdsVerifyState = VerifyState.None;
+    private VerifyState srVerifyState          = VerifyState.None;
+    private VerifyState managerAdsVerifyState  = VerifyState.None;
     private VerifyState gameManagerVerifyState = VerifyState.None;
+
+    // Guard flag – prevents verify re-entry caused by CloseScene triggering a GUI repaint
+    private bool isVerifying = false;
+
+    // ─── Build output directory ───────────────────────────────────────
+    private string buildOutputDir = "";   // set in LoadPrefs; default = <ProjectRoot>/<ProductName>/
 
     // ─── UI state ─────────────────────────────────────────────────────
     private int selectedTab = 0;
@@ -60,9 +66,11 @@ public class BuildTool : EditorWindow
     private bool stylesInitialized = false;
 
     // ─── EditorPrefs keys ─────────────────────────────────────────────
-    private const string PREF_SR_PATH = "BuildTool_SRDebuggerPath";
-    private const string PREF_MANAGER_ADS_SCENE = "BuildTool_ManagerAdsScenePath";
+    private const string PREF_SR_PATH            = "BuildTool_SRDebuggerPath";
+    private const string PREF_MANAGER_ADS_SCENE  = "BuildTool_ManagerAdsScenePath";
     private const string PREF_GAME_MANAGER_SCENE = "BuildTool_GameManagerScenePath";
+    // Per-project key (hashed) so different projects don't share the same output dir
+    private string PREF_OUTPUT_DIR => "BuildTool_OutputDir_" + Application.dataPath.GetHashCode();
 
     // ══════════════════════════════════════════════════════════════════
     // INIT
@@ -79,21 +87,28 @@ public class BuildTool : EditorWindow
 
     private void LoadPrefs()
     {
-        srDebuggerPath = EditorPrefs.GetString(PREF_SR_PATH, srDebuggerPath);
-        managerAdsScenePath = EditorPrefs.GetString(PREF_MANAGER_ADS_SCENE, managerAdsScenePath);
+        srDebuggerPath       = EditorPrefs.GetString(PREF_SR_PATH,            srDebuggerPath);
+        managerAdsScenePath  = EditorPrefs.GetString(PREF_MANAGER_ADS_SCENE,  managerAdsScenePath);
         gameManagerScenePath = EditorPrefs.GetString(PREF_GAME_MANAGER_SCENE, gameManagerScenePath);
+
+        // Default output dir: <ProjectRoot>/<ProductName>/  (spaces stripped)
+        string defaultOut = Path.GetFullPath(Path.Combine(
+            Application.dataPath, "../",
+            string.Concat(Application.productName.Split(Path.GetInvalidFileNameChars()))));
+        buildOutputDir = EditorPrefs.GetString(PREF_OUTPUT_DIR, defaultOut);
     }
 
     private void SavePrefs()
     {
-        EditorPrefs.SetString(PREF_SR_PATH, srDebuggerPath);
-        EditorPrefs.SetString(PREF_MANAGER_ADS_SCENE, managerAdsScenePath);
+        EditorPrefs.SetString(PREF_SR_PATH,            srDebuggerPath);
+        EditorPrefs.SetString(PREF_MANAGER_ADS_SCENE,  managerAdsScenePath);
         EditorPrefs.SetString(PREF_GAME_MANAGER_SCENE, gameManagerScenePath);
+        EditorPrefs.SetString(PREF_OUTPUT_DIR,         buildOutputDir);
     }
 
     private void LoadCurrentPlayerSettings()
     {
-        currentVersion = PlayerSettings.bundleVersion;
+        currentVersion     = PlayerSettings.bundleVersion;
         currentVersionCode = PlayerSettings.Android.bundleVersionCode;
     }
 
@@ -103,7 +118,7 @@ public class BuildTool : EditorWindow
 
         headerStyle = new GUIStyle(EditorStyles.boldLabel)
         {
-            fontSize = 14,
+            fontSize  = 14,
             alignment = TextAnchor.MiddleCenter
         };
         headerStyle.normal.textColor = new Color(0.2f, 0.6f, 1f);
@@ -161,7 +176,7 @@ public class BuildTool : EditorWindow
         {
             case 0: DrawAPKReleaseTab(); break;
             case 1: DrawAABReleaseTab(); break;
-            case 2: DrawAPKDevTab(); break;
+            case 2: DrawAPKDevTab();     break;
         }
 
         EditorGUILayout.EndScrollView();
@@ -218,11 +233,42 @@ public class BuildTool : EditorWindow
             "including in the Editor. C# Reflection is used as fallback.",
             MessageType.None);
 
+        EditorGUILayout.Space(8);
+
+        // ── Build output directory ─────────────────────────────────────
+        DrawSectionLabel("Build Output Directory");
+        DrawOutputDirRow();
+        EditorGUILayout.HelpBox(
+            "Files are saved directly into this folder with auto-generated names.\n" +
+            $"Default: <ProjectRoot>/{string.Concat(Application.productName.Split(Path.GetInvalidFileNameChars()))}/",
+            MessageType.None);
+
         EditorGUILayout.Space(4);
         EditorGUILayout.EndVertical();
     }
 
-    // ── Helpers for Path Settings UI ──────────────────────────────────
+    private void DrawOutputDirRow()
+    {
+        EditorGUILayout.BeginHorizontal();
+        EditorGUI.BeginChangeCheck();
+        string newVal = EditorGUILayout.TextField(buildOutputDir);
+        if (EditorGUI.EndChangeCheck() && newVal != buildOutputDir)
+        {
+            buildOutputDir = newVal;
+            SavePrefs();
+        }
+        if (GUILayout.Button("Browse", GUILayout.Width(60)))
+        {
+            string picked = EditorUtility.OpenFolderPanel("Select build output folder",
+                Directory.Exists(buildOutputDir) ? buildOutputDir : Application.dataPath, "");
+            if (!string.IsNullOrEmpty(picked) && picked != buildOutputDir)
+            {
+                buildOutputDir = picked;
+                SavePrefs();
+            }
+        }
+        EditorGUILayout.EndHorizontal();
+    }
 
     private void DrawSectionLabel(string label)
     {
@@ -234,19 +280,27 @@ public class BuildTool : EditorWindow
     {
         EditorGUILayout.BeginHorizontal();
         EditorGUI.BeginChangeCheck();
-        pathVar = EditorGUILayout.TextField(pathVar);
-        if (EditorGUI.EndChangeCheck()) { onChanged?.Invoke(); SavePrefs(); }
+        string newVal = EditorGUILayout.TextField(pathVar);
+        if (EditorGUI.EndChangeCheck() && newVal != pathVar)
+        {
+            pathVar = newVal;
+            onChanged?.Invoke();
+            SavePrefs();
+        }
 
         if (GUILayout.Button("Browse", GUILayout.Width(60)))
         {
             string picked = EditorUtility.OpenFilePanel("Select file", "Assets", fileExt);
-            if (!string.IsNullOrEmpty(picked))
+            if (!string.IsNullOrEmpty(picked))  // only act if user didn't cancel
             {
                 if (picked.StartsWith(Application.dataPath))
                     picked = "Assets" + picked.Substring(Application.dataPath.Length);
-                pathVar = picked;
-                onChanged?.Invoke();
-                SavePrefs();
+                if (picked != pathVar)           // only reset state if path actually changed
+                {
+                    pathVar = picked;
+                    onChanged?.Invoke();
+                    SavePrefs();
+                }
             }
         }
         EditorGUILayout.EndHorizontal();
@@ -296,46 +350,58 @@ public class BuildTool : EditorWindow
 
     private void VerifyManagerAds()
     {
-        if (!File.Exists(Path.Combine(Directory.GetCurrentDirectory(),
-                         managerAdsScenePath.Replace('/', Path.DirectorySeparatorChar))))
+        if (isVerifying) return;
+        isVerifying = true;
+        try
         {
-            managerAdsVerifyState = VerifyState.Fail;
-            return;
-        }
+            if (!File.Exists(Path.Combine(Directory.GetCurrentDirectory(),
+                             managerAdsScenePath.Replace('/', Path.DirectorySeparatorChar))))
+            {
+                managerAdsVerifyState = VerifyState.Fail;
+                return;
+            }
 
-        var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(
-            managerAdsScenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(
+                managerAdsScenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
 
-        ManagerAds found = null;
-        foreach (var go in scene.GetRootGameObjects())
-        {
-            found = go.GetComponentInChildren<ManagerAds>(true);
-            if (found != null) break;
+            ManagerAds found = null;
+            foreach (var go in scene.GetRootGameObjects())
+            {
+                found = go.GetComponentInChildren<ManagerAds>(true);
+                if (found != null) break;
+            }
+            UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+            managerAdsVerifyState = (found != null) ? VerifyState.OK : VerifyState.Fail;
         }
-        UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
-        managerAdsVerifyState = (found != null) ? VerifyState.OK : VerifyState.Fail;
+        finally { isVerifying = false; }
     }
 
     private void VerifyGameManager()
     {
-        if (!File.Exists(Path.Combine(Directory.GetCurrentDirectory(),
-                         gameManagerScenePath.Replace('/', Path.DirectorySeparatorChar))))
+        if (isVerifying) return;
+        isVerifying = true;
+        try
         {
-            gameManagerVerifyState = VerifyState.Fail;
-            return;
-        }
+            if (!File.Exists(Path.Combine(Directory.GetCurrentDirectory(),
+                             gameManagerScenePath.Replace('/', Path.DirectorySeparatorChar))))
+            {
+                gameManagerVerifyState = VerifyState.Fail;
+                return;
+            }
 
-        var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(
-            gameManagerScenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(
+                gameManagerScenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
 
-        GameManager found = null;
-        foreach (var go in scene.GetRootGameObjects())
-        {
-            found = go.GetComponentInChildren<GameManager>(true);
-            if (found != null) break;
+            GameManager found = null;
+            foreach (var go in scene.GetRootGameObjects())
+            {
+                found = go.GetComponentInChildren<GameManager>(true);
+                if (found != null) break;
+            }
+            UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+            gameManagerVerifyState = (found != null) ? VerifyState.OK : VerifyState.Fail;
         }
-        UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
-        gameManagerVerifyState = (found != null) ? VerifyState.OK : VerifyState.Fail;
+        finally { isVerifying = false; }
     }
 
     // ══════════════════════════════════════════════════════════════════
@@ -431,7 +497,9 @@ public class BuildTool : EditorWindow
         DrawHorizontalLine();
         EditorGUILayout.Space(4);
 
-        string previewVer = abb_bumpVersion ? BumpPatchVersion(currentVersion) : currentVersion;
+        // FIX 2: Use PlayerSettings.bundleVersion directly so preview always reflects
+        // the actual current value, including after a bump in the same session.
+        string previewVer  = abb_bumpVersion ? BumpPatchVersion(PlayerSettings.bundleVersion) : PlayerSettings.bundleVersion;
         string previewName = $"{string.Concat(Application.productName.Split(Path.GetInvalidFileNameChars()))}_{previewVer}_{System.DateTime.Now:ddMM}";
         EditorGUILayout.LabelField($"📄 Output: {previewName}.aab", EditorStyles.miniLabel);
         EditorGUILayout.Space(6);
@@ -500,13 +568,13 @@ public class BuildTool : EditorWindow
             SetManagerAdsIsMarketing(apk_isMarketing);
             SetGameManagerEnableLog(apk_debugEnabled);
 
-            EditorUserBuildSettings.development = false;
+            EditorUserBuildSettings.development     = false;
             EditorUserBuildSettings.connectProfiler = false;
-            EditorUserBuildSettings.allowDebugging = false;
-            EditorUserBuildSettings.buildAppBundle = false;
+            EditorUserBuildSettings.allowDebugging  = false;
+            EditorUserBuildSettings.buildAppBundle  = false;
 
             string path = PickSavePath(BuildFileName(false), "apk");
-            if (string.IsNullOrEmpty(path)) { ShowInfo("Build cancelled."); return; }
+            if (string.IsNullOrEmpty(path)) return;
 
             HandleBuildReport(BuildPipeline.BuildPlayer(
                 GetEnabledScenes(), path, BuildTarget.Android, BuildOptions.None), path);
@@ -522,19 +590,18 @@ public class BuildTool : EditorWindow
 
             ApplyKeystorePasswords();
 
-            // ── FIX 1: Pick save path FIRST ───────────────────────────
-            // If user cancels the dialog, version is never touched.
+            // Pick output path – returns null if output dir is invalid
             string path = PickSavePath(BuildFileName(false), "aab");
-            if (string.IsNullOrEmpty(path)) { ShowInfo("Build cancelled."); return; }
+            if (string.IsNullOrEmpty(path)) return;
 
             // ── FIX 2: Save old version for rollback ──────────────────
-            string oldVersion = PlayerSettings.bundleVersion;
-            int oldCode = PlayerSettings.Android.bundleVersionCode;
+            string oldVersion  = PlayerSettings.bundleVersion;
+            int    oldCode     = PlayerSettings.Android.bundleVersionCode;
 
             if (abb_bumpVersion)
             {
                 string next = BumpPatchVersion(PlayerSettings.bundleVersion);
-                PlayerSettings.bundleVersion = next;
+                PlayerSettings.bundleVersion             = next;
                 PlayerSettings.Android.bundleVersionCode = oldCode + 1;
                 LoadCurrentPlayerSettings();
                 // NOTE: abb_bumpVersion is intentionally NOT reset to false here.
@@ -546,10 +613,10 @@ public class BuildTool : EditorWindow
             SetManagerAdsIsMarketing(false);
             SetGameManagerEnableLog(false);
 
-            EditorUserBuildSettings.development = false;
+            EditorUserBuildSettings.development     = false;
             EditorUserBuildSettings.connectProfiler = false;
-            EditorUserBuildSettings.allowDebugging = false;
-            EditorUserBuildSettings.buildAppBundle = true;
+            EditorUserBuildSettings.allowDebugging  = false;
+            EditorUserBuildSettings.buildAppBundle  = true;
 
             var report = BuildPipeline.BuildPlayer(
                 GetEnabledScenes(), path, BuildTarget.Android, BuildOptions.None);
@@ -559,7 +626,7 @@ public class BuildTool : EditorWindow
             // ── FIX 3: Rollback version if build failed ───────────────
             if (report.summary.result != BuildResult.Succeeded)
             {
-                PlayerSettings.bundleVersion = oldVersion;
+                PlayerSettings.bundleVersion             = oldVersion;
                 PlayerSettings.Android.bundleVersionCode = oldCode;
                 LoadCurrentPlayerSettings();
                 Debug.LogWarning($"[BuildTool] Build failed – version rolled back to {oldVersion} / code {oldCode}");
@@ -585,20 +652,20 @@ public class BuildTool : EditorWindow
             SetManagerAdsIsMarketing(dev_isMarketing);
             SetGameManagerEnableLog(dev_enableLog);
 
-            EditorUserBuildSettings.development = true;
+            EditorUserBuildSettings.development     = true;
             EditorUserBuildSettings.connectProfiler = true;
-            EditorUserBuildSettings.allowDebugging = true;
-            EditorUserBuildSettings.buildAppBundle = false;
+            EditorUserBuildSettings.allowDebugging  = true;
+            EditorUserBuildSettings.buildAppBundle  = false;
 
             string path = PickSavePath(BuildFileName(true), "apk");
-            if (string.IsNullOrEmpty(path)) { ShowInfo("Build cancelled."); return; }
+            if (string.IsNullOrEmpty(path)) return;
 
             var report = BuildPipeline.BuildPlayer(GetEnabledScenes(), path, BuildTarget.Android,
                 BuildOptions.Development | BuildOptions.ConnectWithProfiler | BuildOptions.AllowDebugging);
 
-            EditorUserBuildSettings.development = false;
+            EditorUserBuildSettings.development     = false;
             EditorUserBuildSettings.connectProfiler = false;
-            EditorUserBuildSettings.allowDebugging = false;
+            EditorUserBuildSettings.allowDebugging  = false;
 
             HandleBuildReport(report, path);
         }
@@ -688,8 +755,8 @@ public class BuildTool : EditorWindow
         //                    false = Disabled
         // _triggerEnableMode (TriggerEnableModes enum):
         //   0 = Enabled  |  2 = Off
-        TrySetBool(so, "_isEnabled", enable);
-        TrySetEnum(so, "_triggerEnableMode", enable ? 0 : 2);
+        TrySetBool(so, "_isEnabled",          enable);
+        TrySetEnum(so, "_triggerEnableMode",  enable ? 0 : 2);
 
         so.ApplyModifiedPropertiesWithoutUndo();
         AssetDatabase.SaveAssets();
@@ -778,7 +845,7 @@ public class BuildTool : EditorWindow
     private static void SetFieldOnComponent(Component comp, string fieldName,
                                             bool value, string compLabel)
     {
-        var so = new SerializedObject(comp);
+        var so   = new SerializedObject(comp);
         var prop = so.FindProperty(fieldName);
         if (prop != null)
         {
@@ -790,7 +857,7 @@ public class BuildTool : EditorWindow
 
         // Reflection fallback
         var field = comp.GetType().GetField(fieldName,
-            System.Reflection.BindingFlags.Public |
+            System.Reflection.BindingFlags.Public   |
             System.Reflection.BindingFlags.NonPublic |
             System.Reflection.BindingFlags.Instance);
         if (field != null)
@@ -813,21 +880,38 @@ public class BuildTool : EditorWindow
             .ToArray();
     }
 
+    /// <summary>
+    /// Build the full output path from buildOutputDir + auto filename.
+    /// Creates the directory if it doesn't exist.
+    /// </summary>
     private string PickSavePath(string defaultName, string extension)
     {
-        string dir = EditorPrefs.GetString("BuildTool_LastDir",
-            Path.Combine(Application.dataPath, "../Builds"));
-        string path = EditorUtility.SaveFilePanel(
-            $"Save {extension.ToUpper()} as", dir, defaultName, extension);
-        if (!string.IsNullOrEmpty(path))
-            EditorPrefs.SetString("BuildTool_LastDir", Path.GetDirectoryName(path));
-        return path;
+        string dir = buildOutputDir;
+
+        // Fallback if empty or invalid
+        if (string.IsNullOrWhiteSpace(dir))
+        {
+            dir = Path.GetFullPath(Path.Combine(
+                Application.dataPath, "../",
+                string.Concat(Application.productName.Split(Path.GetInvalidFileNameChars()))));
+        }
+
+        try { Directory.CreateDirectory(dir); }
+        catch
+        {
+            ShowError($"Cannot create output directory:\n{dir}\n\nPlease check the Build Output Directory in Path Settings.");
+            return null;
+        }
+
+        return Path.Combine(dir, $"{defaultName}.{extension}");
     }
 
     private void HandleBuildReport(BuildReport report, string path)
     {
         if (report.summary.result == BuildResult.Succeeded)
         {
+            // FIX 5: Open Explorer/Finder at the output file so user can find it immediately.
+            EditorUtility.RevealInFinder(path);
             ShowInfo($"✅ Build Succeeded!\n\nOutput:\n{path}");
             Debug.Log($"[BuildTool] Build succeeded → {path}");
         }

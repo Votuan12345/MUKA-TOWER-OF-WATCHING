@@ -97,6 +97,11 @@ public class GameManager : Singleton<GameManager>
         characterController.GrantJetpack(duration);
     }
 
+    public void SetCharacterGravity(float duration)
+    {
+        characterController.GrantGravityBuff(duration);
+    }
+
     public void SetCharacterRevive(bool revive)
     {
         if (characterController != null && revive)

@@ -21,6 +21,7 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     private Canvas canvas;
     private Vector2 originalPosition;
     private Transform originalParent;
+    private Tween scaleTween;
     
     private void Awake()
     {
@@ -77,10 +78,11 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         {
             onSlotClicked?.Invoke(this);
             
-//            Debug.Log("OnClicked");
             // Feedback
-            transform.DOPunchScale(Vector3.one * 0.1f, 0.2f);
-
+            scaleTween?.Kill(complete: true);
+            scaleTween = transform.DOPunchScale(Vector3.one * 0.1f, 0.2f);
+            
+//            Debug.Log(transform.localScale);
             // Hide Tut
             if (currentItem.type == ItemType.LuckyBlock)
             {
@@ -89,7 +91,7 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
                     UIManager.Ins.GetUI<UIGamePlay>().HandAnimRandom.SetActive(false);
                 }
 
-                if (!DataManager.Ins.GetTutLuckyBox() && GameManager.Ins.CheckPointManager.CurrentIndex == 1)
+                if (!DataManager.Ins.GetTutLuckyBox())
                 {
                     DataManager.Ins.SetTutLuckyBox();
                 }
@@ -158,4 +160,9 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     public bool IsEmpty() => currentItem == null;
     
     #endregion
+
+    private void OnDisable()
+    {
+        scaleTween?.Kill();
+    }
 }

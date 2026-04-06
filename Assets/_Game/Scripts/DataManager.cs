@@ -28,6 +28,7 @@ public class DataManager : Singleton<DataManager>
     private const string CHECKPOINT = "CHECKPOINT";
     private const string ISTUTATTACK = "ISTUTATACK";
     private const string ISTUTLUCKYBOX = "ISTUTLUCKYBOX";
+    private const string IsTUTTELEPORT = "ISTUTTELEPORT";
     
     private void Awake()
     {
@@ -115,6 +116,16 @@ public class DataManager : Singleton<DataManager>
     public void SetTutLuckyBox()
     {
         ES3.Save(ISTUTLUCKYBOX, true);
+    }
+    
+    public bool GetTutTeleport()
+    {
+        return ES3.Load<bool>(IsTUTTELEPORT, false);
+    }
+
+    public void SetTutTeleport()
+    {
+        ES3.Save(IsTUTTELEPORT, true);
     }
     
     public bool GetSoundState()

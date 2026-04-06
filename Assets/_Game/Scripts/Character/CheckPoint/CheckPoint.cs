@@ -36,12 +36,7 @@ public class CheckPoint : MonoBehaviour
                     
                     GameManager.Ins.ResetDeadCountInCheckPoint();
                 }
-
-                // Show Tut
-                if (checkPointManager.CurrentIndex == 1)
-                {
-                    GameManager.Ins.ShowTutLuckyBox();
-                }
+                
             }
             SetVFXCheckPoint();
             confetti.gameObject.SetActive(true);

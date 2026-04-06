@@ -17,7 +17,8 @@ public class RewardButton : MonoBehaviour
     public enum RewardType
     {
         Shield,
-        Jetpack
+        Jetpack,
+        Gravity
     }
     
     private void Start()
@@ -58,6 +59,9 @@ public class RewardButton : MonoBehaviour
                 break;
             case RewardType.Jetpack:
                 GameManager.Ins.SetCharacterJetPack(duration);
+                break;
+            case RewardType.Gravity:
+                GameManager.Ins.SetCharacterGravity(duration);
                 break;
         }
 

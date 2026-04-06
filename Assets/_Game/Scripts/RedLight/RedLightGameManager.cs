@@ -13,6 +13,8 @@ public class RedLightGameManager : MonoBehaviour
     public float gameTime = 60f;
     public int minLightChanges = 5;
     public int maxLightChanges = 12;
+    public float greenTime = 6f;
+    public float redTime = 2f;
     
     [Header("Game State")]
     public bool isGameActive = false;
@@ -113,6 +115,9 @@ public class RedLightGameManager : MonoBehaviour
         isGameOver = false;
         playerReachedGoal = false;
         
+        // Show Tut
+        GameManager.Ins.ShowTutLuckyBox();
+        
         StartPreparationPhase();
         GameManager.Ins.GameState = GameState.SquidGame;
     }
@@ -152,10 +157,6 @@ public class RedLightGameManager : MonoBehaviour
     
     private IEnumerator LightControlLoop()
     {
-        // Fix cứng thời gian: đèn xanh 4s, đèn đỏ 2s
-        float greenTime = 4f;
-        float redTime = 2f;
-        
         // Lặp vô hạn cho đến khi game kết thúc
         while (isGameActive && !isGameOver)
         {

@@ -67,6 +67,11 @@ public class ItemSwitchManager : MonoBehaviour
         if(currentItem == null) return;
         itemControllers[currentItem].Deactivate();
         currentItem = null;
+        
+        if (UIManager.Ins.GetUI<UIGamePlay>().HandAnimUI.activeSelf)
+        {
+            UIManager.Ins.GetUI<UIGamePlay>().HandAnimUI.SetActive(false);
+        }
     }
     private void OnDestroy()
     {
@@ -89,7 +94,7 @@ public class ItemSwitchManager : MonoBehaviour
                 UIManager.Ins.GetUI<UIGamePlay>().AttackBtn.gameObject.SetActive(true);
             }
 
-            if (!DataManager.Ins.GetTutAttack() && checkPointManager.CurrentIndex == 1)
+            if (!DataManager.Ins.GetTutAttack())
             {
                 UIManager.Ins.GetUI<UIGamePlay>().HandAnimUI.SetActive(true);
             }

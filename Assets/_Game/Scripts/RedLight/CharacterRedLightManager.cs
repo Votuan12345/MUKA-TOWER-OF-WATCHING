@@ -105,11 +105,11 @@ public class CharacterRedLightManager : MonoBehaviour
 
     private void HeadDollRotateBack()
     {
-        headDoll.DORotate(new Vector3(90, 0, 0), 0.3f).SetEase(Ease.OutBounce);
+        headDoll.DOLocalRotate(new Vector3(localRotate.x, localRotate.y, 180f), 0.3f).SetEase(Ease.OutSine);
     }
 
     private void HeadDollRotateFront()
     {
-        headDoll.DOLocalRotate(localRotate, 0.3f).SetEase(Ease.OutBounce);
+        headDoll.DOLocalRotate(localRotate, 0.3f).SetEase(Ease.OutSine);
     }
 }

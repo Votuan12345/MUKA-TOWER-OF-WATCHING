@@ -18,6 +18,7 @@ namespace NHT
 
         [SerializeField] private GameObject teleSmokeEffect;
         [SerializeField] private GameObject jetPackOb;
+        [SerializeField] private GameObject gravityOb;
         [SerializeField] private GameObject bloodFX;
         [SerializeField] private GameObject bloodAreaFX;
         
@@ -38,6 +39,8 @@ namespace NHT
         public static readonly int DeadTrigger = Animator.StringToHash("Dead");
         public static readonly int LadderBool = Animator.StringToHash("Ladder");
         public static readonly int LadderSpeed = Animator.StringToHash("LadderSpeed");
+        //public static readonly int Throw = Animator.StringToHash("Throw");
+        
         public void Initialize()
         {
             if (animator == null)
@@ -139,6 +142,11 @@ namespace NHT
         public void ChangeHandUpState(bool isHandUp)
         {
             ChangeLayerWeight(isHandUp ? 1 : 0, 3);
+
+            // if (!isHandUp)
+            // {
+            //     animator.SetBool(Throw, false);
+            // }
         }
 
         private void ChangeLayerWeight(int weight, int layerName)
@@ -243,6 +251,16 @@ namespace NHT
             if(jetPackOb.activeSelf != show)
             {
                 jetPackOb.SetActive(show);
+            }
+        }
+
+        public void ShowGravityBuffEffect(bool show)
+        {
+            if(gravityOb == null) return;
+            
+            if (gravityOb.activeSelf != show)
+            {
+                gravityOb.SetActive(show);
             }
         }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Firebase.Analytics;
 using UnityEngine;
 
 public class TriggerCanAttack : MonoBehaviour
@@ -10,6 +11,11 @@ public class TriggerCanAttack : MonoBehaviour
         if (other.TryGetComponent(out ICharacterIdentity character))
         {
             character.CanAttack = false;
+        }
+
+        if (other.CompareTag("Player"))
+        {
+            FirebaseAnalytics.LogEvent("BEFORE_CHECKPOINT_0");
         }
     }
 

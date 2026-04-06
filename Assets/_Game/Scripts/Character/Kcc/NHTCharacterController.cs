@@ -103,6 +103,13 @@ namespace NHT
         private bool _jetpackAvailable = false;      // chỉ true sau khi xem ads
         private float _jetpackVerticalVelocity = 0f; // tốc độ bay lên hiện tại (riêng trục Y)
 
+        [Header("Gravity Buff")]
+        public float GravityBuffMultiplier = 0.6f;
+
+        private bool _gravityBuffActive = false;
+        private Vector3 _originalGravity;
+        private Coroutine _gravityCoroutine;
+        
         public event Action OnJetpackExpired;
 
         public CharacterState CurrentCharacterState { get; private set; }
@@ -169,6 +176,8 @@ namespace NHT
             audioManager = GetComponent<NHTCharacterAudioManager>();
             audioManager?.Initialize();
             _rigidbody = GetComponent<Rigidbody>();
+            
+            _originalGravity = Gravity;
         }
 
         /// <summary>
@@ -1235,6 +1244,35 @@ namespace NHT
 
         public float GetJetpackFuelRatio() => _currentJetpackFuel / JetpackMaxFuel;
         public bool IsJetpackAvailable => _jetpackAvailable;
+        
+        
+        [Button("Grant Gravity Buff")]
+        public void GrantGravityBuff(float duration = 5f)
+        {
+            if (_gravityCoroutine != null)
+                StopCoroutine(_gravityCoroutine);
+
+            _gravityCoroutine = StartCoroutine(GravityBuffCoroutine(duration));
+        }
+
+        private IEnumerator GravityBuffCoroutine(float duration)
+        {
+            _gravityBuffActive = true;
+            Gravity = _originalGravity * GravityBuffMultiplier;
+
+            characterAnimationManager?.ShowGravityBuffEffect(true);
+
+            yield return new WaitForSeconds(duration);
+
+            Gravity = _originalGravity;
+            _gravityBuffActive = false;
+            _gravityCoroutine = null;
+
+            characterAnimationManager?.ShowGravityBuffEffect(false);
+        }
+
+        public bool IsGravityBuffActive => _gravityBuffActive;
+        
         
         public void ShowBloodFX()
         {

@@ -78,13 +78,13 @@ public class UIGamePlay : UICanvas
         skipButton.onClick.AddListener(SkipWaitingTime);
     }
 
-    public void PlayRandomReward(List<RewardSO> rewards)
+    public void PlayRandomReward(List<RewardSO> rewards, RewardSO defaultSO = null)
     {
         if (rewards == null || rewards.Count == 0) return;
-        StartCoroutine(RandomRewardSequence(rewards));
+        StartCoroutine(RandomRewardSequence(rewards, defaultSO));
     }
 
-    private IEnumerator RandomRewardSequence(List<RewardSO> rewards)
+    private IEnumerator RandomRewardSequence(List<RewardSO> rewards, RewardSO defaultSO = null)
     {
         AudioManager.Ins.PlaySFX("StartReward");
         itemRandom.gameObject.SetActive(true);
@@ -110,7 +110,11 @@ public class UIGamePlay : UICanvas
             }
         }
 
-        RewardSO finalReward = rewards[UnityEngine.Random.Range(0, rewards.Count)];
+        RewardSO finalReward = null;
+
+        if (defaultSO != null) finalReward = defaultSO;
+        else finalReward = rewards[UnityEngine.Random.Range(0, rewards.Count)];
+        
         iconRandom.sprite = finalReward.icon;
         itemRandom.localPosition = originalPos;
         itemRandom.localScale = Vector3.zero;
@@ -237,4 +241,5 @@ public class UIGamePlay : UICanvas
             greenLightFill.fillAmount = fill;
         }
     }
+
 }

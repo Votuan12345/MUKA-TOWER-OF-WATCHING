@@ -11,6 +11,7 @@ public class HandAnimUI : MonoBehaviour
     [SerializeField] private float duration;
     [FormerlySerializedAs("moveY")] [SerializeField] private float moveTarget;
     [SerializeField] private RectTransform rectTransform;
+    [SerializeField] private bool isIgnoreTimeScale = false;
     
     private Tween handAnim;
     
@@ -22,12 +23,14 @@ public class HandAnimUI : MonoBehaviour
         {
             handAnim = rectTransform.DOAnchorPosX(moveTarget, duration)
                 .SetEase(Ease.Linear)
+                .SetUpdate(isIgnoreTimeScale)
                 .SetLoops(-1, LoopType.Yoyo);
         }
         else
         {
             handAnim = rectTransform.DOAnchorPosY(moveTarget, duration)
                 .SetEase(Ease.Linear)
+                .SetUpdate(isIgnoreTimeScale)
                 .SetLoops(-1, LoopType.Yoyo);
         }
     }

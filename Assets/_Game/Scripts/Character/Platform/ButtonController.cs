@@ -1,61 +1,78 @@
+// ButtonController.cs
 using UnityEngine;
 
 public class ButtonController : MonoBehaviour
 {
-    [SerializeField] private bool isSpeedButton = true;
+    [SerializeField] private bool isIncreaseButton = true; 
     [SerializeField] private float pressDepth = 0.1f;
     [SerializeField] private float pressSpeed = 5f;
+    [SerializeField] private float holdDelay = 0.5f;      
+    [SerializeField] private float holdInterval = 0.4f;
     [SerializeField] private RopeAutoRotating rope;
-    [SerializeField] private ButtonController otherButton;
 
-    private float targetY;
     private float originalY;
-    private bool isPressed;
+    private float targetY;
+    private bool isHolding;
+    private float holdTimer;
+    private bool holdRepeatStarted;
 
     private void Start()
     {
         originalY = transform.localPosition.y;
-        targetY = isSpeedButton ? originalY : originalY - pressDepth;
-        
-        if (!isSpeedButton)
-        {
-            isPressed = true;
-            var pos = transform.localPosition;
-            pos.y = targetY;
-            transform.localPosition = pos;
-        }
+        targetY = originalY;
     }
 
     private void Update()
     {
+        // Animate button press
         var pos = transform.localPosition;
         pos.y = Mathf.Lerp(pos.y, targetY, Time.deltaTime * pressSpeed);
         transform.localPosition = pos;
+
+        // Hold logic
+        if (isHolding)
+        {
+            holdTimer += Time.deltaTime;
+
+            if (!holdRepeatStarted && holdTimer >= holdDelay)
+            {
+                holdRepeatStarted = true;
+                holdTimer = 0f;
+                TriggerAction();
+            }
+            else if (holdRepeatStarted && holdTimer >= holdInterval)
+            {
+                holdTimer = 0f;
+                TriggerAction();
+            }
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (isPressed) return;
+        if (isHolding) return;
 
-        Press();
-        otherButton.Release();
+        isHolding = true;
+        holdTimer = 0f;
+        holdRepeatStarted = false;
 
-        if (isSpeedButton)
-            rope.IncreaseSpeed();
-        else
-            rope.ResetSpeed();
-    }
-
-    private void Press()
-    {
-        isPressed = true;
         targetY = originalY - pressDepth;
         AudioManager.Ins.PlaySFX("ButtonActive");
+
+        TriggerAction();
     }
 
-    private void Release()
+    private void OnTriggerExit(Collider other)
     {
-        isPressed = false;
+        isHolding = false;
         targetY = originalY;
+    }
+
+    private void TriggerAction()
+    {
+        if (isIncreaseButton)
+            rope.IncreaseSpeed();
+        else
+            rope.DecreaseSpeed();
     }
 }
